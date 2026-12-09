@@ -1,0 +1,72 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2018-10-23T06:18:42.262000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      ការសាកល្បងឯកសារច្រើន
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        ការសាកល្បងឯកសារច្រើន
+      </h1>
+      <p>
+        នៅក្នុងឧទាហរណ៍ថ្នាក់រៀន អ្នកនឹងមានឯកសារជាច្រើនដែលអ្នកចង់សាកល្បងភាពសមមូលរបស់ពួកវា ហើយអ្នកនឹងមិនចង់អានលទ្ធផលសម្រាប់ដំណោះស្រាយនីមួយៗរបស់សិស្សនោះទេ។
+      </p>
+      <h2>
+        ការបង្កើតការប្រៀបធៀបទៅក្នុងសៀគ្វី
+      </h2>
+      <p>
+        វិធីសាស្រ្តមួយគឺសាងសង់សៀគ្វីសាកល្បងដែលធ្វើការប្រៀបធៀបដោយផ្ទាល់។ នៅទីនេះ យើងបង្កើតសៀគ្វីបន្ថែមមួយនៅក្នុងឯកសារសាកល្បងដែលមានសៀគ្វីដំណោះស្រាយរបស់យើង។ នៅក្នុងសៀគ្វីសាកល្បងរួមរបស់យើង យើងរួមបញ្ចូលទាំងសៀគ្វីរងពី <tt><b>master.circ</b></tt> និងសៀគ្វីរងពីសៀគ្វីដំណោះស្រាយដែលមានទីតាំងនៅក្នុងសៀគ្វីបង្កប់ដោយផ្ទាល់។ យើងភ្ជាប់ខ្សែវាដើម្បីឱ្យមានធាតុចេញតែមួយគត់ ដែលស្មើនឹង 1 ដរាបណាសៀគ្វីរងទាំងពីរត្រូវគ្នា។
+      </p>
+      <blockquote>
+        <img src="../../../../img-guide/verify-adder-test2.png" alt="#########">
+      </blockquote>
+      <p>
+        ឥឡូវនេះ យើងអាចដំណើរការ Logisim ដោយជំនួសឯកសារសំណួរ (query file) នីមួយៗបានយ៉ាងសាមញ្ញ។ សម្រាប់ដំណោះស្រាយត្រឹមត្រូវណាមួយ លទ្ធផលតែមួយគត់នឹងជា "1"។
+      </p>
+      <h2>
+        ការប្រើប្រាស់ការប្តូរទិសដៅ (redirection) និង shell scripts
+      </h2>
+      <p>
+        ប្រសិនបើអ្នកស្ទាត់ជំនាញជាមួយ command line អ្នកអាចបង្កើត shell script ផ្ទាល់ខ្លួនរបស់អ្នកដើម្បីសម្រេចការងារនេះ។ នៅទីនេះ យើងនឹងប្រើការប្តូរទិសដៅ (សញ្ញា &gt;) ដើម្បីរក្សាទុកលទ្ធផលនៃសៀគ្វីនីមួយៗទៅក្នុងឯកសារ។ ឧទាហរណ៍ យើងអាចចេញពាក្យបញ្ជាពីរខាងក្រោមដើម្បីប្រមូលលទ្ធផលនៃសៀគ្វីមេ និងសៀគ្វីសំណួរ។
+      </p>
+      <blockquote>
+         <div class=forcode>
+          <tt>java -jar logisim-evolution.jar test.circ -tty table &gt; out-master.txt</tt>
+        </div>
+        <div class=forcode>
+          <tt>java -jar logisim-evolution.jar test.circ -tty&nbsp;table -sub master.circ query.circ &gt; out-query.txt</tt>
+        </div>
+      </blockquote>
+      <p>
+        ឥឡូវនេះ យើងបានបង្កើតឯកសារពីរផ្សេងគ្នា។ បន្ទាប់មក យើងអាចប្រៀបធៀបឯកសារលទ្ធផលទាំងពីរដោយប្រើកម្មវិធីដែលបង្កើតឡើងសម្រាប់គោលបំណងនោះ។ នៅក្រោម Linux ឬ MacOS X អ្នកប្រហែលជាចង់ប្រើឧបករណ៍ command-line <b>cmp</b> ឬ <b>diff</b>។ នៅក្រោម Windows អ្នកប្រហែលជាចង់ប្រើឧបករណ៍ command-line <b>fc</b> ឬ WinMerge។
+      </p>
+      <p>
+        ដើម្បីដំណើរការឯកសារសំណួរជាច្រើន អ្នកប្រហែលជាចង់បង្កើតកម្មវិធីសាមញ្ញមួយដូចជា shell script ដើម្បីឆ្លងកាត់ឯកសារនីមួយៗ និងប្រៀបធៀបលទ្ធផល។ នេះជារបៀបដែលខ្ញុំនឹងធ្វើវានៅក្រោម <b>bash</b> របស់ Linux៖
+      </p>
+      <blockquote>
+        <tt>RUN_TEST="java&nbsp;-jar&nbsp;logisim-filename.jar&nbsp;adder-test.circ&nbsp;-tty&nbsp;table"<br>
+        ${RUN_TEST}&nbsp;&gt;&nbsp;output-master.txt<br>
+        for&nbsp;QUERY_FILE&nbsp;in&nbsp;query*.circ<br>
+        do<br>
+        &nbsp;&nbsp;if&nbsp;${RUN_TEST}&nbsp;-sub&nbsp;^master.circ&nbsp;${QUERY_FILE}&nbsp;|&nbsp;cmp&nbsp;-s&nbsp;output-master.txt<br>
+        &nbsp;&nbsp;then<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;"${QUERY_FILE}&nbsp;OK"<br>
+        &nbsp;&nbsp;else<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;echo&nbsp;"${QUERY_FILE}&nbsp;different"<br>
+        &nbsp;&nbsp;fi<br>
+        done</tt>
+      </blockquote>
+      <p>
+        <b>បន្ទាប់៖</b> <a href="test.html">Test Vector</a>។
+      </p>
+    </div>
+  </body>
+</html>

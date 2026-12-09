@@ -1,0 +1,138 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+   <meta name="changed" content="2021-07-18T10:59:00.000000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      នាឡិកា (Clock)
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        <img class="iconlibs" src="../../../../icons/6464/clock.png" alt="#########" width="32" height="32"> 
+		<em> នាឡិកា (Clock)</em>
+      </h1>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <strong>បណ្ណាល័យ៖</strong>
+            </td>
+            <td>
+              <a href="index.html">ការតភ្ជាប់ខ្សែ (Wiring)</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>បានណែនាំ៖</strong>
+            </td>
+            <td>
+              2.0 Beta 13 (ក្នុងបណ្ណាល័យ Base, ផ្លាស់ទីទៅ Wiring ក្នុង 2.7.0)
+            </td>
+          </tr>
+          <tr>
+            <td valign="top">
+              <strong>រូបរាង៖</strong>
+            </td>
+            <td valign="top">
+              <img class="appearancelibs" src="../../../../img-libs/clock.png" alt="#########" width="64" height="64">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        ឥរិយាបថ
+      </h2>
+      <p>
+        នាឡិកាប្តូរតម្លៃទិន្នផលរបស់វាតាមកាលវិភាគទៀងទាត់ ដរាបណា ticks ត្រូវបានបើកតាមរយៈជម្រើស <b class="menu">Auto-tick enabled</b> នៃ <a href="../../guide/menu/simulate.html">ម៉ឺនុយ Simulate</a>។ (ticks ត្រូវបានបិទតាមលំនាំដើម។) "tick" គឺជាឯកតាពេលវេលារបស់ Logisim; ល្បឿនដែល ticks កើតឡើងអាចត្រូវបានជ្រើសរើសពីម៉ឺនុយរង <b class="menu">Tick Frequency</b> នៃម៉ឺនុយ <b class="menu">Simulate</b>។
+      </p>
+	  <p>វដ្តរបស់នាឡិកាអាចត្រូវបានកំណត់រចនាសម្ព័ន្ធដោយប្រើលក្ខណៈសម្បត្តិ <b class="propertie">High Duration</b> និង <b class="propertie">Low Duration</b> របស់វា។</p>
+	  <p>នៅក្នុង <a href="../../guide/tutorial/tutor-step.html">របៀបមួយជំហានម្តងៗ (step-by-step)</a> នាឡិការុញទៅមុខមួយ tick រាល់ពេលចុចគ្រាប់ចុចម្តង។
+	  </p>
+      <p>
+        <b class="note">ចំណាំ</b> ថាការក្លែងធ្វើនាឡិការបស់ Logisim គឺមិនប្រាកដនិយមទាំងស្រុងទេ៖ នៅក្នុងសៀគ្វីពិត នាឡិកាច្រើននឹងរសាត់ខុសពីគ្នា ហើយនឹងមិនដើរស្របគ្នាជារៀងរហូតនោះទេ។ ប៉ុន្តែនៅក្នុង Logisim នាឡិកាទាំងអស់ជួបប្រទះ ticks ក្នុងអត្រាដូចគ្នា។
+      </p>
+      <h2>
+        ជើង (Pins)
+      </h2>
+      <p>
+        នាឡិកាមានជើងតែមួយគត់ គឺជាជើងទិន្នផលដែលមានទទឹង 1 ប៊ីត ដែលតម្លៃរបស់វានឹងតំណាងឱ្យតម្លៃបច្ចុប្បន្នរបស់នាឡិកា។ ទីតាំងនៃជើងនេះត្រូវបានបញ្ជាក់នៅក្នុងលក្ខណៈសម្បត្តិ <b class="propertie">Facing</b>។<br> តម្លៃរបស់នាឡិកានឹងប្តូរតាមកាលវិភាគរបស់វារាល់ពេលដែល ticks ត្រូវបានបើក ហើយវានឹងរុញទៅមុខមួយ tick រាល់ពេលដែលវាត្រូវបានចុចដោយឧបករណ៍ Poke។
+      </p>
+      <h2>
+        លក្ខណៈសម្បត្តិ
+      </h2>
+      <p>
+        នៅពេលសមាសភាគត្រូវបានជ្រើសរើស ឬកំពុងត្រូវបានបន្ថែម គ្រាប់ចុចព្រួញផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Facing</b> របស់វា។
+      </p>
+	  <div class="attliste">
+      <dl>
+        <dt>
+          <b class="propertie">Facing</b>
+        </dt>
+        <dd>
+          ផ្នែកនៃសមាសភាគដែលជើងទិន្នផលរបស់វាគួរតែស្ថិតនៅ។
+        </dd>
+        <dt>
+          <b class="propertie">High Duration</b>
+        </dt>
+        <dd>
+          រយៈពេលនៅក្នុងវដ្តនីមួយៗដែលទិន្នផលរបស់នាឡិកាគួរតែជា 1។
+        </dd>
+        <dt>
+          <b class="propertie">Low Duration</b>
+        </dt>
+        <dd>
+          រយៈពេលនៅក្នុងវដ្តនីមួយៗដែលទិន្នផលរបស់នាឡិកាគួរតែជា 0។
+        </dd>
+		<dt>
+          <b class="propertie">Phase Offset</b>
+        </dt>
+        <dd>
+           គម្លាតហ្វាជា tick របស់នាឡិកា។ ខាងក្រោមនេះជានាឡិកាដូចគ្នាពីរ ដែលមួយ (ពណ៌ប្រផេះ) មានការផ្លាស់ប្តូរហ្វា 1 tick។<br>
+		  <center>
+		  <img src="../../../../img-libs/clockshift.png" alt="#########" >
+		  </center>
+        </dd>
+        <dt>
+          <b class="propertie">Label</b>
+        </dt>
+        <dd>
+          អត្ថបទនៅក្នុងស្លាកដែលភ្ជាប់ជាមួយសមាសភាគនាឡិកា។
+        </dd>
+        <dt>
+          <b class="propertie">Label Location</b>
+        </dt>
+        <dd>
+          ទីតាំងនៃស្លាកធៀបនឹងសមាសភាគ។
+        </dd>
+        <dt>
+          <b class="propertie">Label Font</b>
+        </dt>
+        <dd>
+          ពុម្ពអក្សរសម្រាប់បង្ហាញស្លាក។
+        </dd>
+      </dl>
+	  </div>
+      <h2>
+        ឥរិយាបថឧបករណ៍ចុច (Poke Tool)
+      </h2>
+      <p>
+        តាមរយៈការចុចលើសមាសភាគនាឡិកា អ្នករុញនាឡិកាទាំងអស់ទៅមុខមួយ tick។
+      </p>
+      <h2>
+        ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)
+      </h2>
+      <p>
+        អនុញ្ញាតឱ្យកែសម្រួលស្លាកដែលភ្ជាប់ជាមួយសមាសភាគ។
+      </p>
+      <p>
+        <b>ត្រឡប់ទៅ</b> <a href="../index.html">ឯកសារយោងបណ្ណាល័យ</a>
+      </p>
+    </div>
+  </body>
+</html>

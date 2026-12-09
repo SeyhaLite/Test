@@ -1,0 +1,78 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="changed" content="2026-08-22T00:00:00.000000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>អូស៊ីឡូស្កុបឌីជីថល (Digital Oscilloscope)</title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        <img class="iconlibs" src="../../../../icons/6464/digitaloscilloscope.png"
+            alt="Digital Oscilloscope icon" width="32" height="32" align="middle">
+        <em>អូស៊ីឡូស្កុបឌីជីថល (Digital Oscilloscope)</em>
+      </h1>
+      <table>
+        <tbody>
+          <tr>
+            <td><strong>បណ្ណាល័យ៖</strong></td>
+            <td><a href="index.html">ច្រកចូល/ច្រកចេញបន្ថែម (Input/Output-Extra)</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>ដំណើរការ</h2>
+      <p>
+        កត់ត្រានាឡិកា (clock) និងសញ្ញា 1-bit នីមួយៗ រាល់ពេលដែលនាឡិកាផ្លាស់ប្តូររវាង 0 និង 1។ នៅពេលអេក្រង់ពេញ គំរូចាស់ៗនឹងរំកិលទៅខាងឆ្វេង ខណៈគំរូថ្មីៗត្រូវបានបន្ថែមនៅខាងស្តាំ។ ការផ្លាស់ប្តូរសញ្ញាដែលកើតឡើងបន្ទាប់ពីគែមនាឡិកាអាចធ្វើបច្ចុប្បន្នភាពគំរូចុងក្រោយបំផុត ដែលអនុញ្ញាតឱ្យការបង្ហាញឆ្លុះបញ្ចាំងពីការពន្យារពេលនៃការបញ្ជូន (propagation delays) នៅក្នុងសៀគ្វីដែលបានក្លែងធ្វើ។
+      </p>
+      <p>
+        ការកត់ត្រាផ្អាកខណៈពេល <q>Enable</q> មានតម្លៃ 0។ ការកំណត់ <q>Clear</q> ទៅ 1 នឹងលុបប្រវត្តិ ហើយកំណត់លេខរៀងគែមនាឡិកាឡើងវិញ។ នាឡិកាដែលមិនស្គាល់មិនត្រូវបានយកគំរូទេ; តម្លៃសញ្ញាដែលមិនស្គាល់ ឬមានកំហុសបង្ហាញជាចន្លោះប្រហោងនៅក្នុងដានរបស់វា។
+      </p>
+
+      <h2>ជើង (Pins)</h2>
+      <dl>
+        <dt>Clock (1 bit)</dt>
+        <dd>នាឡិកាយកគំរូ។ ទាំងគែមឡើង និងគែមចុះសុទ្ធតែបន្ថែមគំរូ។</dd>
+        <dt>Signal inputs (1 bit ក្នុងមួយជើង)</dt>
+        <dd>សញ្ញាដែលបង្ហាញនៅខាងក្រោមដាននាឡិកាជាជម្រើស។</dd>
+        <dt>Enable (1 bit)</dt>
+        <dd>តម្លៃ 0 ផ្អាកការកត់ត្រា; តម្លៃផ្សេងទៀតអនុញ្ញាតឱ្យកត់ត្រា។</dd>
+        <dt>Clear (1 bit)</dt>
+        <dd>តម្លៃ 1 លុបគំរូដែលបានកត់ត្រាទាំងអស់។</dd>
+      </dl>
+
+      <h2>លក្ខណៈសម្បត្តិ</h2>
+      <dl>
+        <dt>Number of Inputs</dt>
+        <dd>ជ្រើសរើសចាប់ពី 1 ដល់ 32 ច្រកចូលសញ្ញា។</dd>
+        <dt>Number of States</dt>
+        <dd>ជ្រើសរើសទទឹងនៃប្រវត្តិដែលបានបង្ហាញ ចាប់ពី 4 ដល់ 35 ខួបនាឡិកា។</dd>
+        <dt>Draw Clock Front Line</dt>
+        <dd>
+          គូរបន្ទាត់ណែនាំបញ្ឈរនៅគ្មានគែម គែមឡើង គែមចុះ ឬគែមទាំងពីរប្រភេទ។
+        </dd>
+        <dt>Show Clock</dt>
+        <dd>គ្រប់គ្រងថាតើដាននាឡិកា និងលេខគែមត្រូវបានបង្ហាញឬអត់។</dd>
+        <dt>Border Color</dt>
+        <dd>ជ្រើសរើសពណ៌ស៊ុម និងបន្ទាត់ណែនាំ។</dd>
+        <dt>Label</dt>
+        <dd>អក្សរដែលភ្ជាប់ជាមួយសមាសភាគ។</dd>
+        <dt>Label Location</dt>
+        <dd>ទីតាំងនៃស្លាកធៀបនឹងសមាសភាគ។</dd>
+        <dt>Label Font</dt>
+        <dd>ពុម្ពអក្សរដែលប្រើសម្រាប់គូរស្លាក។</dd>
+      </dl>
+
+      <h2>ដំណើរការជាមួយឧបករណ៍ Poke</h2>
+      <p>គ្មាន។</p>
+
+      <h2>ដំណើរការជាមួយឧបករណ៍អក្សរ (Text Tool)</h2>
+      <p>អនុញ្ញាតឱ្យកែសម្រួលស្លាកដែលភ្ជាប់ជាមួយសមាសភាគ។</p>
+
+      <p><a href="../index.html">ត្រឡប់ទៅ <em>ឯកសារយោងបណ្ណាល័យសមាសភាគ</em></a></p>
+    </div>
+  </body>
+</html>

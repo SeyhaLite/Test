@@ -1,0 +1,677 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2018-10-23T06:18:42.262000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      nios2
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        <img class="iconlibs" src="../../../../icons/up.png" alt="nios2" title="nios2 simulator"> កម្មវិធីក្លែងធ្វើ Nios2
+      </h1>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <strong>បណ្ណាល័យ៖</strong>
+            </td>
+            <td>
+              <a href="index.html">សមាសភាគ System On Chip</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>បានណែនាំនៅកំណែ៖</strong>
+            </td>
+            <td>
+              3.2
+            </td>
+          </tr>
+          <tr>
+            <td valign="top">
+              <strong>រូបរាង៖</strong>
+            </td>
+            <td valign="top">
+              <img class="notscal" src="../../../../img-libs/nios2.png" alt="nios2" title="nios2"><br>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        ដំណើរការ
+      </h2>
+      <p>
+        កម្មវិធីក្លែងធ្វើ nios2 គឺជាកម្មវិធីក្លែងធ្វើ ISA ពេញលេញនៃ Intel's nios2 soft core (លើកលែងតែកំណែ f)។ វាអាចប្រើដើម្បីបង្ហាញការប្រតិបត្តិកម្មវិធីនៅលើប្រព័ន្ធបង្កប់ (embedded system)។ កត់សម្គាល់ថា ទោះបីជាកម្មវិធីក្លែងធ្វើប្រតិបត្តិពាក្យបញ្ជាមួយក្នុងមួយខួបនាឡិកាក៏ដោយ វាមិនមែនជាការក្លែងធ្វើត្រឹមត្រូវតាមខួប (cycle accurate) ទេ ព្រោះទិដ្ឋភាពដូចជា cache-stalls, data-dependency stalls, bus wait cycles ។ល។ មិនត្រូវបានយកមកពិចារណាក្នុងការក្លែងធ្វើឡើយ។ វាផ្តល់នូវការក្លែងធ្វើមុខងារសម្រាប់បង្ហាញការរចនា SOC ដែលផ្នែករឹងមិនទាន់មាននៅឡើយ។
+      </p>
+      <h2>
+        ជើង (Pins)
+      </h2>
+      <p>
+        នៅផ្នែកខាងជើងនៃសមាសភាគក្លែងធ្វើ Nios2 អ្នកនឹងឃើញសញ្ញាចំណុចប្រទាក់ custom-instruction ដែលអ្នកអាចបន្ថែមផ្នែករឹង/ឧបករណ៍បង្កើនល្បឿន custom-instruction របស់អ្នកដើម្បីប្រើក្នុងការក្លែងធ្វើរបស់អ្នក។ សូមយោងតាមឯកសាររបស់ Intel ស្តីពី custom instructions ជាមួយ nios2 អំពីរបៀបប្រើប្រាស់ពួកវា។
+      </p>
+      <p>
+        នៅផ្នែកខាងលិចនៃសមាសភាគក្លែងធ្វើ Nios2 មានច្រកចូលខាងក្រោម៖
+      </p>
+      <ul>
+        <li>
+          <strong><em>Reset</em></strong>៖ នេះគឺជាច្រកចូលកំណត់ឡើងវិញនៃសមាសភាគក្លែងធ្វើ Nios2 ដែលនឹងកំណត់ Nios2 ឡើងវិញដោយអសមកាលនៅពេលមានតម្លៃ '1' ហើយឱ្យ cpu ដំណើរការនៅពេលមានតម្លៃ '0'។
+        </li>
+        <li>
+          <strong><em>Clock</em></strong>៖ នេះគឺជាច្រកចូលនាឡិកានៃសមាសភាគក្លែងធ្វើ Nios2។ រាល់ពេលដែលមានគែមវិជ្ជមាននៅលើច្រកចូលនេះ ពាក្យបញ្ជាថ្មីមួយនឹងត្រូវបានទាញយក និងប្រតិបត្តិ។
+        </li>
+        <li>
+          <strong><em>IRQ[0..31]</em></strong>៖ កម្មវិធីក្លែងធ្វើ Nios2 ផ្តល់ជូនច្រកចូល IRQ រហូតដល់ 32 (កំណត់ដោយលក្ខណៈសម្បត្តិ IRQs ដែលពិពណ៌នាខាងក្រោម)។ ច្រកចូល IRQ នីមួយៗទាំងនេះគឺសកម្មខ្ពស់ (active high)។ សូមយោងតាមឯកសាររបស់ Intel ស្តីពីដំណើរការ IRQ អំពីរបៀបផ្តល់សញ្ញាត្រឹមត្រូវទៅច្រកចូលទាំងនេះ។
+        </li>
+      </ul>
+      <h2>
+        លក្ខណៈសម្បត្តិ
+      </h2>
+      <p>
+        សមាសភាគក្លែងធ្វើ Nios2 ផ្តល់នូវលក្ខណៈសម្បត្តិខាងក្រោម៖
+      </p>
+      <ul>
+        <li>
+          <strong><em>Reset vector</em></strong>៖ លក្ខណៈសម្បត្តិនេះបញ្ជាក់អាសយដ្ឋានអង្គចងចាំនៃពាក្យបញ្ជាដំបូងដែលត្រូវប្រតិបត្តិនៅពេលជើង Reset ត្រូវបានដំណើរការ។ ជាទូទៅ តម្លៃដែលបញ្ជាក់នៅទីនេះគួរតែជាអាសយដ្ឋាននៃចំណុចចាប់ផ្តើមនៃកម្មវិធីរបស់អ្នក។ កត់សម្គាល់ថាអាសយដ្ឋានទាំងអស់គឺជាតម្លៃ 32-bit។
+        </li>
+        <li>
+          <strong><em>Exception vector</em></strong>៖ នៅពេលរកឃើញ IRQ (សូមមើលជើង IRQ ខាងលើ) ឬពាក្យបញ្ជា software exception កម្មវិធីក្លែងធ្វើ Nios2 នឹងចាប់ផ្តើមប្រតិបត្តិកម្មវិធីចាប់ពីអាសយដ្ឋាននេះ។ ជាទូទៅ តម្លៃដែលបញ្ជាក់នៅទីនេះគួរតែជាអាសយដ្ឋាននៃទម្លាប់ដោះស្រាយករណីលើកលែង (exception handling routine) នៅក្នុងកម្មវិធីរបស់អ្នក។
+        </li>
+        <li>
+          <strong><em>Break vector</em></strong>៖ លក្ខណៈសម្បត្តិនេះបញ្ជាក់អាសយដ្ឋានអង្គចងចាំនៃទម្លាប់សេវាកម្ម break ដែលត្រូវបានប្រតិបត្តិនៅពេលរកឃើញពាក្យបញ្ជា break។
+        </li>
+        <li>
+          <strong><em>Number of IRQ lines</em></strong>៖ លក្ខណៈសម្បត្តិនេះបញ្ជាក់ចំនួនជើង IRQ ខាងក្រៅដែលអាចប្រើបាន។ តម្លៃរបស់វាអាចស្ថិតនៅចន្លោះ 0 (គ្មានខ្សែ IRQ) និង 32 (ចំនួនខ្សែ IRQ អតិបរមា)។
+        </li>
+        <li>
+          <strong><em>State visible</em></strong>៖ នៅពេលបិទស្ថានភាពដោយបញ្ជាក់ No សម្រាប់លក្ខណៈសម្បត្តិនេះ ល្បឿនក្លែងធ្វើអាចត្រូវបានកែលម្អ (សូមមើលកំណត់សម្គាល់ស្តីពីល្បឿនក្លែងធ្វើនៅក្នុង <a href="index.html">ការពិពណ៌នាបណ្ណាល័យ</a>)។
+        </li>
+        <li>
+          <em><strong>Label</strong></em>៖ នៅទីនេះ ស្លាកនៃសមាសភាគអាចត្រូវបានបញ្ជាក់។ កត់សម្គាល់ថាស្លាកត្រូវបានប្រើនៅកន្លែងជាច្រើនដើម្បីយោងទៅសមាសភាគនេះ។ ក្នុងករណីស្លាកមិនត្រូវបានកំណត់ សមាសភាគនឹងត្រូវបានយោងថា "<em>Nios2s simulator @x,y</em>" ដែល <em>x</em> និង <em>y</em> គឺជាកូអរដោនេដាច់ខាតនៃចំណុចយុថ្ការបស់សមាសភាគនេះនៅក្នុងសន្លឹកការងារ។
+        </li>
+        <li>
+          <em><strong>Label font</strong></em>៖ ជាមួយលក្ខណៈសម្បត្តិនេះ ពុម្ពអក្សររបស់ស្លាកអាចត្រូវបានបញ្ជាក់។
+        </li>
+        <li>
+          <strong><em>Label visible</em></strong>៖ ជាមួយលក្ខណៈសម្បត្តិនេះ អ្នកអាចបញ្ជាក់ថាតើស្លាកអាចមើលឃើញឬអត់។
+        </li>
+        <li>
+          <em><strong>Connected Bus</strong></em>៖ លក្ខណៈសម្បត្តិនេះអនុញ្ញាតឱ្យអ្នកភ្ជាប់កម្មវិធីក្លែងធ្វើ Nios2 ទៅកាន់ <a href="socbus.html">សមាសភាគ bus</a>។ សម្រាប់ការក្លែងធ្វើដោយជោគជ័យ អ្នកត្រូវភ្ជាប់កម្មវិធីក្លែងធ្វើ Nios2 របស់អ្នកទៅសមាសភាគបែបនេះ។
+        </li>
+      </ul>
+      <h2>
+        សមាសភាគដែលអាចមើលឃើញ
+      </h2>
+      <p>
+        កម្មវិធីក្លែងធ្វើ Nios2 មានសមាសភាគស្ថានភាពជាច្រើនដែលអាចមើលឃើញនៅពេលលក្ខណៈសម្បត្តិ <em><strong>State visible</strong></em> ត្រូវបានកំណត់ទៅ <em><strong>True</strong></em>។ សមាសភាគទាំងនេះភាគច្រើនក៏អាចមើលឃើញនៅក្នុងបង្អួចដាច់ដោយឡែកផងដែរ នៅពេលសមាសភាគត្រូវបានលាក់នៅក្នុងសៀគ្វីរង (សូមមើលម៉ឺនុយ super-component ខាងក្រោម)។ សមាសភាគផ្សេងៗគ្នាមាន៖
+      </p>
+      <ol>
+        <li>Register file។ ខួរក្បាលដំណើរការ Nios2 មានរេជីស្ទ័រគោលបំណងទូទៅចំនួន 32 (r0..r31)។ តម្លៃបច្ចុប្បន្ននៃរេជីស្ទ័រទាំងនេះត្រូវបានបង្ហាញនៅលើការ៉េខាងលើផ្នែកខាងឆ្វេងដែលសម្គាល់ដោយ <em><strong>Register file</strong></em>។ នៅពេលតម្លៃរេជីស្ទ័រត្រូវបានបង្ហាញដោយសញ្ញាសួរជាបន្តបន្ទាប់ វាមានន័យថាតម្លៃមិនស្គាល់ (ដំណើរការចាប់ផ្តើមធម្មតារបស់ខួរក្បាលដំណើរការ)។ រាល់ពេលដែលតម្លៃត្រូវបានសរសេរទៅរេជីស្ទ័រ វានឹងត្រូវបានបន្លិចជាពណ៌ខៀវ ហើយតម្លៃថ្មីនឹងត្រូវបានបង្ហាញ។
+        </li>
+        <li>Program counter។ Program counter (PC) រក្សាទុកអាសយដ្ឋានបច្ចុប្បន្នដែលពាក្យបញ្ជាបន្ទាប់នឹងត្រូវទាញយក។
+        </li>
+        <li>Status register។ Status register (status) រក្សាទុកស្ថានភាពបច្ចុប្បន្ននៃខួរក្បាលដំណើរការ Nios2។ សម្រាប់ព័ត៌មានអំពី status register សូមយោងតាមឯកសាររបស់ Intel ស្តីពីខួរក្បាលដំណើរការ nios2។
+        </li>
+        <li>Exception status register។ Exception status register (estatus) រក្សាទុកច្បាប់ចម្លងនៃ status register នៅពេលចូលទៅក្នុងករណីលើកលែង។ សម្រាប់ព័ត៌មានអំពី estatus register សូមយោងតាមឯកសាររបស់ Intel ស្តីពីខួរក្បាលដំណើរការ nios2។
+        </li>
+        <li>Break status register។ Break status register (bstatus) រក្សាទុកច្បាប់ចម្លងនៃ status register នៅពេលពាក្យបញ្ជា break ត្រូវបានប្រតិបត្តិ។ សម្រាប់ព័ត៌មានអំពី bstatus register សូមយោងតាមឯកសាររបស់ Intel ស្តីពីខួរក្បាលដំណើរការ nios2។
+        </li>
+        <li>បង្អួចដានប្រតិបត្តិ (execution trace window)។ បង្អួចដានប្រតិបត្តិបង្ហាញពាក្យបញ្ជា 21 ចុងក្រោយដែលប្រតិបត្តិដោយខួរក្បាលដំណើរការ nios2។ ពាក្យបញ្ជាចុងក្រោយដែលបានប្រតិបត្តិត្រូវបានបង្ហាញនៅខាងលើ។ បង្អួចដានផ្តល់ព័ត៌មានបីផ្នែក គឺ៖<br>
+          <ol>
+            <li>តម្លៃ program counter ដែលពាក្យបញ្ជាត្រូវបានទាញយក។
+            </li>
+            <li>opcode គោលពីរនៃពាក្យបញ្ជាដែលបានទាញយក។
+            </li>
+            <li>assembly mnemonic នៃពាក្យបញ្ជាដែលបានទាញយក ក្នុងករណីពាក្យបញ្ជាដែលបានទាញយកមាន opcode គោលពីរត្រឹមត្រូវ។
+            </li>
+          </ol>សមាសភាគនេះនឹងត្រូវបានធ្វើបច្ចុប្បន្នភាពនៅរាល់ការទាញយកពាក្យបញ្ជា។
+        </li>
+        <li>ការបង្ហាញ IRQ-status, irq-mask និង irq-pending។ ក្នុងករណីមានច្រកចូល IRQ យ៉ាងហោចណាស់មួយត្រូវបានជ្រើសរើសដោយលក្ខណៈសម្បត្តិ <strong><em>Number of IRQ lines</em></strong> សមាសភាគនេះនឹងត្រូវបានបង្ហាញ។ សម្រាប់ជើង IRQ នីមួយៗ ការ៉េនៅផ្នែកខាងលើនៃសមាសភាគនឹងបង្ហាញស្ថានភាពបច្ចុប្បន្ននៃខ្សែ IRQ។ ការ៉េខាងក្រោមនឹងបង្ហាញប៊ីតដែលត្រូវគ្នានៅក្នុងរេជីស្ទ័រ IRQ-mask។ ជាចុងក្រោយ ការ៉េនៅផ្នែកខាងក្រោមបំផុតនឹងបង្ហាញថាតើ IRQ ដែលមិនបានបិទបាំងកំពុងរង់ចាំឬអត់។ <em>សម្គាល់៖</em> សមាសភាគនេះមិនបង្ហាញស្ថានភាពនៃប៊ីតបើក IRQ សកល (global IRQ-enable bit) ដែលមាននៅក្នុង status register ទេ។
+        </li>
+        <li>សូចនាករ connected bus។ នៅផ្នែកខាងក្រោមខាងឆ្វេងនៃសមាសភាគ (បង្ហាញខាងលើជាពណ៌ក្រហម) គឺជាសូចនាករដែលបង្ហាញថា nios2 ត្រូវបានភ្ជាប់ទៅកាន់ <a href="socbus.html">សមាសភាគ bus</a> មួយណា។ ក្នុងករណី nios2 ត្រូវបានភ្ជាប់ទៅ <a href="socbus.html">សមាសភាគ bus</a> សូចនាករនេះនឹងប្រែជាពណ៌បៃតង ហើយបង្ហាញស្លាកនៃ bus ដែលបានភ្ជាប់។ សូចនាករ bus នេះមិនមាននៅក្នុងទិដ្ឋភាពបង្អួចដាច់ដោយឡែកទេ ហើយនឹងមិនត្រូវបានលាក់ដោយលក្ខណៈសម្បត្តិ <strong><em>State visible</em></strong> ឡើយ។
+        </li>
+        <li>សមាសភាគបញ្ជាការក្លែងធ្វើ។ នៅខាងស្តាំនៃសូចនាករ connected bus អ្នកអាចរកឃើញសមាសភាគបញ្ជាការក្លែងធ្វើ។ សមាសភាគនេះត្រូវបានពិពណ៌នាលម្អិតបន្ថែម <a href="socsimcontrol.html">នៅទីនេះ</a> ហើយមានជាធាតុឌីណាមិក (dynamic element)។
+        </li>
+      </ol>
+      <h2>
+        ធាតុឌីណាមិក
+      </h2>
+      <p>
+        សមាសភាគក្លែងធ្វើ Nios2 ផ្តល់នូវ <a href="socsimcontrol.html">ឧបករណ៍បញ្ជាការក្លែងធ្វើ soc</a> ជា <a href="../../guide/subcirc/dynamic_components.html">សមាសភាគឌីណាមិក</a>។
+      </p>
+      <h2>
+        ធាតុម៉ឺនុយ
+      </h2>
+      <p>
+        ការចុចប៊ូតុងកណ្តុរខាងស្តាំលើនិមិត្តសញ្ញានៃកម្មវិធីក្លែងធ្វើ Nios2 នឹងបង្ហាញម៉ឺនុយមួយ។ ម៉ឺនុយនេះត្រូវបានពង្រីកជាមួយធាតុម៉ឺនុយថ្មីចំនួនបី គឺ៖
+      </p>
+      <ol>
+        <li>
+          <em><strong>Open assembler</strong></em>។ ការជ្រើសរើសធាតុម៉ឺនុយនេះនឹងបើក <a href="assembler.html">assembler</a>។ assembler ផ្តល់លទ្ធភាពក្នុងការសរសេរកម្មវិធី assembly ផ្ទាល់ខ្លួនរបស់អ្នក ហើយដំណើរការវានៅលើ Nios2។
+        </li>
+        <li>
+          <em><strong>Read elf file</strong></em>។ ការជ្រើសរើសធាតុម៉ឺនុយនេះនឹងបើកបង្អួចជ្រើសរើសឯកសារដែលអ្នកអាចអានឯកសារ elf (executable) ដែលបានបង្កើតសម្រាប់ខួរក្បាលដំណើរការ Nios2 ឧទាហរណ៍ដោយ gcc-cross compile tool chain។ ខ្លឹមសារដែលអាចប្រតិបត្តិបាននៃឯកសារ elf នឹងត្រូវបានផ្ទុកទៅក្នុងអង្គចងចាំ, reset vector នៃ Nios2 នឹងត្រូវបានកំណត់ទៅចំណុចចាប់ផ្តើមនៃកម្មវិធីដែលបានផ្ទុក ហើយកម្មវិធីក្លែងធ្វើ Nios2 នឹងត្រូវបានចាប់ផ្តើមទៅស្ថានភាព reset។ កត់សម្គាល់ថាការផ្ទុកកម្មវិធី elf នឹងមិនកែប្រែតម្លៃនៃលក្ខណៈសម្បត្តិ <em><strong>Reset vector</strong></em> ទេ។
+        </li>
+        <li>
+          <strong><em>Show loaded program</em></strong>។ ជម្រើសម៉ឺនុយនេះមានតែនៅពេលកម្មវិធីដែលអាចប្រតិបត្តិបានត្រូវបានផ្ទុកទៅក្នុងអង្គចងចាំប៉ុណ្ណោះ ទាំងដោយ assembler ឬដោយការអានឯកសារ elf។ នៅពេលជ្រើសរើសធាតុម៉ឺនុយនេះ <a href="disassembler.html">disassembler</a> នឹងត្រូវបានបង្ហាញ។
+        </li>
+      </ol>
+      <h2>
+        ធាតុម៉ឺនុយ Super circuit
+      </h2>
+      <p>
+        នៅពេលកម្មវិធីក្លែងធ្វើ Nios2 ស្ថិតនៅក្នុងសៀគ្វីរង វានឹងបន្ថែមធាតុម៉ឺនុយចំនួនបួនទៅក្នុងម៉ឺនុយនៃសៀគ្វីរងនេះ គឺ៖
+      </p>
+      <ol>
+        <li>
+          <em><strong>&lt;name&gt;: Open assembler</strong></em>។ ការជ្រើសរើសធាតុម៉ឺនុយនេះនឹងបើក <a href="assembler.html">assembler</a>។ assembler ផ្តល់លទ្ធភាពក្នុងការសរសេរកម្មវិធី assembly ផ្ទាល់ខ្លួនរបស់អ្នក ហើយដំណើរការវានៅលើ Nios2។
+        </li>
+        <li>
+          <em><strong>&lt;name&gt;: Read elf file</strong></em>។ ការជ្រើសរើសធាតុម៉ឺនុយនេះនឹងបើកបង្អួចជ្រើសរើសឯកសារដែលអ្នកអាចអានឯកសារ elf (executable) ដែលបានបង្កើតសម្រាប់ខួរក្បាលដំណើរការ Nios2 ឧទាហរណ៍ដោយ gcc-cross compile tool chain។ ខ្លឹមសារដែលអាចប្រតិបត្តិបាននៃឯកសារ elf នឹងត្រូវបានផ្ទុកទៅក្នុងអង្គចងចាំ, reset vector នៃ Nios2 នឹងត្រូវបានកំណត់ទៅចំណុចចាប់ផ្តើមនៃកម្មវិធីដែលបានផ្ទុក ហើយកម្មវិធីក្លែងធ្វើ Nios2 នឹងត្រូវបានចាប់ផ្តើមទៅស្ថានភាព reset។ កត់សម្គាល់ថាការផ្ទុកកម្មវិធី elf នឹងមិនកែប្រែតម្លៃនៃលក្ខណៈសម្បត្តិ <em><strong>Reset vector</strong></em> ទេ។
+        </li>
+        <li>
+          <em><strong>&lt;name&gt;: Show CPU State</strong></em>។ ធាតុម៉ឺនុយនេះនឹងបើកបង្អួចថ្មីមួយដែលបង្ហាញសមាសភាគដែលអាចមើលឃើញទី 1 ដល់ទី 7 ដូចបានពិពណ៌នាក្នុងផ្នែក <strong>សមាសភាគដែលអាចមើលឃើញ</strong>។
+        </li>
+        <li>
+          <em><strong>&lt;name&gt;: Show loaded program</strong></em>។ ជម្រើសម៉ឺនុយនេះមានតែនៅពេលកម្មវិធីដែលអាចប្រតិបត្តិបានត្រូវបានផ្ទុកទៅក្នុងអង្គចងចាំប៉ុណ្ណោះ ទាំងដោយ assembler ឬដោយការអានឯកសារ elf។ នៅពេលជ្រើសរើសធាតុម៉ឺនុយនេះ <a href="disassembler.html">disassembler</a> នឹងត្រូវបានបង្ហាញ។
+        </li>
+      </ol>
+      <p>
+        នៅក្នុងធាតុម៉ឺនុយខាងលើ <em><strong>&lt;name&gt;</strong></em> គឺជាស្លាកនៃកម្មវិធីក្លែងធ្វើ Nios2 (សូមមើលលក្ខណៈសម្បត្តិ <em><strong>Label</strong></em> ខាងលើ)។ ប្រសិនបើគ្មានឈ្មោះស្លាកត្រូវបានផ្តល់ឱ្យ <strong><em>&lt;name&gt;</em></strong> ត្រូវបានផ្តល់ដោយ <strong>Nios2@x,y</strong> ដែល <strong>x</strong> និង <strong>y</strong> គឺជាកូអរដោនេនៃទីតាំងយុថ្ការបស់កម្មវិធីក្លែងធ្វើ Nios2 នៅក្នុងសៀគ្វីរង។
+      </p>
+      <h2>
+        ពាក្យបញ្ជាដែលគាំទ្រ
+      </h2>
+      <table style="width: 854px;" border="1">
+        <tbody>
+          <tr>
+            <td rowspan="1" colspan="6">
+              <em>ពាក្យបញ្ជានព្វន្ត និងតក្កវិទ្យា (Arithmetic and logical instructions)</em>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              and
+            </td>
+            <td style="text-align: center;">
+              or
+            </td>
+            <td style="text-align: center;">
+              xor
+            </td>
+            <td style="text-align: center;">
+              nor
+            </td>
+            <td style="text-align: center;">
+              sub
+            </td>
+            <td style="text-align: center;">
+              mul
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              div
+            </td>
+            <td style="text-align: center;">
+              divu
+            </td>
+            <td style="text-align: center;">
+              mulxss
+            </td>
+            <td style="text-align: center;">
+              mulxuu
+            </td>
+            <td style="text-align: center;">
+              mulxsu
+            </td>
+            <td style="text-align: center;">
+              andi
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              ori
+            </td>
+            <td style="text-align: center;">
+              xori
+            </td>
+            <td style="text-align: center;">
+              andhi
+            </td>
+            <td style="text-align: center;">
+              orhi
+            </td>
+            <td style="text-align: center;">
+              xorhi
+            </td>
+            <td style="text-align: center;">
+              addi
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              subi
+            </td>
+            <td style="text-align: center;">
+              muli
+            </td>
+            <td style="text-align: center;">
+              nop
+            </td>
+            <td style="text-align: center;">
+              mov
+            </td>
+            <td style="text-align: center;">
+              movhi
+            </td>
+            <td style="text-align: center;">
+              movi
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              movui
+            </td>
+            <td style="text-align: center;">
+              movia
+            </td>
+            <td style="text-align: center;" rowspan="1" colspan="4">
+              <br>
+            </td>
+          </tr>
+          <tr align="left">
+            <td rowspan="1" colspan="6">
+              <em>ពាក្យបញ្ជាប្រៀបធៀប (Comparison instructions)</em>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              cmpeq
+            </td>
+            <td style="text-align: center;">
+              cmpne
+            </td>
+            <td style="text-align: center;">
+              cmpge
+            </td>
+            <td style="text-align: center;">
+              cmpgeu
+            </td>
+            <td style="text-align: center;">
+              cmplt
+            </td>
+            <td style="text-align: center;">
+              cmpltu
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              cmpgt
+            </td>
+            <td style="text-align: center;">
+              cmpgtu
+            </td>
+            <td style="text-align: center;">
+              cmple
+            </td>
+            <td style="text-align: center;">
+              cmpleu
+            </td>
+            <td style="text-align: center;">
+              cmpeqi
+            </td>
+            <td style="text-align: center;">
+              cmpnei
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              cmpgei
+            </td>
+            <td style="text-align: center;">
+              cmpgeui
+            </td>
+            <td style="text-align: center;">
+              cmplti
+            </td>
+            <td style="text-align: center;">
+              cmpltui
+            </td>
+            <td style="text-align: center;">
+              cmpgti
+            </td>
+            <td style="text-align: center;">
+              cmpgtui
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              cmplei
+            </td>
+            <td style="text-align: center;">
+              cmpleui
+            </td>
+            <td style="text-align: center;" rowspan="1" colspan="4">
+              <br>
+            </td>
+          </tr>
+          <tr>
+            <td rowspan="1" colspan="6">
+              <em>ពាក្យបញ្ជាផ្ទាល់ខ្លួន (Custom instructions)</em>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              custom
+            </td>
+            <td rowspan="1" colspan="5">
+              <br>
+            </td>
+          </tr>
+          <tr>
+            <td rowspan="1" colspan="6">
+              <em>ពាក្យបញ្ជាផ្ទេរទិន្នន័យ (Data transfer instructions)</em>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              ldw
+            </td>
+            <td style="text-align: center;">
+              ldh
+            </td>
+            <td style="text-align: center;">
+              ldhu
+            </td>
+            <td style="text-align: center;">
+              ldb
+            </td>
+            <td style="text-align: center;">
+              ldbu
+            </td>
+            <td style="text-align: center;">
+              ldwio
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              ldhio
+            </td>
+            <td style="text-align: center;">
+              ldhuio
+            </td>
+            <td style="text-align: center;">
+              ldbio
+            </td>
+            <td style="text-align: center;">
+              ldbuio
+            </td>
+            <td style="text-align: center;">
+              stw
+            </td>
+            <td style="text-align: center;">
+              sth
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              stb
+            </td>
+            <td style="text-align: center;">
+              stwio
+            </td>
+            <td style="text-align: center;">
+              sthio
+            </td>
+            <td style="text-align: center;">
+              stbio
+            </td>
+            <td style="text-align: center;" rowspan="1" colspan="2">
+              <br>
+            </td>
+          </tr>
+          <tr>
+            <td rowspan="1" colspan="6">
+              <em>ពាក្យបញ្ជាគ្រប់គ្រងផ្សេងទៀត (Other control instructions)</em>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              trap
+            </td>
+            <td style="text-align: center;">
+              eret
+            </td>
+            <td style="text-align: center;">
+              break
+            </td>
+            <td style="text-align: center;">
+              bret
+            </td>
+            <td style="text-align: center;">
+              rdctl
+            </td>
+            <td style="text-align: center;">
+              wrctl
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              flushd
+            </td>
+            <td style="text-align: center;">
+              flushda
+            </td>
+            <td style="text-align: center;">
+              flushi
+            </td>
+            <td style="text-align: center;">
+              initd
+            </td>
+            <td style="text-align: center;">
+              initda
+            </td>
+            <td style="text-align: center;">
+              initi
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              flushp
+            </td>
+            <td style="text-align: center;">
+              sync
+            </td>
+            <td style="text-align: center;" rowspan="1" colspan="4">
+              <br>
+            </td>
+          </tr>
+          <tr>
+            <td rowspan="1" colspan="6">
+              <em>ពាក្យបញ្ជាគ្រប់គ្រងកម្មវិធី (Program control instructions)</em>
+            </td>
+          </tr>
+          <tr>
+            <td style="height: 19px; text-align: center;">
+              callr
+            </td>
+            <td style="text-align: center;">
+              ret
+            </td>
+            <td style="text-align: center;">
+              jmp
+            </td>
+            <td style="text-align: center;">
+              call
+            </td>
+            <td style="text-align: center;">
+              jmpi
+            </td>
+            <td style="text-align: center;">
+              br
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              bge
+            </td>
+            <td style="text-align: center;">
+              bgeu
+            </td>
+            <td style="text-align: center;">
+              blt
+            </td>
+            <td style="text-align: center;">
+              bltu
+            </td>
+            <td style="text-align: center;">
+              beq
+            </td>
+            <td style="text-align: center;">
+              bne
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              bgt
+            </td>
+            <td style="text-align: center;">
+              bgtu
+            </td>
+            <td style="text-align: center;">
+              ble
+            </td>
+            <td style="text-align: center;">
+              bleu
+            </td>
+            <td style="text-align: center;" rowspan="1" colspan="2">
+              <br>
+            </td>
+          </tr>
+          <tr>
+            <td rowspan="1" colspan="6">
+              <em>ពាក្យបញ្ជារំកិល និងបង្វិល (Shift and rotate instructions)</em>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              rol
+            </td>
+            <td style="text-align: center;">
+              ror
+            </td>
+            <td style="text-align: center;">
+              sll
+            </td>
+            <td style="text-align: center;">
+              sra
+            </td>
+            <td style="text-align: center;">
+              srl
+            </td>
+            <td style="text-align: center;">
+              roli
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              slli
+            </td>
+            <td style="text-align: center;">
+              srai
+            </td>
+            <td style="text-align: center;">
+              srli
+            </td>
+            <td style="text-align: center;" rowspan="1" colspan="3">
+              <br>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        រេជីស្ទ័រគ្រប់គ្រងដែលបានអនុវត្ត
+      </h2>
+      <table style="width: 852px; height: 157px;" border="1">
+        <tbody>
+          <tr>
+            <td style="width: 111px; text-align: center;">
+              <strong>រេជីស្ទ័រ</strong>
+            </td>
+            <td style="text-align: center;">
+              <strong>ឈ្មោះ</strong>
+            </td>
+            <td style="text-align: center;">
+              <strong>កំណត់សម្គាល់</strong>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              0
+            </td>
+            <td style="text-align: center;">
+              status
+            </td>
+            <td>
+              មានតែ <em>RSIE</em> ថេរនៅ 1 និង <em>PIE</em>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              1
+            </td>
+            <td style="text-align: center; width: 130.583px;">
+              estatus
+            </td>
+            <td style="width: 588.45px;">
+              <br>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              2
+            </td>
+            <td style="text-align: center;">
+              bstatus
+            </td>
+            <td>
+              <br>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              3
+            </td>
+            <td style="text-align: center;">
+              ienable
+            </td>
+            <td>
+              ចំនួនប៊ីតអាស្រ័យលើលក្ខណៈសម្បត្តិ <strong><em>Number of IRQ lines</em></strong>។
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">
+              4
+            </td>
+            <td style="text-align: center;">
+              ipending
+            </td>
+            <td>
+              ចំនួនប៊ីតអាស្រ័យលើលក្ខណៈសម្បត្តិ <strong><em>Number of IRQ lines</em></strong>។
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <a href="index.html">ត្រឡប់ទៅ <em>បណ្ណាល័យ SOC</em></a>
+      </p>
+    </div>
+  </body>
+</html>

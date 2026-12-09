@@ -1,0 +1,68 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>ឧបករណ៍ចែកទសភាគអណ្តែត (Floating Point Divider)</title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        <img class="iconlibs" src="../../../../icons/6464/divider.png" alt="Divider icon" width="32" height="32" align="middle">
+        <em>ឧបករណ៍ចែកទសភាគអណ្តែត (Floating Point Divider)</em>
+      </h1>
+      <table>
+        <tbody>
+          <tr>
+            <td><strong>បណ្ណាល័យ៖</strong></td>
+            <td><a href="index.html">នព្វន្តទសភាគអណ្តែត (Floating Point Arithmetic)</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>ឥរិយាបថ</h2>
+      <p>
+        សមាសភាគនេះចែកតំណាងចែកទសភាគអណ្តែតនៅលើច្រកចូលខាងលិចផ្នែកខាងលើ ដោយតួចែក
+        នៅលើច្រកចូលខាងលិចផ្នែកខាងក្រោម។ វាដាក់ផលចែកនៅលើច្រកចេញខាងកើត និងសំណល់ IEEE
+        នៅលើច្រកចេញខាងត្បូង។ លទ្ធផលទាំងពីរត្រូវបានបង្គត់ទៅទំហំទសភាគអណ្តែតដែលបានជ្រើសរើស។
+      </p>
+      <p>
+        សំណល់ IEEE គឺ <var>dividend</var> &minus; <var>divisor</var> &times; <var>n</var>
+        ដែល <var>n</var> គឺជាចំនួនគត់ដែលនៅជិតផលចែកពិតប្រាកដបំផុត។ ប្រសិនបើចំនួនគត់ពីរនៅជិតស្មើគ្នា
+        នោះចំនួនគត់គូត្រូវបានប្រើ។ នេះខុសពីសំណល់ដែលបង្កើតដោយការកាត់ផលចែកឆ្ពោះទៅរកសូន្យ។
+      </p>
+      <p>
+        ច្រកចេញ <var>ERR</var> រាយការណ៍អំពីផលចែក៖ វាមានតម្លៃ 1 នៅពេលផលចែកជា NaN និង 0
+        បើមិនដូច្នោះទេ។ ឧទាហរណ៍ តម្លៃកំណត់មិនមែនសូន្យដែលចែកនឹងសូន្យបង្កើតផលចែកអនន្ត
+        និងសំណល់ NaN ខណៈដែល <var>ERR</var> នៅតែជា 0។ ច្រកចូលដែលមានប៊ីតមិនស្គាល់
+        ឬកំហុសត្រូវបានបំប្លែងទៅជា NaN។
+      </p>
+      <h2>ជើងភ្ជាប់ (Pins)</h2>
+      <dl>
+        <dt>គែមខាងលិច ចុងខាងជើង (ច្រកចូល ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>តំណាងចែក។</dd>
+        <dt>គែមខាងលិច ចុងខាងត្បូង (ច្រកចូល ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>តួចែក។</dd>
+        <dt>គែមខាងកើត (ច្រកចេញ ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>ផលចែកទសភាគអណ្តែត។</dd>
+        <dt>គែមខាងត្បូង ចុងខាងកើត (ច្រកចេញ ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>សំណល់ IEEE។</dd>
+        <dt>គែមខាងត្បូង ចុងខាងលិច (ច្រកចេញ ទទឹងប៊ីត 1)</dt>
+        <dd><var>ERR</var>៖ 1 ប្រសិនបើផលចែកជា NaN; បើមិនដូច្នោះទេ 0។</dd>
+      </dl>
+      <h2>គុណលក្ខណៈ (Attributes)</h2>
+      <div class="attliste">
+        <dl>
+          <dt><b class="propertie">Float size</b></dt>
+          <dd>ទទឹងទសភាគអណ្តែតនៃច្រកចូលទាំងពីរ និងច្រកចេញនព្វន្តទាំងពីរ៖ 8, 16, 32 ឬ 64 ប៊ីត។</dd>
+        </dl>
+      </div>
+      <h2>ឥរិយាបថឧបករណ៍ចុចកែតម្លៃ (Poke Tool)</h2>
+      <p>គ្មាន។</p>
+      <h2>ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)</h2>
+      <p>គ្មាន។</p>
+      <p><b>ត្រឡប់ទៅ</b> <a href="index.html">បណ្ណាល័យនព្វន្តទសភាគអណ្តែត</a></p>
+    </div>
+  </body>
+</html>

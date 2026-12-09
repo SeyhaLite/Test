@@ -1,0 +1,80 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="changed" content="2026-10-14T00:00:00.000000000">
+  <meta http-equiv="content-type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Language" content="km">
+  <title>NE555</title>
+  <link rel="stylesheet" type="text/css" href="../../style.css">
+</head>
+
+<body>
+  <div class="maindiv">
+    <h1>
+      <img class="iconlibs" src="../../../../icons/6464/ne555icon.png" alt="NE555 icon" width="32" height="32"
+        align="middle"> <em>NE555</em>
+    </h1>
+    <table>
+      <tbody>
+        <tr>
+          <td><strong>បណ្ណាល័យ៖</strong></td>
+          <td><a href="index.html">ច្រកចូល/ច្រកចេញបន្ថែម (Input/Output-Extra)</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>ដំណើរការ</h2>
+    <p>
+      ក្លែងធ្វើសៀគ្វីរួមកំណត់ពេល NE555 បុរាណ។ គាំទ្ររបៀបប្រតិបត្តិការពីរ៖
+      <strong>Astable</strong> និង <strong>Monostable</strong>។ ការកំណត់ពេលវេលាត្រូវបានក្លែងធ្វើតាមពេលវេលាពិតដែលភ្ជាប់ជាមួយម៉ាស៊ីនក្លែងធ្វើ។
+    </p>
+
+    <h2>ជើង (Pins)</h2>
+    <dl>
+      <dt>OUT</dt>
+      <dd>ច្រកចេញឌីជីថល 1-bit ដែលបញ្ជូនជីពចរដែលបានបង្កើត។</dd>
+      <dt>TRIG</dt>
+      <dd>ច្រកចូលកេះសកម្មទាប (Active-low trigger input)។</dd>
+    </dl>
+
+    <h2>លក្ខណៈសម្បត្តិ</h2>
+    <dl>
+      <dt>Mode</dt>
+      <dd>របៀបប្រតិបត្តិការ៖ <q>Astable</q> ឬ <q>Monostable</q>។</dd>
+      <dt>Resistor R1 (1 k&Omega; ដល់ 10 M&Omega;)</dt>
+      <dd>
+        រេស៊ីស្តង់កំណត់ពេល R1 ចាប់ពី 1&nbsp;k&Omega; ដល់ 10&nbsp;M&Omega;។ តម្លៃលំនាំដើមគឺ 71.66&nbsp;k&Omega; (71660&nbsp;&Omega;)។
+      </dd>
+      <dt>Capacitor C1 (10 &micro;F ដល់ 1000 &micro;F)</dt>
+      <dd>
+        កុងដង់សាទ័រកំណត់ពេល C1 ចាប់ពី 10&nbsp;&micro;F ដល់ 1000&nbsp;&micro;F។ តម្លៃលំនាំដើមគឺ 10&nbsp;&micro;F។
+      </dd>
+    </dl>
+
+    <h2>ការបញ្ចូលតម្លៃ</h2>
+    <p>
+      តម្លៃដែលមានបុព្វបទគឺជាបរិមាណដាច់ខាត។ អក្សរបុព្វបទប្រកាន់អក្សរធំនិងតូច៖
+      <code>M</code> គឺ មេហ្គា (mega) និង <code>m</code> គឺ មីលី (milli)។ និមិត្តសញ្ញាហ្វារ៉ាដគឺអក្សរធំ <code>F</code>។ ពាក្យ <code>ohm</code>, <code>ohms</code>, <code>farad</code> និង <code>farads</code> ត្រូវបានទទួលយកដោយមិនប្រកាន់អក្សរធំឬតូច។ ដកឃ្លាត្រូវបានមិនអើពើ។ លេខទទេគឺ អូម សម្រាប់ R1 និង មីក្រូហ្វារ៉ាដ សម្រាប់ C1 ដែលជាឯកតាត្រូវបានរក្សាទុកក្នុងឯកសារសៀគ្វីផងដែរ។ តម្លៃត្រូវតែស្មើនឹងឯកតាគត់ដែលបានរក្សាទុក ដូច្នេះ <code>71.66k</code> គឺ 71660&nbsp;&Omega; ហើយ <code>10.5&micro;F</code> ត្រូវបានបដិសេធ។
+    </p>
+
+    <h2>រូបមន្តកំណត់ពេល</h2>
+    <ul>
+      <li><b>Astable:</b> <em>T (ms) = 0.693 &times; (1000 + 2 &times; R<sub>1</sub>[Ohm]) &times;
+          C<sub>1</sub>[&micro;F] / 1000</em></li>
+      <li><b>Monostable:</b> <em>T (ms) = 1.1 &times; R<sub>1</sub>[Ohm] &times; C<sub>1</sub>[&micro;F] / 1000</em>
+      </li>
+    </ul>
+
+    <h2>ចន្លោះប្រេកង់ និងពេលវេលា</h2>
+    <ul>
+      <li><b>Astable:</b> ប្រេកង់លំយោលរហូតដល់ 48&nbsp;Hz (ខួបចាប់ពី 21&nbsp;ms)</li>
+      <li><b>Monostable:</b> ទទឹងជីពចរចាប់ពី 11&nbsp;ms</li>
+    </ul>
+
+    <p><a href="../index.html">ត្រឡប់ទៅ <em>ឯកសារយោងបណ្ណាល័យសមាសភាគ</em></a></p>
+  </div>
+</body>
+
+</html>

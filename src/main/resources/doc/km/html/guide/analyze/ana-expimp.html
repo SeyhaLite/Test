@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2021-06-12T10:36:10.000000000">
+    <meta name="changed" content="2021-01-12T10:36:10.000000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      ប៊ូតុង Export / Import Table
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        ប៊ូតុង Export / Import Table
+      </h1>
+      <p>
+	   ប៊ូតុងទាំងពីរ <b class="button">Import table</b> និង <b class="button">Export table</b> អនុញ្ញាតឱ្យរក្សាទុក និងផ្ទុកឡើងវិញនូវនិយមន័យតារាងការពិតរៀងៗខ្លួន។
+      </p>
+      <p>
+        ព័ត៌មានត្រូវបានរក្សាទុកក្នុងឯកសារ TEXT ដែលមានទម្រង់ដូចនេះ៖
+      </p>
+      <blockquote>
+        <pre>a b c_in | s c_out
+~~~~~~~~~~~~~~~~~~
+0 0  0   | 0   0  
+0 0  1   | 1   0  
+0 1  0   | 1   0  
+0 1  1   | 0   1  
+1 0  0   | 1   0  
+1 0  1   | 0   1  
+1 1  0   | 0   1  
+1 1  1   | 1   1</pre>
+      </blockquote>ច្បាប់ខាងក្រោមត្រូវបានអនុវត្ត៖
+      <ul>
+        <li>អ្វីៗទាំងអស់បន្ទាប់ពី '#' គឺជាមតិយោបល់ (comment) ហើយនឹងត្រូវបានមិនអើពើ។
+        </li>
+        <li>បន្ទាត់ទទេ និងបន្ទាត់បំបែក (ឧទាហរណ៍ ~~~~~~) ត្រូវបានមិនអើពើ។
+        </li>
+        <li>រក្សាឈ្មោះជួរឈរឱ្យសាមញ្ញ (គ្មានដកឃ្លា សញ្ញាវណ្ណយុត្តិ ។ល។)។
+        </li>
+        <li>'Name[N..0]' បង្ហាញពីអថេរ N+1 ប៊ីត ខណៈដែល 'Name' តែឯងបង្ហាញពីអថេរ 1 ប៊ីត។
+        </li>
+        <li>អ្នកអាចប្រើ 'x' ឬ '-' ដើម្បីបង្ហាញថាប៊ីតធាតុចូល និងធាតុចេញណាខ្លះដែលត្រូវមិនអើពើ។
+        </li>
+        <li>អ្នកអាចប្រើទម្រង់គោលពីរ (ឧទាហរណ៍ '10100011xxxx') ឬទម្រង់គោលដប់ប្រាំមួយ (ឧទាហរណ៍ 'C3x')។ Logisim នឹងកំណត់ថាមួយណាជាមួយណា។
+        </li>
+      </ul>
+      <p>
+        អ្នកអាចនាំចេញតារាងទៅឯកសារ កែប្រែវា ហើយនាំចូលវាម្តងទៀត។ នេះអាចជាជំនួយដ៏មានប្រយោជន៍សម្រាប់តារាងស្មុគស្មាញ។
+      </p>
+      <p>
+        <b>បន្ទាប់៖</b> <a href="ana-table.html#impexp">ការកែសម្រួលតារាងការពិត</a>។
+      </p>
+    </div>
+  </body>
+</html>

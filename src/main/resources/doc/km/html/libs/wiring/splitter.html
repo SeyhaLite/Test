@@ -1,0 +1,210 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2021-07-18T10:59:00.000000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      ឧបករណ៍បំបែក (Splitter)
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        <img class="iconlibs" src="../../../../icons/6464/splitter.png" alt="#########" height="32" width="32"> <em>ឧបករណ៍បំបែក (Splitter)</em>
+      </h1>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <strong>បណ្ណាល័យ៖</strong>
+            </td>
+            <td>
+              <a href="index.html">ការតភ្ជាប់ខ្សែ (Wiring)</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>បានណែនាំ៖&nbsp;</strong>
+            </td>
+            <td>
+              2.0 Beta 1 (ក្នុងបណ្ណាល័យ Base, ផ្លាស់ទីទៅ Wiring ក្នុង 2.7.0)
+            </td>
+          </tr>
+          <tr>
+            <td valign="top">
+              <strong>រូបរាង៖</strong>
+            </td>
+            <td valign="top">
+              <img class="notscal" src="../../../../img-libs/splitter.png" alt="#########" width="24" height="44">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        ឥរិយាបថ
+      </h2>
+      <p>
+        ឧបករណ៍បំបែកបង្កើតទំនាក់ទំនងរវាងតម្លៃច្រើនប៊ីត និងសំណុំរងដាច់ដោយឡែកជាច្រើននៃប៊ីតទាំងនោះ។ ទោះបីជាឈ្មោះរបស់វាជាឧបករណ៍បំបែកក៏ដោយ វាអាចបំបែកតម្លៃច្រើនប៊ីតទៅជាផ្នែកសមាសភាគ ឬវាអាចផ្សំផ្នែកសមាសភាគទៅជាតម្លៃច្រើនប៊ីត — ឬតាមពិតវាអាចធ្វើទាំងពីរក្នុងពេលតែមួយ។ ការពិពណ៌នាពេញលេញបន្ថែមទៀតអំពីឧបករណ៍បំបែកមាននៅក្នុងផ្នែក <a class="refguide" href="../../guide/feature/fet-splitting.html">Splitters</a> នៃ <a href="../index.html">សៀវភៅណែនាំអ្នកប្រើប្រាស់</a>។
+      </p>
+      <p>
+        Logisim ចាត់ទុកឧបករណ៍បំបែកជាពិសេសនៅពេលបញ្ជូនតម្លៃនៅក្នុងសៀគ្វី៖ ខណៈពេលដែលសមាសភាគផ្សេងទៀតទាំងអស់មានការពន្យារពេលដែលបានគណនាសម្រាប់គោលបំណងនៃការក្លែងធ្វើឥរិយាបថរបស់វា តម្លៃឆ្លងកាត់ឧបករណ៍បំបែក (ក៏ដូចជាខ្សែភ្លើង) ភ្លាមៗ។
+      </p>
+      <p>
+        <b class="note">ចំណាំ៖</b> ពាក្យ <em>splitter</em> គឺជាពាក្យមិនស្តង់ដារ ដែលមានតែនៅក្នុង Logisim តាមដែលខ្ញុំដឹង។ ខ្ញុំមិនដឹងពីពាក្យស្តង់ដារណាមួយសម្រាប់គោលគំនិតបែបនេះទេ ពាក្យតែមួយគត់ដែលខ្ញុំធ្លាប់ឮប្រើគឺ <em>bus ripper</em> ប៉ុន្តែពាក្យនេះហាក់ដូចជាធ្ងន់ធ្ងរពេកសម្រាប់ចំណូលចិត្តរបស់ខ្ញុំ។
+      </p>
+      <h2>
+        ជើង (Pins)
+      </h2>
+      <p>
+        ដើម្បីបែងចែកចំណុចតភ្ជាប់ជាច្រើនសម្រាប់ឧបករណ៍បំបែក យើងហៅចំណុចតភ្ជាប់តែមួយនៅម្ខាងថាជា <em>ចុងរួម (combined end)</em> ហើយយើងហៅចំណុចតភ្ជាប់ច្រើននៅម្ខាងទៀតថាជា <em>ចុងបំបែក (split ends)</em>។ (សូមមើលរូបខាងក្រោម)
+      </p>
+	   <center>
+        <table>
+          <tbody>
+            <tr>
+              <td></td>
+              <td valign="top">
+                ប៊ឺស (Bus)
+              </td>
+              <td>
+                <img src="../../../../img-libs/splitter-right.png" alt="#########">
+              </td>
+              <td>
+                ចុងបំបែក (Split ends)
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </center>
+      <dl>
+	  <dd></dd>
+        <dt>
+          <b class="propertie">Bus :</b>
+        </dt>
+		<dd>
+		  ទទឹងប៊ីតរបស់ប៊ឺសត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ <b class="propertie">Bit width</b> ហើយវាជាតម្លៃរាប់ខ្សែភ្លើងទាំងអស់ដែលឆ្លងកាត់ប៊ឺស។
+		</dd>
+		<dt>
+		  <b class="propertie">Split ends :</b>
+		</dt>
+         <dd>
+          ទទឹងប៊ីតនៃចុងបញ្ចប់ត្រូវបានកំណត់ដោយទទឹងប៊ីតរបស់ប៊ឺសចែក (ការចែកលេខគត់) ដោយចំនួនចុងបញ្ចប់។ ក្នុងករណីផ្សេងទៀត ទទឹងនឹងត្រូវបានចែកចាយតាមវិធីប្រភាគមានតុល្យភាព។
+          ឧទាហរណ៍ ប៊ឺស 10-ប៊ីត ដែលមានចុងបញ្ចប់ 4 នឹងមានចុងបញ្ចប់ 3-ប៊ីតចំនួនពីរ និងចុងបញ្ចប់ 2-ប៊ីតចំនួនពីរ។
+        </dd>
+      </dl>
+    
+	<h2>
+        លក្ខណៈសម្បត្តិ
+      </h2>
+      <p>
+        នៅពេលសមាសភាគត្រូវបានជ្រើសរើស ឬកំពុងត្រូវបានបន្ថែម លេខ <b class="tkeybd">0</b> ដល់ <b class="tkeybd">9</b> ផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Fan Out</b> របស់វា <b class="tkeybd">Alt-0</b> ដល់ <b class="tkeybd">Alt-9</b> ផ្លាស់ប្តូរទាំងលក្ខណៈសម្បត្តិ <b class="propertie">Fan Out</b> និង <b class="propertie">Bit Width In</b> ហើយគ្រាប់ចុចព្រួញផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Facing</b> របស់វា។
+      </p>
+	  <div class="attliste">
+      <dl>
+        <dt>
+          <b class="propertie">Facing</b>
+        </dt>
+        <dd>
+          <p>
+            ទីតាំងនៃចុងបំបែកធៀបនឹងចុងរួម។
+          </p>
+        </dd>
+        <dt>
+          <b class="propertie">Fan Out</b>
+        </dt>
+        <dd>
+          <p>
+            ចំនួននៃចុងបំបែក។
+          </p>
+        </dd>
+        <dt>
+          <b class="propertie">Bit Width In</b>
+        </dt>
+        <dd>
+          <p>
+            ទទឹងប៊ីតរបស់ប៊ឺស។
+          </p>
+        </dd>
+        <dt>
+          <b class="propertie">Appearance</b>
+        </dt>
+        <dd>
+          <p>
+            គាំទ្រវិធីផ្សេងៗគ្នានៃការបង្ហាញឧបករណ៍បំបែកនៅក្នុងសៀគ្វី។ ជម្រើស <q>Left-handed</q> (លំនាំដើម) គូរឆ្អឹងខ្នងទៅខាងឆ្វេងពីចុងរួម ដោយមានបន្ទាត់ដាក់ស្លាកចេញពីឆ្អឹងខ្នងសម្រាប់ចុងបំបែកនីមួយៗ។ ជម្រើស <q>Right-handed</q> គឺដូចគ្នា លើកលែងតែឆ្អឹងខ្នងទៅខាងស្តាំ (ប្រសិនបើអ្នកបែរមុខតាមលក្ខណៈសម្បត្តិ Facing)។ ជម្រើស <q>Centered</q> ដាក់ឆ្អឹងខ្នងនៅកណ្តាល ដូច្នេះវាទៅក្នុងទិសដៅប្រហាក់ប្រហែលគ្នាខាងឆ្វេង និងខាងស្តាំ។ ហើយជម្រើស <q>Legacy</q> គូរបន្ទាត់អង្កត់ទ្រូងទៅចុងបំបែកនីមួយៗដោយគ្មានស្លាក ជម្រើសនេះគឺសម្រាប់ភាពឆបគ្នាជាមួយកំណែចាស់ជាង 2.7.0 ជាចម្បង នៅពេលដែលនេះជាជម្រើសតែមួយគត់សម្រាប់រូបរាងឧបករណ៍បំបែក។
+          </p>
+		  <center>
+            <table>
+              <tbody>
+                <tr>
+                  <td>
+                    <img class="notscal" src="../../../../img-libs/splitter-left.png" alt="#########" align="middle">
+                  </td>
+                  <td>
+                    <img class="notscal"  src="../../../../img-libs/splitter-right.png" alt="#########" align="middle">
+                  </td>
+                  <td>
+                    <img class="notscal"  src="../../../../img-libs/splitter-center.png" alt="#########" align="middle">
+                  </td>
+                  <td>
+                    <img class="notscal"  src="../../../../img-libs/splitter-legacy.png" alt="#########" align="middle">
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    ខាងឆ្វេង (Left-handed)
+                  </td>
+                  <td>
+                    ខាងស្តាំ (Right-handed)
+                  </td>
+                  <td>
+                    កណ្តាល (Centered)
+                  </td>
+                  <td>
+                    បុរាណ (Legacy)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </center>
+        </dd>
+		<dt>
+          <b class="propertie">Spacing</b>
+      </dt>
+      <dd>
+	    កំណត់គម្លាតរវាងចុងបញ្ចប់។
+      </dd>
+        <dt>
+          <b class="propertie">Bit <var>x</var></b>
+        </dt>
+        <dd>
+          <p>
+            លិបិក្រមនៃចុងបំបែកដែលប៊ីត <var>x</var> នៃចុងរួមត្រូវគ្នា។ ចុងបំបែកត្រូវបានដាក់លិបិក្រមដោយចាប់ផ្តើមពី 0 នៅផ្នែកខាងលើ (សម្រាប់ឧបករណ៍បំបែកដែលបែរមុខទៅខាងកើត ឬខាងលិច) ឬពី 0 នៅផ្នែកខាងឆ្វេង/ខាងលិច (សម្រាប់ឧបករណ៍បំបែកដែលបែរមុខទៅខាងជើង ឬខាងត្បូង)។ ប៊ីតមួយអាចត្រូវបានបញ្ជាក់ថាមិនត្រូវគ្នានឹងចុងបំបែកណាមួយឡើយ។ គ្មានវិធីណាដែលប៊ីតមួយអាចត្រូវគ្នានឹងចុងបំបែកច្រើននោះទេ។
+          </p>
+          <p>
+            ជួនកាលអ្នកអាចជៀសវាងការកែសម្រួលលក្ខណៈសម្បត្តិ Bit <var>x</var> នីមួយៗដោយបើកម៉ឺនុយលេចឡើងសម្រាប់ឧបករណ៍បំបែក (ជាធម្មតាដោយចុចខាងស្តាំ ឬ control-click លើវា)។ ម៉ឺនុយលេចឡើងរួមមានជម្រើសដែលមានស្លាក Distribute Ascending និង Distribute Descending។ ជម្រើស Distribute Ascending ចែកចាយប៊ីតដូច្នេះចុងបំបែកនីមួយៗទទួលបានចំនួនប៊ីតដូចគ្នា ដោយចាប់ផ្តើមពីចុង 0។ (ប្រសិនបើចំនួនចុងបំបែកមិនចែកដាច់ទៅក្នុងចំនួនប៊ីតទេ នោះប៊ីតត្រូវបានចែកចាយឱ្យស្មើគ្នាតាមដែលអាចធ្វើទៅបាន។) Distribute Descending ធ្វើដូចគ្នា ប៉ុន្តែចាប់ផ្តើមពីចុងដែលមានលេខខ្ពស់បំផុត។
+          </p>
+        </dd>
+      </dl>
+	  </div>
+      <h2>
+        ឥរិយាបថឧបករណ៍ចុច (Poke Tool)
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <h2>
+        ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <p>
+        <b>ត្រឡប់ទៅ</b> <a href="../index.html">ឯកសារយោងបណ្ណាល័យ</a>
+      </p>
+    </div>
+  </body>
+</html>

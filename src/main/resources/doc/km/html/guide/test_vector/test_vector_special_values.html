@@ -1,0 +1,39 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<html lang="km">
+<head>
+	<META name="viewport" content="width=device-width, initial-scale=1.0"> 
+	<meta name="created" content="2018-10-23T06:18:10.521000000"/>
+	<meta name="changed" content="2018-10-23T06:18:42.262000000"/>
+	<META http-equiv="content-type" content="text/html; charset=UTF-8">
+	<META http-equiv="Content-Language" content="km">
+	<title>តម្លៃពិសេស</title>
+	<link rel="stylesheet" type="text/css" href="../../style.css">
+	<link rel="stylesheet" type="text/css" href="codefix.css">
+</head>
+<body>
+
+<h1>តម្លៃពិសេស</h1>
+
+<p>ទម្រង់ Test Vector គាំទ្រតម្លៃពិសេសពីរសម្រាប់ការសាកល្បងដែលមានភាពបត់បែនជាងមុន៖</p>
+
+<ul>
+<li><strong>&lt;DC&gt;</strong> (Don't Care)៖ នៅពេលប្រើសម្រាប់ម្ជុលធាតុចេញ តម្លៃនេះតែងតែជាប់ដោយមិនគិតពីធាតុចេញពិតប្រាកដឡើយ។ នេះមានប្រយោជន៍នៅពេលដែលអ្នកមិនខ្វល់អំពីធាតុចេញជាក់លាក់មួយចំនួនក្នុងអំឡុងពេលសាកល្បង។ មិនប្រកាន់អក្សរតូចធំទេ (<code>&lt;dc&gt;</code> ក៏ដំណើរការដែរ)។</li>
+<li><strong>&lt;float&gt;</strong>៖ នៅពេលប្រើសម្រាប់ម្ជុលធាតុចូល វាបញ្ជូនតម្លៃអណ្តែត (high-impedance)។ នៅពេលប្រើសម្រាប់ម្ជុលធាតុចេញ វារំពឹងថាធាតុចេញនឹងអណ្តែត (តម្លៃ UNKNOWN)។ មិនប្រកាន់អក្សរតូចធំទេ (<code>&lt;FLOAT&gt;</code> ក៏ដំណើរការដែរ)។</li>
+</ul>
+
+<p>នេះគឺជាឧទាហរណ៍ដោយប្រើតម្លៃពិសេស៖</p>
+<pre class="code">
+# Test with don't care and floating values
+Input   Enable Output  &lt;set&gt; &lt;seq&gt;
+1       1      &lt;DC&gt;    0     0
+&lt;float&gt; 0      &lt;float&gt; 0     0
+</pre>
+
+<p>នៅក្នុងការសាកល្បងដំបូង ធាតុចេញត្រូវបានសម្គាល់ថាជា don't care ដូច្នេះតម្លៃធាតុចេញណាមួយនឹងជាប់។ នៅក្នុងការសាកល្បងទីពីរ ធាតុចូលគឺអណ្តែត ហើយធាតុចេញត្រូវបានរំពឹងថានឹងអណ្តែតផងដែរ។</p>
+
+<p>
+	<b>មុន៖</b> <a href="test_vector_file_format.html">ទម្រង់ឯកសារ Test Vector</a> | <b>បន្ទាប់៖</b> <a href="test_vector_sequential.html">ការសាកល្បងតាមលំដាប់</a>។
+</p>
+
+</body>
+</html>

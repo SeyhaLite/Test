@@ -1,0 +1,235 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2018-10-23T06:18:42.262000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      ឧបករណ៍បង្កើនលេខកូដ Gray (Gray Code Incrementer)
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class=codediv>
+      <h1>
+        ឧបករណ៍បង្កើនលេខកូដ Gray (Gray Code Incrementer)
+      </h1>
+      <p>
+        សមាសភាគនីមួយៗដែលរួមបញ្ចូលក្នុងបណ្ណាល័យត្រូវបានកំណត់ដោយបង្កើត subclass នៃ <code>InstanceFactory</code> ដែលមាននៅក្នុងកញ្ចប់ <code>com.cburch.logisim.instance</code>។ Subclass នេះមានកូដទាំងអស់ដែលពាក់ព័ន្ធ។
+      </p>
+      <p>
+        (នៅទីនេះ យើងកំពុងពិពណ៌នាអំពី API សម្រាប់កំណែបច្ចុប្បន្ននៃ Logisim។ អ្នកអាចរកឃើញបណ្ណាល័យមួយចំនួនដែលបង្កើតឡើងសម្រាប់កំណែចាស់ៗនៃ Logisim ដែលសមាសភាគត្រូវបានបង្កើតដោយកំណត់ថ្នាក់ពីរ មួយពង្រីក <code>Component</code> និងមួយទៀតពង្រីក <code>ComponentFactory</code>។ កំណែ 2.3.0 បានណែនាំ API <code>InstanceFactory</code> ដែលសាមញ្ញជាងឆ្ងាយ; បច្ចេកទេសចាស់ត្រូវបានឈប់ប្រើហើយ។)
+      </p>
+      <p>
+        កញ្ចប់ Logisim ចំនួនបីកំណត់ថ្នាក់ភាគច្រើនដែលពាក់ព័ន្ធនឹងការកំណត់បណ្ណាល័យសមាសភាគ។
+      </p>
+      <dl>
+        <dt>
+          <code>com.cburch.logisim.instance</code>
+        </dt>
+        <dd>
+          <p>
+            មានថ្នាក់ដែលទាក់ទងជាពិសេសទៅនឹងការកំណត់សមាសភាគ រួមទាំងថ្នាក់ <code>InstanceFactory</code>, <code>InstanceState</code>, <code>InstancePainter</code> និង <code>Instance</code>។
+          </p>
+        </dd>
+        <dt>
+          <code>com.cburch.logisim.data</code>
+        </dt>
+        <dd>
+          <p>
+            មានថ្នាក់ដែលទាក់ទងនឹងធាតុទិន្នន័យដែលភ្ជាប់ជាមួយសមាសភាគ ដូចជាថ្នាក់ <code>Bounds</code> សម្រាប់តំណាងឱ្យចតុកោណកែងព្រំដែន ឬថ្នាក់ <code>Value</code> សម្រាប់តំណាងឱ្យតម្លៃដែលអាចមាននៅលើខ្សែភ្លើង។
+          </p>
+        </dd>
+        <dt>
+          <code>com.cburch.logisim.tools</code>
+        </dt>
+        <dd>
+          <p>
+            មានថ្នាក់ដែលទាក់ទងនឹងការកំណត់បណ្ណាល័យ។
+          </p>
+        </dd>
+      </dl>
+      <h2>
+        អំពីលេខកូដ Gray
+      </h2>
+      <p>
+        មុនពេលយើងបន្ត សូមឱ្យខ្ញុំពិពណ៌នាដោយសង្ខេបអំពីលេខកូដ Gray ដែលឧទាហរណ៍ទាំងនេះផ្អែកលើ។ វាមិនសំខាន់ប៉ុន្មានទេសម្រាប់ការយល់ដឹងពីរបៀបដែលឧទាហរណ៍ទាំងនេះដំណើរការ ដូច្នេះអ្នកអាចរំលងទៅកូដខាងក្រោមបានដោយសុវត្ថិភាពប្រសិនបើអ្នកចង់ - ជាពិសេសប្រសិនបើអ្នកស្គាល់លេខកូដ Gray រួចហើយ។
+      </p>
+      <p>
+        លេខកូដ Gray គឺជាបច្ចេកទេសមួយ (ដាក់ឈ្មោះតាម Frank Gray) សម្រាប់រំកិលតាមលំដាប់ <var>n</var>-ប៊ីត ដោយមានតែប៊ីតមួយប៉ុណ្ណោះដែលផ្លាស់ប្តូរសម្រាប់ជំហាននីមួយៗ។ ជាឧទាហរណ៍ សូមពិចារណាលេខកូដ Gray 4-ប៊ីត ដែលរាយខាងក្រោម។
+      </p>
+      <blockquote>
+        <table>
+          <tbody>
+            <tr>
+              <td valign="top">
+                000<u>0</u><br>
+                00<u>0</u>1<br>
+                001<u>1</u><br>
+                0<u>0</u>10
+              </td>
+              <td>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              </td>
+              <td valign="top">
+                011<u>0</u><br>
+                01<u>1</u>1<br>
+                010<u>1</u><br>
+                <u>0</u>100
+              </td>
+              <td>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              </td>
+              <td valign="top">
+                110<u>0</u><br>
+                11<u>0</u>1<br>
+                111<u>1</u><br>
+                1<u>1</u>10
+              </td>
+              <td>
+                &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+              </td>
+              <td valign="top">
+                101<u>0</u><br>
+                10<u>1</u>1<br>
+                100<u>1</u><br>
+                <u>1</u>000
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </blockquote>
+      <p>
+        តម្លៃនីមួយៗមានប៊ីតដែលគូសបន្ទាត់ពីក្រោមដែលនឹងផ្លាស់ប្តូរសម្រាប់តម្លៃបន្ទាប់នៅក្នុងលំដាប់។ ឧទាហរណ៍ បន្ទាប់ពី 0000 មក 0001 ដែលប៊ីតចុងក្រោយត្រូវបានប្តូរ ដូច្នេះប៊ីតចុងក្រោយត្រូវបានគូសបន្ទាត់ពីក្រោម។
+      </p>
+      <p>
+        សមាសភាគដែលភ្ជាប់មកជាមួយរបស់ Logisim មិនរួមបញ្ចូលអ្វីដែលធ្វើការជាមួយលេខកូដ Gray ទេ។ ប៉ុន្តែអ្នករចនាអេឡិចត្រូនិចយល់ថាលេខកូដ Gray មានប្រយោជន៍ម្តងម្កាល។ ករណីគួរឱ្យកត់សម្គាល់ជាពិសេសនៃលេខកូដ Gray គឺនៅតាមបណ្តោយអ័ក្សនៅក្នុងផែនទី Karnaugh។
+      </p>
+      <h2>
+        GrayIncrementer
+      </h2>
+      <p>
+        នេះគឺជាឧទាហរណ៍តិចតួចបំផុតដែលបង្ហាញពីធាតុសំខាន់ៗក្នុងការកំណត់សមាសភាគ។ សមាសភាគពិសេសនេះគឺជាឧបករណ៍បង្កើន (incrementer) ដែលទទួលយកធាតុចូលច្រើនប៊ីត ហើយបង្កើតលេខកូដ Gray បន្ទាប់តាមលំដាប់។
+      </p>
+      <pre>package com.cburch.gray;
+
+import com.cburch.logisim.data.Attribute;
+import com.cburch.logisim.data.BitWidth;
+import com.cburch.logisim.data.Bounds;
+import com.cburch.logisim.data.Value;
+import com.cburch.logisim.instance.InstanceFactory;
+import com.cburch.logisim.instance.InstancePainter;
+import com.cburch.logisim.instance.InstanceState;
+import com.cburch.logisim.instance.Port;
+import com.cburch.logisim.instance.StdAttr;
+
+/** This component takes a multibit input and outputs the value that follows it
+ * in Gray Code. For instance, given input 0100 the output is 1100. */
+class GrayIncrementer extends InstanceFactory {
+    /* Note that there are no instance variables. There is only one instance of
+     * this class created, which manages all instances of the component. Any
+     * information associated with individual instances should be handled
+     * through attributes. For GrayIncrementer, each instance has a "bit width"
+     * that it works with, and so we'll have an attribute. */
+
+    /** The constructor configures the factory. */
+    GrayIncrementer() {
+        super("Gray Code Incrementer");
+        
+        /* This is how we can set up the attributes for GrayIncrementers. In
+         * this case, there is just one attribute - the width - whose default
+         * is 4. The StdAttr class defines several commonly occurring
+         * attributes, including one for "bit width." It's best to use those
+         * StdAttr attributes when appropriate: A user can then select several
+         * components (even from differing factories) with the same attribute
+         * and modify them all at once. */
+        setAttributes(new Attribute[] { StdAttr.WIDTH },
+                new Object[] { BitWidth.create(4) });
+        
+        /* The "offset bounds" is the location of the bounding rectangle
+         * relative to the mouse location. Here, we're choosing the component to
+         * be 30x30, and we're anchoring it relative to its primary output
+         * (as is typical for Logisim), which happens to be in the center of the
+         * east edge. Thus, the top left corner of the bounding box is 30 pixels
+         * west and 15 pixels north of the mouse location. */
+        setOffsetBounds(Bounds.create(-30, -15, 30, 30));
+        
+        /* The ports are locations where wires can be connected to this
+         * component. Each port object says where to find the port relative to
+         * the component's anchor location, then whether the port is an
+         * input/output/both, and finally the expected bit width for the port.
+         * The bit width can be a constant (like 1) or an attribute (as here).
+         */
+        setPorts(new Port[] {
+                new Port(-30, 0, Port.INPUT, StdAttr.WIDTH),
+                new Port(0, 0, Port.OUTPUT, StdAttr.WIDTH),
+            });
+    }
+
+    /** Computes the current output for this component. This method is invoked
+     * any time any of the inputs change their values; it may also be invoked in
+     * other circumstances, even if there is no reason to expect it to change
+     * anything. */
+    public void propagate(InstanceState state) {
+        // First we retrieve the value being fed into the input. Note that in
+        // the setPorts invocation above, the component's input was included at
+        // index 0 in the parameter array, so we use 0 as the parameter below.
+        Value in = state.getPort(0);
+        
+        // Now compute the output. We've farmed this out to a helper method,
+        // since the same logic is needed for the library's other components.
+        Value out = nextGray(in);
+        
+        // Finally we propagate the output into the circuit. The first parameter
+        // is 1 because in our list of ports (configured by invocation of
+        // setPorts above) the output is at index 1. The second parameter is the
+        // value we want to send on that port. And the last parameter is its
+        // "delay" - the number of steps it will take for the output to update
+        // after its input.
+        state.setPort(1, out, out.getWidth() + 1);
+    }
+
+    /** Says how an individual instance should appear on the canvas. */
+    public void paintInstance(InstancePainter painter) {
+        // As it happens, InstancePainter contains several convenience methods
+        // for drawing, and we'll use those here. Frequently, you'd want to
+        // retrieve its Graphics object (painter.getGraphics) so you can draw
+        // directly onto the canvas.
+        painter.drawRectangle(painter.getBounds(), "G+1");
+        painter.drawPorts();
+    }
+    
+    /** Computes the next gray value in the sequence after prev. This static
+     * method just does some bit twiddling; it doesn't have much to do with
+     * Logisim except that it manipulates Value and BitWidth objects. */
+    static Value nextGray(Value prev) {
+        BitWidth bits = prev.getBitWidth();
+        if(!prev.isFullyDefined()) return Value.createError(bits);
+        int x = prev.toIntValue();
+        int ct = (x &gt;&gt; 16) ^ x; // compute parity of x
+        ct = (ct &gt;&gt; 8) ^ ct;
+        ct = (ct &gt;&gt; 4) ^ ct;
+        ct = (ct &gt;&gt; 2) ^ ct;
+        ct = (ct &gt;&gt; 1) ^ ct;
+        if((ct &amp; 1) == 0) { // if parity is even, flip 1's bit
+            x = x ^ 1;
+        } else { // else flip bit just above last 1
+            int y = x ^ (x &amp; (x - 1)); // first compute the last 1
+            y = (y &lt;&lt; 1) &amp; bits.getMask();
+            x = (y == 0 ? 0 : x ^ y);
+        }
+        return Value.createKnown(bits, x);
+    }
+}
+</pre>
+      <p>
+        ឧទាហរណ៍នេះតែឯងមិនគ្រប់គ្រាន់ដើម្បីបង្កើតឯកសារ JAR ដែលដំណើរការបានទេ; អ្នកក៏ត្រូវតែផ្តល់ថ្នាក់ Library ផងដែរ ដូចបង្ហាញនៅទំព័របន្ទាប់។
+      </p>
+      <p>
+        <b>បន្ទាប់៖</b> <a href="library.html">ថ្នាក់ Library (Library Class)</a>។
+      </p>
+    </div>
+  </body>
+</html>

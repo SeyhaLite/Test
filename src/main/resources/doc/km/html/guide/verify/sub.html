@@ -1,0 +1,93 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2018-10-23T06:18:42.262000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      ការជំនួសបណ្ណាល័យ
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        ការជំនួសបណ្ណាល័យ
+      </h1>
+      <p>
+        ឥឡូវនេះឧបមាថាយើងមានសៀគ្វី Logisim ពីរដែលត្រូវធ្វើរឿងដូចគ្នា។ ក្នុងនាមជាគ្រូបង្រៀន អ្នកប្រហែលជាបានឱ្យសិស្សបំពេញកិច្ចការមួយ៖ អ្នកមានឯកសារមួយដែលមានដំណោះស្រាយរបស់អ្នក ប៉ុន្តែអ្នកមានឯកសារសិស្សជាច្រើនដែលមានកិច្ចការរបស់ពួកគេ។ ប្រហែលជាកិច្ចការនោះគឺត្រូវសាងសង់ឧបករណ៍បូកពីរប៊ីត (two-bit adder)។
+      </p>
+      <p>
+        ខ្ញុំនឹងស្រមៃថាយើងមានឯកសារពីរដែលមានឈ្មោះថា <tt><b>master.circ</b></tt> និង <tt><b>query.circ</b></tt>។ ឯកសារនីមួយៗមានសៀគ្វីមួយដែលមានឈ្មោះថា <b class=propertie>Adder2</b> (វាជារឿងសំខាន់ដែលសៀគ្វីត្រូវសាកល្បងត្រូវមានឈ្មោះដូចគ្នាបេះបិទ) ដែលរូបរាងរបស់វាមានដូចខាងក្រោម។
+      </p>
+      <blockquote>
+        <table>
+          <tbody>
+            <tr>
+              <td>
+                <tt>Adder2 in master.circ</tt>
+              </td>
+              <td>
+                <tt>Adder2 in query.circ</tt>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <img src="../../../../img-guide/verify-adder-master.png" alt="#########">
+              </td>
+              <td>
+                <img src="../../../../img-guide/verify-adder-query.png" alt="#########">
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </blockquote>
+      <p>
+        ដូចដែលអ្នកអាចឃើញ សៀគ្វីមេប្រើឧបករណ៍បូកដែលភ្ជាប់មកជាមួយរបស់ Logisim ចំណែកឯសៀគ្វីសំណួរប្រើសៀគ្វីរងពីរដែលតំណាងឱ្យ half adder និង full adder (ដែលពួកវាផ្ទាល់ត្រូវបានសាងសង់ឡើងពីច្រកតក្កវិទ្យាសាមញ្ញ)។ សម្រាប់គោលបំណងនៃឧទាហរណ៍របស់យើង សៀគ្វីសំណួរមានកំហុសឆ្គងមួយ៖ <var>carry</var> ពី half adder មិនត្រូវបានភ្ជាប់ទៅក្នុង full adder ទេ។
+      </p>
+      <p>
+        យើងសាងសង់សៀគ្វីសាកល្បងរបស់យើងទៅក្នុងឯកសារផ្សេងទៀត <tt><b>test.circ</b></tt>។ នៅទីនោះ យើងផ្ទុក <tt><b>master.circ</b></tt> ជា Logisim Library <b class=menu>|&nbsp;Project&nbsp;|</b>→<b class=menu>|&nbsp;Load Library&nbsp;|</b>→ <b class=menu>|&nbsp;Logisim Library&nbsp;|</b> ហើយយើងបញ្ចូលឧបករណ៍បូក 2-ប៊ីតរបស់វាជាសៀគ្វីរង។ យើងអាចប្រតិបត្តិសៀគ្វីនេះដោយផ្ទាល់ដើម្បីទទួលបានលទ្ធផលដែលចង់បានសម្រាប់ដំណោះស្រាយដ៏ល្អឥតខ្ចោះ។
+      </p>
+      <blockquote>
+	   <div class=forcode>
+        <tt>java -jar logisim-evolution.jar test.circ -tty table</tt>
+		</div>
+      </blockquote>
+      <p>
+        ប៉ុន្តែយើងចង់ប្រតិបត្តិសៀគ្វីដោយប្រើ <tt><b>query.circ</b></tt> ជំនួសឱ្យ <tt><b>master.circ</b></tt> ជាបណ្ណាល័យដែលបានផ្ទុក។ វិធីសាស្រ្តសាមញ្ញគឺបើក Logisim ហើយផ្ទុកបណ្ណាល័យនោះជំនួសវិញ ឬអ្នកគ្រាន់តែលុបឯកសារ <tt><b>master.circ</b></tt> ហើយប្តូរឈ្មោះ <tt><b>query.circ</b></tt> ទៅជា <tt><b>master.circ</b></tt> ជំនួសវិញ។ ប៉ុន្តែ Logisim រួមបញ្ចូលជម្រើសដ៏ងាយស្រួល <b calls="porpertie"><tt>-sub</tt></b> ដែលជំនួសឯកសារមួយដោយឯកសារមួយទៀតជាបណ្តោះអាសន្នក្នុងអំឡុងពេលសម័យប្រជុំនោះ — ដោយមិនធ្វើការផ្លាស់ប្តូរណាមួយនៅលើថាសឡើយ។
+      </p>
+      <blockquote>
+	   <div class=forcode>
+        <tt>java -jar logisim-evolution.jar test.circ -tty table -sub master.circ query.circ</tt>
+		</div>
+      </blockquote>
+      <p>
+        លទ្ធផលដែលអ្នកនឹងឃើញពីការនេះត្រូវបានបង្ហាញខាងក្រោម ជាការពិតណាស់វាខុសពីអ្វីដែលយើងបានឃើញនៅក្នុង<a href="index.html">ផ្នែកមុន</a> ពីព្រោះបណ្ណាល័យរួមទៅនឹង <tt><b>adder2</b></tt> ត្រូវបានជំនួសនៅក្នុងសៀគ្វីសាកល្បងដោយបណ្ណាល័យនៃ <tt><b>query.circ</b></tt> ដែលមានកំហុស។
+      </p>
+      <blockquote>
+        <pre>00      00      0E0
+01      00      0E1
+10      00      EE0
+11      00      EE1
+00      01      0E1
+01      01      0E0
+10      01      EE1
+11      01      EE0
+00      10      EE0
+01      10      EE1
+10      10      1E0
+11      10      1E1
+00      11      EE1
+01      11      EE0
+10      11      1E1
+11      11      1E0
+</pre>
+      </blockquote>
+      <p>
+        <b>បន្ទាប់៖</b> <a href="other.html">ជម្រើសផ្ទៀងផ្ទាត់ផ្សេងទៀត</a>។
+      </p>
+    </div>
+  </body>
+</html>

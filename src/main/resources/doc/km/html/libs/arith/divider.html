@@ -1,0 +1,133 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2020-06-26T10:59:00.126200000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      ឧបករណ៍ចែក (Divider)
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        <img  class="iconlibs" src="../../../../icons/6464/divider.png" alt="#########" width="32" height="32" align="middle"> <em>ឧបករណ៍ចែក (Divider)</em>
+      </h1>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <strong>បណ្ណាល័យ៖</strong>
+            </td>
+            <td>
+              <a href="index.html">នព្វន្ត (Arithmetic)</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>បានណែនាំ៖</strong>
+            </td>
+            <td>
+              2.0 Beta 22
+            </td>
+          </tr>
+          <tr>
+            <td valign="top">
+              <strong>រូបរាង៖</strong>
+            </td>
+            <td valign="top">
+              <img class="appearancelibs" src="../../../../img-libs/divider.png" alt="#########" width="64" height="64">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        ឥរិយាបថ
+      </h2>
+      <p>
+        សមាសភាគនេះចែកតម្លៃពីរដែលចូលមកតាមធាតុចូលខាងលិច ហើយបញ្ចេញផលចែកនៅលើទិន្នផលខាងកើត។ សមាសភាគត្រូវបានរចនាឡើងដើម្បីឱ្យវាអាចតភ្ជាប់ជាបន្តបន្ទាប់ (cascaded) ជាមួយឧបករណ៍ចែកផ្សេងទៀត ដើម្បីគាំទ្រតំណាងចែកដែលមានប៊ីតច្រើនជាងអ្វីដែលអាចធ្វើទៅបានជាមួយឧបករណ៍ចែកតែមួយ៖ ធាតុចូល <var>upper</var> ផ្តល់ <var>dataBits</var> ប៊ីតខាងលើនៃតំណាងចែក (ប្រសិនបើវាត្រូវបានបញ្ជាក់ទាល់តែសោះ) ហើយប៊ីត <var>rem</var> ផ្តល់សំណល់ ដែលអាចបញ្ជូនជាធាតុចូល <var>upper</var> ទៅក្នុងឧបករណ៍ចែកមួយទៀត។
+      </p>
+      <p>
+        ប្រសិនបើតួចែកគឺ 0 នោះគ្មានការចែកត្រូវបានអនុវត្តទេ (ពោលគឺតួចែកត្រូវបានសន្មតថាជា 1)។
+      </p>
+      <p>
+        ឧបករណ៍ចែកជាមូលដ្ឋានអនុវត្តការចែកគ្មានសញ្ញា (unsigned division)។ នោះគឺ សំណល់នឹងតែងតែស្ថិតនៅចន្លោះ 0 និង <var>divisor</var>-1។ ផលចែកនឹងតែងតែជាចំនួនគត់ដូច្នេះ
+      </p>
+      <center>
+        <var>quotient</var> * <var>divisor</var> + <var>remainder</var> = <var>dividend</var> .
+      </center>ទោះជាយ៉ាងណាក៏ដោយ ប្រសិនបើ <var>quotient</var> មិនសមទៅក្នុង <var>dataBits</var> ប៊ីតទេ នោះមានតែ <var>dataBits</var> ប៊ីតខាងក្រោមប៉ុណ្ណោះដែលនឹងត្រូវបានរាយការណ៍។ សមាសភាគមិនផ្តល់វិធីសាស្ត្រណាមួយសម្រាប់ការចូលប្រើ <var>dataBits</var> ប៊ីតខាងលើទេ។
+      <p>
+        ប្រសិនបើតួណាមួយមានប៊ីតអណ្តែតខ្លះ ឬប៊ីតកំហុសខ្លះ នោះទិន្នផលរបស់សមាសភាគនឹងជាតម្លៃអណ្តែតទាំងស្រុង ឬតម្លៃកំហុសទាំងស្រុង។
+      </p>
+      <h2>
+        ជើង (Pins)
+      </h2>
+      <dl>
+        <dt>
+          គែមខាងលិច, ចុងខាងជើង (ធាតុចូល, ទទឹងប៊ីតត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ Data Bits)
+        </dt>
+        <dd>
+          <var>dataBits</var> ប៊ីតខាងក្រោមនៃតំណាងចែក (នោះគឺតួដំបូងសម្រាប់ការចែក)។
+        </dd>
+        <dt>
+          គែមខាងលិច, ចុងខាងត្បូង (ធាតុចូល, ទទឹងប៊ីតត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ Data Bits)
+        </dt>
+        <dd>
+          តួចែក (នោះគឺតួទីពីរសម្រាប់ការចែក)
+        </dd>
+        <dt>
+          គែមខាងជើង, មានស្លាក <var>upper</var> (ធាតុចូល, ទទឹងប៊ីតត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ Data Bits)
+        </dt>
+        <dd>
+          <var>dataBits</var> ប៊ីតខាងលើនៃតំណាងចែក (នោះគឺតួដំបូងសម្រាប់ការចែក)។
+        </dd>
+        <dt>
+          គែមខាងកើត (ទិន្នផល, ទទឹងប៊ីតត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ Data Bits)
+        </dt>
+        <dd>
+          <var>dataBits</var> ប៊ីតខាងក្រោមនៃផលចែក ដូចបានបញ្ជាក់ខាងលើ។
+        </dd>
+        <dt>
+          គែមខាងត្បូង, មានស្លាក <var>rem</var> (ទិន្នផល, ទទឹងប៊ីតត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ Data Bits)
+        </dt>
+        <dd>
+          សំណល់នៃការចែក។ តម្លៃនេះនឹងតែងតែស្ថិតនៅចន្លោះ 0 និង <var>divisor</var>-1។
+        </dd>
+      </dl>
+      <h2>
+        លក្ខណៈសម្បត្តិ
+      </h2>
+      <p>
+        នៅពេលសមាសភាគត្រូវបានជ្រើសរើស ឬកំពុងត្រូវបានបន្ថែម <b class="tkeybd">Alt-0</b> ដល់ <b class="tkeybd">Alt-9</b> ផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Data Bits</b> របស់វា។
+      </p>
+	  <div class="attliste">
+      <dl>
+        <dt>
+          <b class="propertie">Data Bits</b>
+        </dt>
+        <dd>
+          ទទឹងប៊ីតនៃតម្លៃដែលត្រូវចែក និងនៃលទ្ធផល។
+        </dd>
+      </dl>
+	  </div>
+      <h2>
+        ឥរិយាបថឧបករណ៍ចុច (Poke Tool)
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <h2>
+        ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <p>
+         <b>ត្រឡប់ទៅ</b> <a href="../index.html">ឯកសារយោងបណ្ណាល័យ</a>
+      </p>
+    </div>
+  </body>
+</html>
