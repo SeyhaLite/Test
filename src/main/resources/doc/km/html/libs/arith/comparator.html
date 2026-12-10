@@ -1,0 +1,124 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2020-06-26T10:59:00.126200000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      ឧបករណ៍ប្រៀបធៀប (Comparator)
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        <img class="iconlibs" src="../../../../icons/6464/comparator.png" alt="#########" width="32" height="32" align="middle"> <em>ឧបករណ៍ប្រៀបធៀប (Comparator)</em>
+      </h1>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <strong>បណ្ណាល័យ៖</strong>
+            </td>
+            <td>
+              <a href="index.html">នព្វន្ត (Arithmetic)</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>បានណែនាំ៖</strong>
+            </td>
+            <td>
+              2.0 Beta 22
+            </td>
+          </tr>
+          <tr>
+            <td valign="top">
+              <strong>រូបរាង៖</strong>
+            </td>
+            <td valign="top">
+              <img class="appearancelibs" src="../../../../img-libs/comparator.png" alt="#########" width="64" height="64">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        ឥរិយាបថ
+      </h2>
+      <p>
+        ប្រៀបធៀបតម្លៃពីរ ទាំងជាតម្លៃគ្មានសញ្ញា (unsigned) ឬជាតម្លៃបំពេញពីរ (two's-complement) អាស្រ័យលើលក្ខណៈសម្បត្តិ Numeric Type។ ជាធម្មតា ទិន្នផលមួយនឹងជា 1 ហើយទិន្នផលពីរផ្សេងទៀតនឹងជា 0។
+      </p>
+      <p>
+        ការប្រៀបធៀបត្រូវបានអនុវត្តដោយចាប់ផ្តើមពីប៊ីតសំខាន់បំផុត (most significant bits) នៅក្នុងលេខនីមួយៗ ហើយចុះមកក្រោមស្របគ្នារហូតដល់ទីតាំងមួយត្រូវបានរកឃើញដែលតម្លៃទាំងពីរមិនត្រូវគ្នា។ ទោះយ៉ាងណា ប្រសិនបើតម្លៃកំហុស ឬតម្លៃអណ្តែតត្រូវបានជួបប្រទះក្នុងអំឡុងពេលចុះនេះ នោះទិន្នផលទាំងអស់នឹងត្រូវគ្នានឹងតម្លៃកំហុស ឬតម្លៃអណ្តែតនោះ។
+      </p>
+      <h2>
+        ជើង (Pins)
+      </h2>
+      <dl>
+        <dt>
+          គែមខាងលិច, ចុងខាងជើង (ធាតុចូល, ទទឹងប៊ីតត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ Data Bits)
+        </dt>
+        <dd>
+          តម្លៃដំបូងក្នុងចំណោមតម្លៃទាំងពីរដែលត្រូវប្រៀបធៀប។
+        </dd>
+        <dt>
+          គែមខាងលិច, ចុងខាងត្បូង (ធាតុចូល, ទទឹងប៊ីតត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ Data Bits)
+        </dt>
+        <dd>
+          តម្លៃទីពីរក្នុងចំណោមតម្លៃទាំងពីរដែលត្រូវប្រៀបធៀប។
+        </dd>
+        <dt>
+          គែមខាងកើត, មានស្លាក <tt>&gt;</tt> (ទិន្នផល, ទទឹង 1 ប៊ីត)
+        </dt>
+        <dd>
+          1 ប្រសិនបើធាតុចូលដំបូងធំជាងធាតុចូលទីពីរ, 0 ប្រសិនបើធាតុចូលដំបូងតូចជាង ឬស្មើធាតុចូលទីពីរ។
+        </dd>
+        <dt>
+          គែមខាងកើត, មានស្លាក <tt>=</tt> (ទិន្នផល, ទទឹង 1 ប៊ីត)
+        </dt>
+        <dd>
+          1 ប្រសិនបើធាតុចូលដំបូងស្មើនឹងធាតុចូលទីពីរ, 0 ប្រសិនបើធាតុចូលដំបូងមិនស្មើនឹងធាតុចូលទីពីរ។
+        </dd>
+        <dt>
+          គែមខាងកើត, មានស្លាក <tt>&lt;</tt> (ទិន្នផល, ទទឹង 1 ប៊ីត)
+        </dt>
+        <dd>
+          1 ប្រសិនបើធាតុចូលដំបូងតូចជាងធាតុចូលទីពីរ, 0 ប្រសិនបើធាតុចូលដំបូងធំជាង ឬស្មើធាតុចូលទីពីរ។
+        </dd>
+      </dl>
+      <h2>
+        លក្ខណៈសម្បត្តិ
+      </h2>
+      <p>
+        នៅពេលសមាសភាគត្រូវបានជ្រើសរើស ឬកំពុងត្រូវបានបន្ថែម <b class="tkeybd">Alt-0</b> ដល់ <b class="tkeybd">Alt-9</b> ផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Data Bits</b> របស់វា។
+      </p>
+	  <div class="attliste">
+      <dl>
+        <dt>
+          <b class="propertie">Data Bits</b>
+        </dt>
+        <dd>
+          ទទឹងប៊ីតនៃធាតុចូលរបស់សមាសភាគ។
+        </dd>
+      </dl>
+	  </div>
+      <h2>
+        ឥរិយាបថឧបករណ៍ចុច (Poke Tool)
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <h2>
+        ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <p>
+         <b>ត្រឡប់ទៅ</b> <a href="../index.html">ឯកសារយោងបណ្ណាល័យ</a>
+      </p>
+    </div>
+  </body>
+</html>

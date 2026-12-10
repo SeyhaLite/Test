@@ -1,0 +1,64 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>ចំនួនគត់ទៅទសភាគអណ្តែត (Integer to Floating Point)</title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1><strong>I&rarr;FP</strong> <em>ចំនួនគត់ទៅទសភាគអណ្តែត (Integer to Floating Point)</em></h1>
+      <table>
+        <tbody>
+          <tr>
+            <td><strong>បណ្ណាល័យ៖</strong></td>
+            <td><a href="index.html">នព្វន្តទសភាគអណ្តែត (Floating Point Arithmetic)</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>ឥរិយាបថ</h2>
+      <p>
+        សមាសភាគនេះបកស្រាយចំនួនគត់នៅលើច្រកចូលខាងលិចរបស់វាយោងតាម
+        <b class="propertie">Numeric Type</b> បន្ទាប់មកបំប្លែងតម្លៃលេខនោះទៅជាទម្រង់
+        ទសភាគអណ្តែតដែលបានជ្រើសរើស។
+      </p>
+      <p>
+        <b class="propertie">2’s Complement</b> ចាត់ទុកប៊ីតច្រកចូលសំខាន់បំផុតជាប៊ីតសញ្ញា។
+        <b class="propertie">Unsigned</b> ចាត់ទុកប៊ីតច្រកចូលនីមួយៗជាផ្នែកនៃទំហំមិនអវិជ្ជមាន
+        រួមទាំងសម្រាប់ច្រកចូល 64-ប៊ីតផងដែរ។
+      </p>
+      <p>
+        ចំនួនគត់ដែលមិនអាចតំណាងបានយ៉ាងជាក់លាក់ត្រូវបានបង្គត់ទៅភាពជាក់លាក់នៃច្រកចេញ។ ទំហំធំ
+        អាចលើសចំណុះទៅជាអនន្ត។ ទាំងការបង្គត់ និងការលើសចំណុះមិនកំណត់ <var>ERR</var> ទេ។
+        ប្រសិនបើច្រកចូលមានប៊ីតមិនស្គាល់ ឬកំហុស លទ្ធផលគឺ NaN ហើយ <var>ERR</var> គឺ 1។
+      </p>
+      <h2>ជើងភ្ជាប់ (Pins)</h2>
+      <dl>
+        <dt>គែមខាងលិច (ច្រកចូល ទទឹងប៊ីតត្រូវនឹង Data Bits)</dt>
+        <dd>តម្លៃចំនួនគត់មានសញ្ញា ឬគ្មានសញ្ញាដែលត្រូវបំប្លែង។</dd>
+        <dt>គែមខាងកើត (ច្រកចេញ ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>តំណាងទសភាគអណ្តែតនៃតម្លៃច្រកចូល។</dd>
+        <dt>គែមខាងត្បូង (ច្រកចេញ ទទឹងប៊ីត 1)</dt>
+        <dd><var>ERR</var>៖ 1 ប្រសិនបើច្រកចូលចំនួនគត់មិនត្រូវបានកំណត់ពេញលេញ; បើមិនដូច្នោះទេ 0។</dd>
+      </dl>
+      <h2>គុណលក្ខណៈ (Attributes)</h2>
+      <div class="attliste">
+        <dl>
+          <dt><b class="propertie">Data Bits</b></dt>
+          <dd>ទទឹងច្រកចូលចំនួនគត់ ពី 1 ដល់ 64 ប៊ីត។</dd>
+          <dt><b class="propertie">Float size</b></dt>
+          <dd>ទទឹងច្រកចេញទសភាគអណ្តែត៖ 8, 16, 32 ឬ 64 ប៊ីត។</dd>
+          <dt><b class="propertie">Numeric Type</b></dt>
+          <dd>ជ្រើសរើសការបកស្រាយបំពេញបន្ថែមពីរមានសញ្ញា ឬគ្មានសញ្ញានៃប៊ីតច្រកចូល។</dd>
+        </dl>
+      </div>
+      <h2>ឥរិយាបថឧបករណ៍ចុចកែតម្លៃ (Poke Tool)</h2>
+      <p>គ្មាន។</p>
+      <h2>ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)</h2>
+      <p>គ្មាន។</p>
+      <p><b>ត្រឡប់ទៅ</b> <a href="index.html">បណ្ណាល័យនព្វន្តទសភាគអណ្តែត</a></p>
+    </div>
+  </body>
+</html>

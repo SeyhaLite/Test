@@ -1,0 +1,122 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2021-05-21T06:18:42.262000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      បណ្ណាល័យ TCL
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        បណ្ណាល័យ TCL
+      </h1>
+      <p>
+        សមាសភាគ TCL អនុញ្ញាតឱ្យអ្នកមានសមាសភាគដែលដំណើរការរបស់វាត្រូវបានកំណត់ដោយស្គ្រីប TCL។
+      </p>
+      <table>
+        <tbody>
+          <tr>
+            <td align="right">
+              <a href="redsconsole.html"><img class="iconlibs" src="../../../../icons/1616/tcl.png" alt="#########"></a>
+            </td>
+            <td>
+              <a href="redsconsole.html">REDS console</a>
+            </td>
+          </tr>
+          <tr>
+            <td align="right">
+              <a href="tclgeneric.html"><img class="iconlibs" src="../../../../icons/1616/tcl.png"  alt="#########" alt="#########"></a>
+            </td>
+            <td>
+              <a href="tclgeneric.html">TCL generic</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        លក្ខណៈបច្ចេកទេសនៃស្គ្រីប TCL
+      </h2>
+      <p>
+        ស្គ្រីប TCL ត្រូវបានដំណើរការដោយ Logisim នៅក្នុង wrapper មួយ។
+      </p>
+      <h3>
+        Wrapper API
+      </h3>
+      <p>
+        Wrapper ផ្តល់នូវ API ដែលត្រូវគ្នាជាមួយ Questasim/Modelsim API ដើម្បីដំណើរការការក្លែងធ្វើ។ មានតែអនុគមន៍មួយចំនួនប៉ុណ្ណោះដែលត្រូវបានផ្តល់ជូន៖
+      </p>
+      <dl>
+        <dt>
+          <code>examine &lt;signal&gt;</code>
+        </dt>
+        <dd>
+          ទទួលយកតម្លៃសញ្ញាដែលបានផ្ទុកក្នុង buffer។ តម្លៃដែលត្រឡប់មកវិញគឺជាខ្សែអក្សរដែលមានតម្លៃគោលពីរនៃសញ្ញា។
+        </dd>
+        <dd>
+          &lt;signal&gt; ឈ្មោះសញ្ញា។ ប្រសិនបើវាមានផ្លូវ (path) ទៅកាន់សញ្ញា (សម្រាប់ Questasim) ផ្លូវនោះនឹងត្រូវបានមិនអើពើ (ឧ. <code>/top_sim/component2/Signal_2_i</code> នឹងក្លាយទៅជា <code>Signal_2_i</code>)។
+        </dd>
+        <dd>
+          <i>ការអានប៊ីតតែមួយ (ឧ. <code>examine Signal_2_i(3)</code>) មិនត្រូវបានគាំទ្រទេ។</i>
+        </dd>
+        <dd>
+          <br>
+        </dd>
+        <dt>
+          <code>force &lt;signal&gt; &lt;value&gt;</code>
+        </dt>
+        <dd>
+          កំណត់តម្លៃសញ្ញាដែលបានផ្ទុកក្នុង buffer។
+        </dd>
+        <dd>
+          &lt;signal&gt; ឈ្មោះសញ្ញា។ ប្រសិនបើវាមានផ្លូវទៅកាន់សញ្ញា (សម្រាប់ Questasim) ផ្លូវនោះនឹងត្រូវបានមិនអើពើ (ឧ. <code>/top_sim/component2/Signal_2_i</code> នឹងក្លាយទៅជា <code>Signal_2_i</code>)។
+        </dd>
+        <dd>
+          &lt;value&gt; ខ្សែអក្សរនៃតម្លៃគោលពីរ។ ប្រសិនបើខ្សែអក្សរមិនពេញលេញ (បាត់ MSB) វានឹងត្រូវបានបំពេញដោយ X (ឧ. 10100 កំណត់ទៅសញ្ញា 8 ប៊ីត នឹងក្លាយជា XXX10100)។
+        </dd>
+        <dd>
+          <br>
+        </dd>
+        <dt>
+          <code>run</code>
+        </dt>
+        <dd>
+          ស្នើសុំជំហានក្លែងធ្វើតែមួយទៅកាន់ Logisim។
+        </dd>
+      </dl>
+      <h3>
+        Wrapper callback
+      </h3>
+      <p>
+        នៅជំហានក្លែងធ្វើនីមួយៗ wrapper ហៅ callback <code>refresh {}</code>។ ជាធម្មតា អ្នកអាចដាក់កូដដែលចាំបាច់ដើម្បីអានច្រកចូល គណនាច្រកចេញ ធ្វើឱ្យ GUI ស្រស់ឡើងវិញ និងកំណត់ច្រកចេញនៅក្នុង wrapper នេះ។
+      </p>
+      <p>
+        Callback <code>refresh</code> មិនត្រូវបានអនុញ្ញាតឱ្យមានការហៅអនុគមន៍ <code>run</code> ទេ។ ប្រសិនបើអ្នកធ្វើដូច្នេះ អ្នកនឹងបង្កើតរង្វិលជុំគ្មានទីបញ្ចប់ ព្រោះអនុគមន៍ <code>run</code> បង្កើតជំហានក្លែងធ្វើដែលនឹងហៅ callback <code>refresh</code> ម្តងទៀត។
+      </p><code>refresh {} {<br></code>
+      <dl>
+        <dd>
+          <code># អានច្រកចូលដោយប្រើអនុគមន៍ examine</code>
+        </dd>
+        <dd>
+          <code># គណនាតម្លៃមួយចំនួន</code>
+        </dd>
+        <dd>
+          <code># ធ្វើឱ្យ UI ស្រស់ឡើងវិញ</code>
+        </dd>
+        <dd>
+          <code># កំណត់ច្រកចេញដោយប្រើអនុគមន៍ force</code>
+        </dd>
+        <dt>
+          <code>}</code><br>
+          <a href="../index.html">ត្រឡប់ទៅ <em>ឯកសារយោងបណ្ណាល័យសមាសភាគ</em></a><br>
+          <br>
+        </dt>
+      </dl>
+    </div>
+  </body>
+</html>

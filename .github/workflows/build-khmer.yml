@@ -1,0 +1,105 @@
+name: Build Khmer Release
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Test (JDK 21)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+      - name: Run unit tests (including Khmer UI & Security tests)
+        run: |
+          set -o pipefail
+          chmod +x ./gradlew
+          ./gradlew clean genFiles generateHelpSets test 2>&1 | tee test-build.log
+      - name: Upload test results and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-and-logs
+          path: |
+            build/reports/tests/test/
+            test-build.log
+
+  build-linux:
+    name: Linux packages (DEB and RPM)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+      - name: Build DEB & RPM
+        run: |
+          set -o pipefail
+          chmod +x ./gradlew
+          ./gradlew clean genFiles generateHelpSets createDeb createRpm -x test 2>&1 | tee linux-build.log
+      - name: Upload Linux installers and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logisim-evolution-khmer-linux
+          path: |
+            build/dist/*.deb
+            build/dist/*.rpm
+            linux-build.log
+
+  build-windows:
+    name: Windows packages (MSI and EXE)
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - name: Build Windows MSI and EXE
+        shell: pwsh
+        run: |
+          $wixPaths = @(
+            "C:\Program Files (x86)\WiX Toolset v3.14\bin",
+            "C:\Program Files (x86)\WiX Toolset v3.11\bin",
+            "C:\Program Files\WiX Toolset v3.14\bin"
+          )
+          foreach ($p in $wixPaths) {
+            if (Test-Path $p) {
+              $env:PATH = "$p;$env:PATH"
+              break
+            }
+          }
+          .\gradlew.bat clean genFiles generateHelpSets createMsi createExe -x test 2>&1 | Tee-Object -FilePath windows-build.log
+          $gradleExit = $LASTEXITCODE
+          if ($gradleExit -ne 0) { exit $gradleExit }
+      - name: Upload Windows MSI
+        uses: actions/upload-artifact@v4
+        with:
+          name: logisim-evolution-khmer-msi
+          path: build/dist/*.msi
+      - name: Upload Windows EXE (Ready to Run)
+        uses: actions/upload-artifact@v4
+        with:
+          name: logisim-evolution-khmer-exe
+          path: build/windows-*/logisim-evolution/**
+      - name: Upload Windows build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build-log
+          path: windows-build.log

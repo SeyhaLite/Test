@@ -1,0 +1,143 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2021-05-21T06:18:42.262000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      អេក្រង់បង្ហាញខ្ទង់គោលដប់ប្រាំមួយ (Hex Digit Display)
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        <img class="iconlibs" src="../../../../icons/6464/hexdig.png" alt="#########"> <em>អេក្រង់បង្ហាញខ្ទង់គោលដប់ប្រាំមួយ (Hex Digit Display)</em>
+      </h1>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <strong>បណ្ណាល័យ៖</strong>
+            </td>
+            <td>
+              <a href="index.html">ច្រកចូល/ច្រកចេញ (Input/Output)</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>បានណែនាំនៅកំណែ៖</strong>
+            </td>
+            <td>
+              2.2.0
+            </td>
+          </tr>
+          <tr>
+            <td valign="top">
+              <strong>រូបរាង៖</strong>
+            </td>
+            <td valign="top">
+              <img class="appearancelibs"  src="../../../../img-libs/hexdig.png" alt="Working" width="64" height="64">
+			  <img class="appearancelibs"  src="../../../../img-libs/hexdigoff.png" alt="No valid input" width="64" height="64">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        ដំណើរការ
+      </h2>
+      <p>
+        ដោយប្រើអេក្រង់ 7-segment បង្ហាញខ្ទង់គោលដប់ប្រាំមួយ (hexadecimal) ដែលត្រូវគ្នានឹងច្រកចូល 4-bit។ ប្រសិនបើច្រកចូលណាមួយមិនមែនជា 0/1 (អណ្តែត ឬមានកំហុស) នោះអេក្រង់នៅទទេ (កំណាត់ទាំងអស់រលត់)។ ច្រកចូល 1-bit ដាច់ដោយឡែកមួយគ្រប់គ្រងការបង្ហាញចំណុចទសភាគ។ 
+      </p>
+      <h2>
+        ជើង (Pins)
+      </h2>
+      <dl>
+        <dt>
+          គែមខាងត្បូង ទីមួយពីឆ្វេង (ច្រកចូល, ទទឹង 4 ប៊ីត)
+        </dt>
+        <dd>
+          ច្រកចូលនេះត្រូវបានបកស្រាយជាលេខគ្មានសញ្ញា 4-bit ហើយខ្ទង់គោលដប់ប្រាំមួយដែលត្រូវគ្នាត្រូវបានបង្ហាញ។
+        </dd>
+        <dt>
+          គែមខាងត្បូង ទីពីរពីឆ្វេង (ច្រកចូល, ទទឹង 1 ប៊ីត)
+        </dt>
+        <dd>
+          គ្រប់គ្រងចំណុចទសភាគ។ ប្រសិនបើទុកចោលមិនភ្ជាប់ ចំណុចទសភាគនៅតែរលត់។
+        </dd>
+      </dl>
+      <h2>
+        លក្ខណៈសម្បត្តិ
+      </h2>
+	  	  <div class="attliste">
+      <dl>
+        <dt>
+          <b class="propertie">On Color.</b>
+        </dt>
+        <dd>
+          ពណ៌សម្រាប់គូរកំណាត់អេក្រង់ និងចំណុចទសភាគនៅពេលវាបើក។ (ពណ៌ក្រហមតាមលំនាំដើម)។
+        </dd>
+        <dt>
+          <b class="propertie">Off Color.</b>
+        </dt>
+        <dd>
+          ពណ៌សម្រាប់គូរកំណាត់អេក្រង់ និងចំណុចទសភាគនៅពេលវាបិទ។ (ពណ៌ប្រផេះតាមលំនាំដើម)។
+        </dd>
+        <dt>
+          <b class="propertie">Background</b> 
+        </dt>
+        <dd>
+          ពណ៌សម្រាប់គូរផ្ទៃខាងក្រោយរបស់អេក្រង់ (ថ្លាតាមលំនាំដើម)។
+        </dd>
+		<dt>
+          <b class="propertie">Has deciaml point:</b>
+        </dt>
+        <dd>
+          ប្រសិនបើ <q>yes</q> ចំណុចទសភាគអាចប្រើបាន ប្រសិនបើ <q>no</q> ចំណុចទសភាគត្រូវបានលាក់។
+        </dd>
+		<dt>
+          <b class="propertie">Label </b>
+        </dt>
+        <dd>
+          អក្សរនៅក្នុងស្លាកដែលភ្ជាប់ជាមួយសមាសភាគ។
+        </dd>
+        <dt>
+          <b class="propertie">Label Location </b>
+        </dt>
+        <dd>
+          ទីតាំងនៃស្លាកធៀបនឹងសមាសភាគ។
+        </dd>
+        <dt>
+          <b class="propertie">Label Font </b>
+        </dt>
+        <dd>
+          ពុម្ពអក្សរសម្រាប់បង្ហាញស្លាក។
+        </dd>
+		 <dt>
+          <b class="propertie">Label visible </b>
+        </dt>
+        <dd>
+          បង្ហាញ ឬមិនបង្ហាញស្លាក។
+        </dd>
+      </dl>
+	  </div>
+      <h2>
+        ដំណើរការជាមួយឧបករណ៍ Poke
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <h2>
+        ដំណើរការជាមួយឧបករណ៍អក្សរ (Text Tool)
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <p>
+        <a href="../index.html">ត្រឡប់ទៅ <em>ឯកសារយោងបណ្ណាល័យសមាសភាគ</em></a>
+      </p>
+    </div>
+  </body>
+</html>

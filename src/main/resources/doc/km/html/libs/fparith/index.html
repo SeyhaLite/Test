@@ -1,0 +1,142 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>បណ្ណាល័យនព្វន្តទសភាគអណ្តែត (Floating Point Arithmetic Library)</title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>បណ្ណាល័យនព្វន្តទសភាគអណ្តែត (Floating Point Arithmetic library)</h1>
+      <p>
+        បណ្ណាល័យនព្វន្តទសភាគអណ្តែតមានសមាសភាគដែលដំណើរការលើតម្លៃទសភាគអណ្តែត (floating-point)។
+        គុណលក្ខណៈ <b class="propertie">Float size</b> ជ្រើសរើស minifloat 8-ប៊ីត
+        (ប៊ីតសញ្ញាមួយ ប៊ីតស្វ័យគុណបួន និងប៊ីតប្រភាគបី) ឬតំណាង IEEE 754 binary16,
+        binary32 ឬ binary64។
+      </p>
+      <p>
+        សមាសភាគនព្វន្ត និងអនុគមន៍គណិតវិទ្យាភាគច្រើនផ្តល់ច្រកចេញមួយប៊ីត <var>ERR</var>។
+        លក្ខខណ្ឌជាក់លាក់របស់វាត្រូវបានពិពណ៌នានៅលើទំព័រសមាសភាគនីមួយៗ។ ច្រកចូលដែលមានប៊ីតមិនស្គាល់
+        ឬកំហុសត្រូវបានបំប្លែងទៅជា NaN។
+      </p>
+      <h2>ប្រមាណវិធីមូលដ្ឋាន</h2>
+      <table>
+        <tbody>
+          <tr>
+            <td align="right">
+              <a href="adder.html"><img class="iconlibs" src="../../../../icons/6464/adder.png" alt="Adder icon" width="32" height="32" border="0"></a>
+            </td>
+            <td>&nbsp;</td>
+            <td><a href="adder.html">ឧបករណ៍បូកទសភាគអណ្តែត (Floating Point Adder)</a></td>
+          </tr>
+          <tr>
+            <td align="right">
+              <a href="subtractor.html"><img class="iconlibs" src="../../../../icons/6464/subtractor.png" alt="Subtractor icon" width="32" height="32" border="0"></a>
+            </td>
+            <td>&nbsp;</td>
+            <td><a href="subtractor.html">ឧបករណ៍ដកទសភាគអណ្តែត (Floating Point Subtractor)</a></td>
+          </tr>
+          <tr>
+            <td align="right">
+              <a href="multiplier.html"><img class="iconlibs" src="../../../../icons/6464/multiplier.png" alt="Multiplier icon" width="32" height="32" border="0"></a>
+            </td>
+            <td>&nbsp;</td>
+            <td><a href="multiplier.html">ឧបករណ៍គុណទសភាគអណ្តែត (Floating Point Multiplier)</a></td>
+          </tr>
+          <tr>
+            <td align="right">
+              <a href="divider.html"><img class="iconlibs" src="../../../../icons/6464/divider.png" alt="Divider icon" width="32" height="32" border="0"></a>
+            </td>
+            <td>&nbsp;</td>
+            <td><a href="divider.html">ឧបករណ៍ចែកទសភាគអណ្តែត (Floating Point Divider)</a></td>
+          </tr>
+          <tr>
+            <td align="right">
+              <a href="negator.html"><img class="iconlibs" src="../../../../icons/6464/negator.png" alt="Negator icon" width="32" height="32" border="0"></a>
+            </td>
+            <td>&nbsp;</td>
+            <td><a href="negator.html">ឧបករណ៍ប្តូរសញ្ញាទសភាគអណ្តែត (Floating Point Negator)</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>អនុគមន៍គណិតវិទ្យា</h2>
+      <table>
+        <tbody>
+          <tr>
+            <td align="right"><a href="exponentiator.html"><strong>y<sup>x</sup></strong></a></td>
+            <td>&nbsp;</td>
+            <td><a href="exponentiator.html">ឧបករណ៍លើកស្វ័យគុណទសភាគអណ្តែត (Floating Point Exponentiator)</a></td>
+          </tr>
+          <tr>
+            <td align="right"><a href="logarithm.html"><strong>log</strong></a></td>
+            <td>&nbsp;</td>
+            <td><a href="logarithm.html">ឧបករណ៍លោការីតទសភាគអណ្តែត (Floating Point Logarithm)</a></td>
+          </tr>
+          <tr>
+            <td align="right"><a href="squareroot.html"><strong>&radic;</strong></a></td>
+            <td>&nbsp;</td>
+            <td><a href="squareroot.html">ឧបករណ៍ឫសការ៉េទសភាគអណ្តែត (Floating Point Square Root)</a></td>
+          </tr>
+          <tr>
+            <td align="right"><a href="absolute.html"><strong>|x|</strong></a></td>
+            <td>&nbsp;</td>
+            <td><a href="absolute.html">ឧបករណ៍តម្លៃដាច់ខាតទសភាគអណ្តែត (Floating Point Absolute)</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>ការប្រៀបធៀប ការបង្គត់ និងការចាត់ថ្នាក់</h2>
+      <table>
+        <tbody>
+          <tr>
+            <td align="right"><a href="comparator.html"><strong>&#8822;</strong></a></td>
+            <td>&nbsp;</td>
+            <td><a href="comparator.html">ឧបករណ៍ប្រៀបធៀបទសភាគអណ្តែត (Floating Point Comparator)</a></td>
+          </tr>
+          <tr>
+            <td align="right"><a href="minmax.html"><strong>min/max</strong></a></td>
+            <td>&nbsp;</td>
+            <td><a href="minmax.html">តម្លៃអប្បបរមា និងអតិបរមាទសភាគអណ្តែត (Floating Point Minimum and Maximum)</a></td>
+          </tr>
+          <tr>
+            <td align="right"><a href="round.html"><strong>round</strong></a></td>
+            <td>&nbsp;</td>
+            <td><a href="round.html">ឧបករណ៍បង្គត់ទសភាគអណ្តែត (Floating Point Round)</a></td>
+          </tr>
+          <tr>
+            <td align="right"><a href="trigonometry.html"><strong>sin/cos</strong></a></td>
+            <td>&nbsp;</td>
+            <td><a href="trigonometry.html">ត្រីកោណមាត្រទសភាគអណ្តែត (Floating Point Trigonometry)</a></td>
+          </tr>
+          <tr>
+            <td align="right"><a href="classificator.html"><strong>class</strong></a></td>
+            <td>&nbsp;</td>
+            <td><a href="classificator.html">ឧបករណ៍ចាត់ថ្នាក់ទសភាគអណ្តែត (Floating Point Classificator)</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>ការបំប្លែង</h2>
+      <table>
+        <tbody>
+          <tr>
+            <td align="right"><a href="fpconverter.html"><strong>FP&rarr;FP</strong></a></td>
+            <td>&nbsp;</td>
+            <td><a href="fpconverter.html">ឧបករណ៍បំប្លែងទសភាគអណ្តែត (Floating Point Converter)</a></td>
+          </tr>
+          <tr>
+            <td align="right"><a href="fptoint.html"><strong>FP&rarr;I</strong></a></td>
+            <td>&nbsp;</td>
+            <td><a href="fptoint.html">ទសភាគអណ្តែតទៅចំនួនគត់ (Floating Point to Integer)</a></td>
+          </tr>
+          <tr>
+            <td align="right"><a href="inttofp.html"><strong>I&rarr;FP</strong></a></td>
+            <td>&nbsp;</td>
+            <td><a href="inttofp.html">ចំនួនគត់ទៅទសភាគអណ្តែត (Integer to Floating Point)</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p><b>ត្រឡប់ទៅ</b> <a href="../index.html">ឯកសារយោងបណ្ណាល័យសមាសភាគ</a></p>
+    </div>
+  </body>
+</html>

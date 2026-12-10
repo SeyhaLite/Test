@@ -1,0 +1,192 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2026-02-14T00:00:00.000000000">
+    <meta name="changed" content="2026-02-14T00:00:00.000000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      ម៉ាស៊ីន DMA (DMA engine)
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        ម៉ាស៊ីន DMA (DMA engine)
+      </h1>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <strong>បណ្ណាល័យ៖</strong>
+            </td>
+            <td>
+              <a href="index.html">សមាសភាគ System On Chip</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>បានណែនាំនៅកំណែ៖</strong>
+            </td>
+            <td>
+              4.1
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        ដំណើរការ
+      </h2>
+      <p>
+        ម៉ាស៊ីន DMA គឺជាឧបករណ៍បញ្ជា DMA ចម្លងអង្គចងចាំលីនេអ៊ែរដ៏សាមញ្ញមួយ។ វាចម្លងទិន្នន័យពីអាសយដ្ឋានប្រភពទៅអាសយដ្ឋានគោលដៅជាកញ្ចប់ (bursts) ដែលអាចកំណត់រចនាសម្ព័ន្ធបាន ដោយជំរុញដោយសញ្ញានាឡិកា។ សមាសភាគនេះត្រូវបានបម្រុងទុកជាចម្បងសម្រាប់ប្រើជាមួយសមាសភាគ <a href="socvga.html">អេក្រង់ VGA</a> ដើម្បីចម្លងទិន្នន័យរូបភាពទៅក្នុង VGA framebuffer ប្រកបដោយប្រសិទ្ធភាព ប៉ុន្តែវាអាចប្រើសម្រាប់ការផ្ទេរពីអង្គចងចាំទៅអង្គចងចាំណាមួយក៏បាន។
+      </p>
+      <p>
+        ម៉ាស៊ីន DMA គាំទ្រការតភ្ជាប់ bus ឯករាជ្យចំនួនបី៖ មួយសម្រាប់ការចូលប្រើរេជីស្ទ័របញ្ជា (DMA ដើរតួជា slave នៅលើ bus នេះ), មួយសម្រាប់ការអានប្រភព (master-only) និងមួយសម្រាប់ការសរសេរគោលដៅ (master-only)។ នេះអនុញ្ញាតឱ្យបញ្ជូនទិន្នន័យឆ្លងកាត់ SoC buses ផ្សេងៗគ្នា។ ប្រសិនបើ bus ប្រភព ឬ bus គោលដៅមិនត្រូវបានកំណត់រចនាសម្ព័ន្ធច្បាស់លាស់ទេ bus បញ្ជានឹងត្រូវបានប្រើជំនួស។
+      </p>
+      <h3>
+        ប្រតិបត្តិការផ្ទេរ
+      </h3>
+      <p>
+        ការផ្ទេរត្រូវបានចាប់ផ្តើមដោយការសរសេរកម្មវិធីលើរេជីស្ទ័រអាសយដ្ឋានប្រភព អាសយដ្ឋានគោលដៅ និងប្រវែង បន្ទាប់មកសរសេរប៊ីត START ក្នុងរេជីស្ទ័រ CONTROL។ នៅពេលចាប់ផ្តើម ម៉ាស៊ីន DMA ចម្លង <em>burst size</em> words (32-bit) ក្នុងមួយខួបនាឡិកា រហូតដល់បៃទាំងអស់ត្រូវបានផ្ទេរ។ នៅចុងបញ្ចប់នៃការផ្ទេរ ប៊ីតស្ថានភាព DONE ត្រូវបានកំណត់ ហើយជាជម្រើស អាំងទែរ៉ុប (interrupt) ត្រូវបានលើកឡើង ប្រសិនបើ IRQ_EN ត្រូវបានកំណត់ក្នុងរេជីស្ទ័រ CONTROL។
+      </p>
+      <p>
+        ខណៈពេលការផ្ទេរកំពុងដំណើរការ (BUSY=1) ការសរសេរទៅកាន់រេជីស្ទ័រ SRC_ADDR, DST_ADDR និង LENGTH ត្រូវបានមិនអើពើ។
+      </p>
+      <h3>
+        ប្រសិទ្ធភាព
+      </h3>
+      <p>
+        ជាមួយនឹងទំហំ burst លំនាំដើម 16 words/tick ម៉ាស៊ីន DMA អាចផ្ទេរទិន្នន័យលឿនជាងរង្វិលជុំ memcpy ដែលជំរុញដោយ CPU ប្រហែល 80&times; (ដែលត្រូវការ ~5 ខួបនាឡិកាក្នុងមួយ word ដោយសារចំណាយពេលទាញយក ឌិកូដ និងប្រតិបត្តិពាក្យបញ្ជា)។
+      </p>
+      <h2>
+        ជើង (Pins)
+      </h2>
+      <p>
+        នៅផ្នែកខាងលិចនៃសមាសភាគ DMA៖
+      </p>
+      <ul>
+        <li>
+          <strong><em>Reset</em></strong>៖ ច្រកចូលកំណត់ឡើងវិញសកម្មខ្ពស់ (Active-high reset)។ នៅពេលសកម្ម រេជីស្ទ័រ DMA ទាំងអស់ត្រូវបានសម្អាត ហើយការផ្ទេរដែលកំពុងដំណើរការត្រូវបានបោះបង់។
+        </li>
+        <li>
+          <strong><em>Clock</em></strong>៖ ច្រកចូលនាឡិកា។ នៅលើគែមឡើងនីមួយៗ ម៉ាស៊ីន DMA ផ្ទេររហូតដល់ <em>burst size</em> words ប្រសិនបើការផ្ទេរកំពុងដំណើរការ។
+        </li>
+      </ul>
+      <p>
+        នៅផ្នែកខាងកើតនៃសមាសភាគ DMA៖
+      </p>
+      <ul>
+        <li>
+          <strong><em>IRQ</em></strong>៖ ច្រកចេញអាំងទែរ៉ុបសកម្មខ្ពស់ (Active-high interrupt)។ សកម្មនៅពេលការផ្ទេរបានបញ្ចប់ ហើយ IRQ_EN ត្រូវបានកំណត់ក្នុងរេជីស្ទ័រ CONTROL។ សម្អាតដោយសរសេរ 1 ទៅប៊ីត DONE ក្នុងរេជីស្ទ័រ STATUS។
+        </li>
+      </ul>
+      <h2>
+        ផែនទីរេជីស្ទ័រ MMIO
+      </h2>
+      <table border="1">
+        <tbody>
+          <tr>
+            <td style="text-align: center;"><strong>Offset</strong></td>
+            <td style="text-align: center;"><strong>រេជីស្ទ័រ</strong></td>
+            <td style="text-align: center;"><strong>ការចូលប្រើ</strong></td>
+            <td style="text-align: center;"><strong>ការពិពណ៌នា</strong></td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">0x00</td>
+            <td>SRC_ADDR</td>
+            <td style="text-align: center;">R/W</td>
+            <td>អាសយដ្ឋានប្រភព (ត្រូវតែតម្រឹមតាម word)។ ការសរសេរត្រូវបានមិនអើពើខណៈពេល BUSY។</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">0x04</td>
+            <td>DST_ADDR</td>
+            <td style="text-align: center;">R/W</td>
+            <td>អាសយដ្ឋានគោលដៅ (ត្រូវតែតម្រឹមតាម word)។ ការសរសេរត្រូវបានមិនអើពើខណៈពេល BUSY។</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">0x08</td>
+            <td>LENGTH</td>
+            <td style="text-align: center;">R/W</td>
+            <td>ប្រវែងផ្ទេរគិតជាបៃ (ត្រូវតែជាពហុគុណនៃ 4)។ ការសរសេរត្រូវបានមិនអើពើខណៈពេល BUSY។</td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">0x0C</td>
+            <td>CONTROL</td>
+            <td style="text-align: center;">R/W</td>
+            <td>
+              <strong>bit 0 (START)</strong>៖ សរសេរ 1 ដើម្បីចាប់ផ្តើមការផ្ទេរថ្មី (មិនអើពើប្រសិនបើ BUSY ឬ LENGTH=0)។<br>
+              <strong>bit 1 (IRQ_EN)</strong>៖ កំណត់ដើម្បីបើកអាំងទែរ៉ុបនៅពេលផ្ទេររួចរាល់។<br>
+              <strong>bit 2 (DST_FIXED)</strong>៖ សរសេរ 1 ដើម្បីធ្វើឱ្យអាសយដ្ឋានគោលដៅថេរ។ ប្រសិនបើមិនកំណត់ទេ អាសយដ្ឋានគោលដៅនឹងកើនឡើង។<br>
+              <strong>bit 3 (SRC_FIXED)</strong>៖ សរសេរ 1 ដើម្បីធ្វើឱ្យអាសយដ្ឋានប្រភពថេរ។ ប្រសិនបើមិនកំណត់ទេ អាសយដ្ឋានប្រភពនឹងកើនឡើង។
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">0x10</td>
+            <td>STATUS</td>
+            <td style="text-align: center;">R/W1C</td>
+            <td>
+              <strong>bit 0 (BUSY)</strong>៖ អានតែប៉ុណ្ណោះ។ 1 ខណៈពេលការផ្ទេរកំពុងដំណើរការ។<br>
+              <strong>bit 1 (DONE)</strong>៖ សរសេរ-1-ដើម្បី-សម្អាត។ កំណត់នៅពេលការផ្ទេរបានបញ្ចប់។ ការសរសេរ 1 ទៅប៊ីតនេះសម្អាតវា និងបិទច្រកចេញ IRQ។
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center;">0x14</td>
+            <td>BYTES_DONE</td>
+            <td style="text-align: center;">RO</td>
+            <td>ចំនួនបៃដែលបានផ្ទេររហូតមកដល់ពេលនេះ។ កំណត់ឡើងវិញទៅ 0 នៅពេលការផ្ទេរថ្មីចាប់ផ្តើម។</td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        លក្ខណៈសម្បត្តិ
+      </h2>
+      <ul>
+        <li>
+          <strong><em>Base address</em></strong>៖ អាសយដ្ឋានចាប់ផ្តើមនៃតំបន់រេជីស្ទ័រ MMIO (6 រេជីស្ទ័រ, សរុប 24 បៃ)។ ត្រូវតែតម្រឹមតាម word។
+        </li>
+        <li>
+          <strong><em>Burst size</em></strong>៖ ចំនួន words 32-bit ដែលបានផ្ទេរក្នុងមួយ clock tick។ ត្រូវតែជាស្វ័យគុណនៃ 2 (1, 2, 4, 8, 16, 32, 64, 128 ឬ 256)។ លំនាំដើមគឺ 16។
+        </li>
+        <li>
+          <strong><em>Label</em></strong>៖ ស្លាកជាជម្រើសសម្រាប់សមាសភាគ។
+        </li>
+        <li>
+          <strong><em>Label font</em></strong>៖ ពុម្ពអក្សរដែលប្រើសម្រាប់ស្លាក។
+        </li>
+        <li>
+          <strong><em>Label visible</em></strong>៖ ថាតើស្លាកត្រូវបានបង្ហាញឬអត់។
+        </li>
+        <li>
+          <strong><em>Connected bus</em></strong>៖ bus ដែលរេជីស្ទ័របញ្ជា DMA អាចចូលប្រើបានជា slave។ ចុចដើម្បីជ្រើសរើស <a href="socbus.html">សមាសភាគ bus</a>។
+        </li>
+        <li>
+          <strong><em>Source bus</em></strong>៖ bus ដែលប្រើសម្រាប់ការផ្ទេរទិន្នន័យប្រភព (អាន)។ ប្រសិនបើមិនបានកំណត់រចនាសម្ព័ន្ធទេ bus បញ្ជានឹងត្រូវបានប្រើ។ ចុចដើម្បីជ្រើសរើស bus។
+        </li>
+        <li>
+          <strong><em>Destination bus</em></strong>៖ bus ដែលប្រើសម្រាប់ការផ្ទេរទិន្នន័យគោលដៅ (សរសេរ)។ ប្រសិនបើមិនបានកំណត់រចនាសម្ព័ន្ធទេ bus បញ្ជានឹងត្រូវបានប្រើ។ ចុចដើម្បីជ្រើសរើស bus។
+        </li>
+      </ul>
+      <h2>
+        ការប្រើប្រាស់ជាមួយអេក្រង់ VGA
+      </h2>
+      <p>
+        ដើម្បីប្រើម៉ាស៊ីន DMA ដើម្បីចម្លងរូបភាពទៅក្នុង VGA framebuffer៖
+      </p>
+      <ol>
+        <li>ដាក់ <a href="socbus.html">SOC bus</a>, <a href="socmemsimulator.html">Memory simulator</a>, <a href="socvga.html">VGA screen</a> និងម៉ាស៊ីន DMA នៅលើសន្លឹកការងារដូចគ្នា។</li>
+        <li>ភ្ជាប់សមាសភាគទាំងអស់ទៅកាន់ bus ដូចគ្នា (ឬកំណត់រចនាសម្ព័ន្ធ bus ប្រភព/គោលដៅដាច់ដោយឡែកតាមតម្រូវការ)។</li>
+        <li>ត្រូវប្រាកដថាសមាសភាគ VGA ត្រូវបានចុះឈ្មោះជា sniffer នៅលើ bus ដែល DMA សរសេរទៅ ដើម្បីឱ្យវាអាចសង្កេតមើលការសរសេរ និងធ្វើបច្ចុប្បន្នភាពអេក្រង់តាមពេលវេលាពិត។</li>
+        <li>ពីកម្មវិធី CPU របស់អ្នក៖ សរសេរអាសយដ្ឋានរូបភាពប្រភពទៅ SRC_ADDR (0x00), អាសយដ្ឋាន VGA buffer ទៅ DST_ADDR (0x04), ទំហំផ្ទេរទៅ LENGTH (0x08) បន្ទាប់មកសរសេរ START|IRQ_EN ទៅ CONTROL (0x0C) ដើម្បីចាប់ផ្តើមការផ្ទេរ។</li>
+        <li>ពិនិត្យមើលរេជីស្ទ័រ STATUS ឬរង់ចាំ IRQ ដើម្បីដឹងថានៅពេលណាការផ្ទេរបានបញ្ចប់។</li>
+      </ol>
+      <p>
+        <strong>សម្គាល់៖</strong> ប្រតិបត្តិការសរសេររបស់ DMA អាចមើលឃើញដោយ bus sniffers (ដូចជាសមាសភាគ VGA) ដូច្នេះអេក្រង់ VGA ធ្វើបច្ចុប្បន្នភាពតាមពេលវេលាពិតអំឡុងពេលផ្ទេរ DMA។ ប្រតិបត្តិការអានរបស់ DMA ត្រូវបានលាក់ពីដាន bus ដើម្បីកាត់បន្ថយសំឡេងរំខាន។
+      </p>
+      <p>
+        <a href="index.html">ត្រឡប់ទៅ <em>បណ្ណាល័យ SOC</em></a>
+      </p>
+    </div>
+  </body>
+</html>

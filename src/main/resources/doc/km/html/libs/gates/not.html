@@ -1,0 +1,228 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2018-10-23T06:18:42.262000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      ទ្វារ NOT (NOT Gate)
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        <img class="iconlibs" src="../../../../icons/6464/iecnotgate.png" alt="#########" width="32" height="32">&nbsp; 
+		<img class="iconlibs" src="../../../../icons/6464/ansnotgate.png" alt="#########" width="32" height="32">&nbsp;
+		<em>ទ្វារ NOT (NOT Gate)</em>
+      </h1>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <strong>បណ្ណាល័យ៖</strong>
+            </td>
+            <td>
+              <a href="index.html">ទ្វារតក្កវិទ្យា (Gates)</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>បានណែនាំ៖</strong>
+            </td>
+            <td>
+              2.0 Beta 1
+            </td>
+          </tr>
+          <tr>
+            <td valign="top">
+              <strong>រូបរាង៖</strong>
+            </td>
+            <td valign="top">
+              <table>
+                <tbody>
+                  <tr>
+                    <th>
+                      ANSI:
+                    </th>
+                    <th>
+                      IEC:
+                    </th>
+                  </tr>
+                  <tr>
+                    <td>
+                      <img class="appearancelibs" src="../../../../img-libs/ansnotgate.png" alt="#########" width="64" height="64">
+                    </td>
+                    <td>
+                      <img class="appearancelibs" src="../../../../img-libs/iecnotgate.png" alt="#########" width="64" height="64">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        ឥរិយាបថ
+      </h2>
+      <p>
+        ទ្វារ NOT បញ្ចេញតម្លៃបំពេញ (ផ្ទុយ) នៃធាតុចូលណាមួយដែលវាទទួល។ របៀបដែលទិន្នន័យត្រូវបានបង្ហាញនៅលើទិន្នផលត្រូវបានកំណត់ដោយលក្ខណៈសម្បត្តិ <b class="propertie">Output Value</b>។ តារាងភាពពិតសម្រាប់ទ្វារ NOT មានដូចខាងក្រោម។ 
+      </p>
+      <center>
+        <table class="encapsul">
+          <tbody>
+		     <tr>
+              <th class="tspace">
+                &nbsp;ចូល (In)&nbsp;
+              </th>
+              <th class="tspace" colspan="3">
+                &nbsp;ចេញ (Out)&nbsp;
+              </th>
+            </tr>
+            <tr>
+              <th class="tspace"></th>
+              <th class="tspace">
+                &nbsp;&nbsp;O/1&nbsp;&nbsp;
+              </th>
+              <th class="tspace">
+                O/flt.
+              </th>
+              <th class="tspace">
+                flt./1
+              </th>
+            </tr>
+            <tr>
+              <td class="tzerov">
+                0
+              </td>
+              <td class="unov">
+                1
+              </td>
+              <td class="uvalue">
+                U
+              </td>
+              <td class="zerov">
+                0
+              </td>
+            </tr>
+            <tr>
+              <td class="tunov">
+                1
+              </td>
+              <td class="zerov">
+                0
+              </td>
+              <td class="unov">
+                1
+              </td>
+              <td class="uvalue">
+                U
+              </td>
+            </tr>
+            <tr>
+              <td class="tzerov">
+                <b class="uvalue">U</b>/<b class="evalue">E</b>
+              </td>
+              <td class="evalue">
+                E
+              </td>
+              <td class="evalue">
+                E
+              </td>
+              <td class="evalue">
+                E
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </center>
+      <p>
+        ប្រសិនបើធាតុចូលអណ្តែត (<b class="uvalue">U</b>) ឬជាតម្លៃកំហុស (<b class="evalue">E</b>) នោះទិន្នផលនឹងជាតម្លៃកំហុស (<b class="evalue">E</b>)។ 
+      </p>
+      <p>
+        ទ្វារ NOT ច្រើនប៊ីតនឹងអនុវត្តការបំប្លែងខាងលើតាមប៊ីតនីមួយៗ (bitwise) លើធាតុចូលរបស់វា។
+      </p>
+      <h2>
+        ជើង (Pins) (ដោយសន្មតថាសមាសភាគបែរមុខទៅខាងកើត)
+      </h2>
+      <dl>
+        <dt>
+          គែមខាងលិច :
+        </dt>
+        <dd>
+          ធាតុចូលរបស់សមាសភាគ។ ទទឹងប៊ីតត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ <b class="propertie">Data Bits</b>។
+        </dd>
+        <dt>
+          គែមខាងកើត :
+        </dt>
+        <dd>
+          ទិន្នផល ដែលតម្លៃរបស់វាជាតម្លៃបំពេញ (ផ្ទុយ) នៃតម្លៃធាតុចូល។ ទទឹងប៊ីតត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ <b class="propertie">Data Bits</b>។ របៀបបង្ហាញទិន្នន័យត្រូវបានកំណត់ដោយលក្ខណៈសម្បត្តិ <b class="propertie">Output Value</b>។ 
+        </dd>
+      </dl>
+      <h2>
+        លក្ខណៈសម្បត្តិ
+      </h2>
+      <p>
+        នៅពេលសមាសភាគត្រូវបានជ្រើសរើស ឬកំពុងត្រូវបានបន្ថែម <b class="tkeybd">Alt-0</b> ដល់ <b class="tkeybd">Alt-9</b> ផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Data Bits</b> របស់វា ហើយគ្រាប់ចុចព្រួញផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Facing</b> របស់វា។
+      </p>
+      <div class="attliste">
+        <dl>
+          <dt>
+            <b class="propertie">Facing</b>
+          </dt>
+          <dd>
+            ទិសដៅនៃសមាសភាគ (ទិន្នផលរបស់វាធៀបនឹងធាតុចូលរបស់វា)។
+          </dd>
+          <dt>
+            <b class="propertie">Data Bits</b>
+          </dt>
+          <dd>
+            ទទឹងប៊ីតនៃធាតុចូល និងទិន្នផលរបស់សមាសភាគ។
+          </dd>
+          <dt>
+            <b class="propertie">Gate Size</b>
+          </dt>
+          <dd>
+            កំណត់ថាតើត្រូវគូរកំណែធំជាង ឬតូចជាងនៃសមាសភាគ។
+          </dd>
+          <dt>
+            <b class="propertie">Output Value</b>
+          </dt>
+          <dd>
+            បង្ហាញពីរបៀបដែលលទ្ធផលមិនពិត និងពិតគួរត្រូវបានបកប្រែជាតម្លៃទិន្នផល។ តាមលំនាំដើម មិនពិតត្រូវបានបង្ហាញដោយតង់ស្យុងទាប (<b class="zerov">0</b>) និងពិតដោយតង់ស្យុងខ្ពស់ (<b class="unov">1</b>) ប៉ុន្តែមួយឬផ្សេងទៀតអាចត្រូវបានជំនួសដោយតម្លៃអាំងប៉េដង់ខ្ពស់ (<q>អណ្តែត</q> <b class="uvalue">U</b>) ជំនួសវិញ។ នេះអនុញ្ញាតឱ្យមានការតភ្ជាប់ wired-or និង wired-and ដូចបានបង្ហាញនៅក្នុង <a href="basic.html">ឯកសារទ្វារ AND/OR/NAND/NOR</a>។
+          </dd>
+          <dt>
+            <b class="propertie">Label</b>
+          </dt>
+          <dd>
+            អត្ថបទនៅក្នុងស្លាកដែលភ្ជាប់ជាមួយទ្វារ។
+          </dd>
+          <dt>
+            <b class="propertie">Label Font</b>
+          </dt>
+          <dd>
+            ពុម្ពអក្សរសម្រាប់បង្ហាញស្លាក។
+          </dd>
+        </dl>
+      </div>
+      <h2>
+        ឥរិយាបថឧបករណ៍ចុច (Poke Tool)
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <h2>
+        ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)
+      </h2>
+      <p>
+        អនុញ្ញាតឱ្យកែសម្រួលស្លាកដែលភ្ជាប់ជាមួយទ្វារ។
+      </p>
+      <p>
+        <b>ត្រឡប់ទៅ</b> <a href="../index.html">ឯកសារយោងបណ្ណាល័យ</a>
+      </p>
+    </div>
+  </body>
+</html>

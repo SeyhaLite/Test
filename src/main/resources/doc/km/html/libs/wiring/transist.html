@@ -1,0 +1,488 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+   <meta name="changed" content="2021-07-18T10:59:00.000000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      ត្រង់ស៊ីស្ទ័រ (Transistor)
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        <img class="iconlibs" src="../../../../icons/6464/trans0.png" alt="P-type transistor icon" width="32" height="32">
+		<img class="iconlibs" src="../../../../icons/6464/trans1.png" alt="N-type transistor icon" width="32" height="32">
+		<em>ត្រង់ស៊ីស្ទ័រ (Transistor)</em>
+      </h1>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <strong>បណ្ណាល័យ៖</strong>
+            </td>
+            <td>
+              <a href="index.html">ការតភ្ជាប់ខ្សែ (Wiring)</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>បានណែនាំ៖</strong>
+            </td>
+            <td>
+              2.7.0
+            </td>
+          </tr>
+          <tr>
+            <td valign="top">
+              <strong>រូបរាង៖</strong>
+            </td>
+            <td valign="top">
+              <table>
+                <tbody>
+				  <tr>
+				    <th>ប្រភេទ P (P-type)
+					</th>
+					<th>
+					</th>
+					<th>ប្រភេទ N (N-type)
+					</th>
+				  </tr>
+                  <tr>
+                    <td>
+                      <img class="appearancelibs" src="../../../../img-libs/trans0.png" alt="P-type transistor symbol" width="64" height="64">
+                    </td>
+					<td>&nbsp;
+					</td>
+                    <td>
+                      <img class="appearancelibs" src="../../../../img-libs/trans1.png" alt="N-type transistor symbol" width="64" height="64">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        ឥរិយាបថ
+      </h2>
+      <p>
+        ត្រង់ស៊ីស្ទ័រមានធាតុចូលពីរ ដែលហៅថា <b>gate</b> និង <b>source</b> ហើយមានទិន្នផលមួយ ដែលហៅថា <b>drain</b>។ នៅពេលគូរដ្យាក្រាម ធាតុចូល <b>source</b> និងទិន្នផល <b>drain</b> ត្រូវបានគូរភ្ជាប់គ្នាដោយបន្ទះមួយ; Logisim គូរក្បាលព្រួញដើម្បីបង្ហាញទិសដៅនៃលំហូរពីធាតុចូលទៅទិន្នផល។ ធាតុចូល <b>gate</b> ត្រូវបានគូរភ្ជាប់ទៅនឹងបន្ទះដែលស្របនឹងបន្ទះភ្ជាប់ <b>source</b> ទៅ <b>drain</b>។</p>
+		     <center>
+        <table>
+          <tbody>
+            <tr>
+              <td></td>
+              <td align="center">
+                <em>gate</em>
+              </td>
+              <td></td>
+              <td>
+                &nbsp; &nbsp;
+              </td>
+              <td></td>
+              <td align="center">
+                <em>gate</em>
+              </td>
+              <td></td>
+            </tr>
+            <tr>
+              <td valign="bottom">
+                <em>source</em>
+              </td>
+              <td valign="middle" align="center">
+                <img src="../../../../img-libs/trans1.png" alt="N-type transistor symbol">
+              </td>
+              <td valign="bottom">
+                <em>drain</em>
+              </td>
+              <td></td>
+              <td valign="bottom">
+                <em>source</em>
+              </td>
+              <td valign="middle" align="center">
+                <img src="../../../../img-libs/trans0.png" alt="P-type transistor symbol">
+              </td>
+              <td valign="bottom">
+                <em>drain</em>
+              </td>
+            </tr>
+            <tr>
+              <td></td>
+              <td align="center">
+                <b>ប្រភេទ N (N-Type)</b>
+              </td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td align="center">
+                <b>ប្រភេទ P (P-Type)</b>
+              </td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+		</center>
+
+<p>	Logisim គាំទ្រត្រង់ស៊ីស្ទ័រពីរប្រភេទ ដែលមានឥរិយាបថខុសគ្នាបន្តិចបន្តួចដូចបានពិពណ៌នាខាងក្រោម; ត្រង់ស៊ីស្ទ័រប្រភេទ P ត្រូវបានបង្ហាញដោយរង្វង់ដែលភ្ជាប់ធាតុចូល <b>gate</b> ទៅនឹងបន្ទះរបស់វា ខណៈដែលត្រង់ស៊ីស្ទ័រប្រភេទ N មិនមានរង្វង់បែបនេះទេ។
+      </p>
+      <p>
+        អាស្រ័យលើតម្លៃដែលរកឃើញនៅ <b>gate</b> តម្លៃនៅ <b>source</b> អាចត្រូវបានបញ្ជូនទៅ <b>drain</b>; ឬអាចគ្មានការតភ្ជាប់ពី <b>source</b> ដូច្នេះ <b>drain</b> ត្រូវបានទុកឱ្យអណ្តែត។ ការកំណត់ថាតើត្រូវបញ្ជូន ឬផ្តាច់អាស្រ័យលើប្រភេទនៃត្រង់ស៊ីស្ទ័រ៖ ត្រង់ស៊ីស្ទ័រប្រភេទ P (បង្ហាញដោយរង្វង់នៅលើបន្ទាត់ <b>gate</b>) បញ្ជូននៅពេល <b>gate</b> គឺ 0 ខណៈដែលត្រង់ស៊ីស្ទ័រប្រភេទ N (ដែលមិនមានរង្វង់បែបនេះ) បញ្ជូននៅពេល <b>gate</b> គឺ 1។ ឥរិយាបថត្រូវបានបង្ហាញដោយតារាងខាងក្រោម។
+      </p>
+	  <center>
+      <table class="encapsul">
+        <tbody>
+		  <tr>
+		   <th colspan=3>
+		     ប្រភេទ P (P-type)
+		   </th>
+		   <td>
+		   </td>
+		   <th colspan=3>
+		     ប្រភេទ N (N-Type)
+		   </th>
+		  </tr>
+		  <tr>
+		   <td>
+		   </td>
+		   <td class="center">
+		   G
+		   </td>
+		   <td>
+		   </td>
+		    <td>	
+			
+		   </td>
+		   <td>
+		   
+		   </td>
+		   <td class="center">
+		   G
+		   </td>
+		   <td>
+		   
+		   </td>
+		  </tr>
+		  <tr>
+		   <td class="right">
+		     S
+		   </td>
+		   <td>
+		   <p align="center">
+		      <img class="appearancelibs" src="../../../../img-libs/trans0.png" alt="P-type transistor symbol" width="64" height="64">
+		   </p>
+		   </td>
+		    <td class="left">
+		     D
+		   </td>
+		   <td>
+		   </td>
+		    <td class="right">
+		     S
+		   </td>
+		   <td>
+		   <p align="center">
+		      <img class="appearancelibs" src="../../../../img-libs/trans1.png" alt="N-type transistor symbol" width="64" height="64">
+		   </p>
+		   </td>
+		    <td class="left">
+		     D
+		   </td>
+		  </tr>
+          <tr>
+            <td colspan=3>
+              <table class="truthtable">
+                <tbody>
+                  <tr>
+                    <th></th>
+                    <th colspan="5">
+                      Gate
+                    </th>
+                  </tr>
+                  <tr>
+                    <th rowspan="6">
+                      Source
+                    </th>
+                  </tr>
+                  <tr>
+                    <td class="tzerov">
+					</td>
+                    <td class="tzerov">
+                      0
+                    </td>
+                    <td class="tunov">
+                      1
+                    </td>
+                    <td class="tuvalue">
+                      U
+                    </td>
+                    <td class="tevalue">
+                      E
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="tzerov">
+                      0
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                    <td class="evalue">
+                      E
+                    </td>
+                    <td class="evalue">
+                      E
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="tunov">
+                      1
+                    </td>
+                    <td class="unov">
+                      1
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                    <td class="evalue">
+                      E
+                    </td>
+                    <td class="evalue">
+                      E
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="tuvalue">
+                      U
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="tevalue">
+                      E
+                    </td>
+                    <td class="evalue">
+                      E
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                    <td class="evalue">
+                      E
+                    </td>
+                    <td class="evalue">
+                      E
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+			<td>
+			  &nbsp;&nbsp;&nbsp;&nbsp;
+			</td>
+            <td  colspan=3>
+              <table class="truthtable">
+                <tbody>
+                  <tr>
+                    <th></th>
+                    <th colspan="5">
+                      Gate
+                    </th>
+                  </tr>
+                  <tr>
+                    <th rowspan="6">
+                      Source
+                    </th>
+                  </tr>
+                  <tr>
+                    <td class="tzerov">
+					</td>
+                    <td class="tzerov">
+                      0
+                    </td>
+                    <td class="tunov">
+                      1
+                    </td>
+                    <td class="tuvalue">
+                      U
+                    </td>
+                    <td class="tevalue">
+                      E
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="tzerov">
+                      0
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                    <td class="zerov">
+                      0
+                    </td>
+                    <td class="evalue">
+                      E
+                    </td>
+                    <td class="evalue">
+                      E
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="tunov">
+                      1
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                    <td class="evalue">
+                      E
+                    </td>
+                    <td class="evalue">
+                      E
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="tuvalue">
+                      U
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="tevalue">
+                      E
+                    </td>
+                    <td class="uvalue">
+                      U
+                    </td>
+                    <td class="evalue">
+                      E
+                    </td>
+                    <td class="evalue">
+                      E
+                    </td>
+                    <td class="evalue">
+                      E
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+	  </center>
+	 <p>
+        <b class="note">ចំណាំ៖</b> ដោយសារ Logisim ប្រើសញ្ញាសម្គាល់ <b class="uvalue">U</b> (អាំងប៉េដង់ខ្ពស់ / មិនបានកំណត់) និង <b class="evalue">E</b> (កំហុស) រូបភាពបង្ហាញប្រើសញ្ញាសម្គាល់ដូចគ្នាជំនួសឱ្យ Z (អាំងប៉េដង់ខ្ពស់) និង X (កំហុស) ដែលឃើញជាទូទៅនៅក្នុងឯកសារផ្សេងទៀត។</p>
+      <p>
+        ប្រសិនបើលក្ខណៈសម្បត្តិ <b class="propertie">Data Bits</b> ធំជាង 1 ធាតុចូល <b>gate</b> នៅតែជាប៊ីតតែមួយ ប៉ុន្តែតម្លៃរបស់វាត្រូវបានអនុវត្តក្នុងពេលដំណាលគ្នាទៅនឹងប៊ីតនីមួយៗនៃធាតុចូល <b>source</b>។
+      </p>
+      <p>
+        ត្រង់ស៊ីស្ទ័រត្រូវបានផ្តល់ជូនដើម្បីអនុញ្ញាតឱ្យគ្រូបង្រៀនបង្ហាញពីរបៀបបង្កើតទ្វារតក្កវិទ្យាមូលដ្ឋាន។ នៅក្នុងការរចនាដែលស្មុគស្មាញជាងនេះ អ្នកប្រើប្រាស់ត្រូវបានលើកទឹកចិត្តឱ្យប្រើទ្វារតក្កវិទ្យាជំនួសឱ្យត្រង់ស៊ីស្ទ័រ។
+      </p>
+      <h2>
+        ជើង (Pins) (ដោយសន្មតថាសមាសភាគបែរមុខទៅខាងកើត បន្ទាត់ gate នៅខាងលើ/ឆ្វេង)
+      </h2>
+      <dl>
+        <dt>
+          គែមខាងលិច (ធាតុចូល, ទទឹងប៊ីតត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ Data Bits)
+        </dt>
+        <dd>
+          ធាតុចូល <b>source</b> របស់សមាសភាគ ដែលនឹងបញ្ជូនទៅទិន្នផលប្រសិនបើត្រូវបានដំណើរការដោយធាតុចូល <b>gate</b>។
+        </dd>
+        <dt>
+          គែមខាងជើង (ធាតុចូល, ទទឹង 1 ប៊ីត)
+        </dt>
+        <dd>
+          ធាតុចូល <b>gate</b> របស់សមាសភាគ។ សម្រាប់ត្រង់ស៊ីស្ទ័រប្រភេទ P ត្រង់ស៊ីស្ទ័រនឹងបញ្ជូនប្រសិនបើតម្លៃ <b>gate</b> គឺ <b class="zerov">0</b>; សម្រាប់ត្រង់ស៊ីស្ទ័រប្រភេទ N វានឹងដំណើរការត្រង់ស៊ីស្ទ័រប្រសិនបើតម្លៃ <b>gate</b> គឺ <b class="unov">1</b>។
+        </dd>
+        <dt>
+          គែមខាងកើត (ទិន្នផល, ទទឹងប៊ីតត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ Data Bits)
+        </dt>
+        <dd>
+          ទិន្នផល <b>drain</b> របស់សមាសភាគ។ ប្រសិនបើធាតុចូល <b>gate</b> បើកដំណើរការត្រង់ស៊ីស្ទ័រ ទិន្នផលធ្វើតាមធាតុចូល <b>source</b> លើកលែងតែតម្លៃដែលបានបិទបាំងរបស់ត្រង់ស៊ីស្ទ័រ៖ ត្រង់ស៊ីស្ទ័រប្រភេទ P បញ្ចេញ <b class="uvalue">U</b> សម្រាប់ source <b class="zerov">0</b> ហើយត្រង់ស៊ីស្ទ័រប្រភេទ N បញ្ចេញ <b class="uvalue">U</b> សម្រាប់ source <b class="unov">1</b>។ ប្រសិនបើធាតុចូល <b>gate</b> ត្រូវបានកំណត់ប៉ុន្តែមិនបើកដំណើរការត្រង់ស៊ីស្ទ័រ ទិន្នផលគឺអណ្តែត (<b class="uvalue">U</b>)។ ប្រសិនបើ <b>gate</b> អណ្តែត (<b class="uvalue">U</b>) ឬជាតម្លៃកំហុស (<b class="evalue">E</b>) នោះប៊ីត source ដែលអណ្តែតនៅតែជា <b class="uvalue">U</b> ហើយប៊ីត source ផ្សេងទៀតក្លាយជា <b class="evalue">E</b>។
+        </dd>
+      </dl>
+      <h2>
+        លក្ខណៈសម្បត្តិ
+      </h2>
+      <p>
+       នៅពេលសមាសភាគត្រូវបានជ្រើសរើស ឬកំពុងត្រូវបានបន្ថែម <b class="tkeybd">Alt-0</b> ដល់ <b class="tkeybd">Alt-9</b> ផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Data Bits</b> របស់វា ហើយគ្រាប់ចុចព្រួញផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Facing</b> របស់វា។
+      </p>
+	  <div class="attliste">
+      <dl>
+        <dt>
+          <b class="propertie">Type</b>
+        </dt>
+        <dd>
+          កំណត់ថាតើត្រង់ស៊ីស្ទ័រជាប្រភេទ P ឬប្រភេទ N។
+        </dd>
+        <dt>
+          <b class="propertie">Facing</b>
+        </dt>
+        <dd>
+          ទិសដៅនៃសមាសភាគ (ទិន្នផលរបស់វាធៀបនឹងធាតុចូលរបស់វា)។
+        </dd>
+        <dt>
+          <b class="propertie">Gate Location</b>
+        </dt>
+        <dd>
+          ទីតាំងនៃធាតុចូល gate។
+        </dd>
+        <dt>
+          <b class="propertie">Data Bits</b>
+        </dt>
+        <dd>
+          ទទឹងប៊ីតនៃធាតុចូល និងទិន្នផលរបស់សមាសភាគ។
+        </dd>
+      </dl>
+	  </div>
+      <h2>
+        ឥរិយាបថឧបករណ៍ចុច (Poke Tool)
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <h2>
+        ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <p>
+        <b>ត្រឡប់ទៅ</b> <a href="../index.html">ឯកសារយោងបណ្ណាល័យ</a>
+      </p>
+    </div>
+  </body>
+</html>

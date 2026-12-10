@@ -1,0 +1,523 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2021-08-04T06:18:42.262000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      ទ្វារ AND/OR/NAND/NOR
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <img class="iconlibs" src="../../../../icons/6464/ansandgate.png" alt="#########" width="32" height="32"> 
+			  <img class="iconlibs" src="../../../../icons/6464/ansorgate.png" alt="#########" width="32" height="32"> 
+			  <img class="iconlibs" src="../../../../icons/6464/ansnandgate.png" alt="#########" width="32" height="32"> 
+			  <img class="iconlibs" src="../../../../icons/6464/ansnorgate.png" alt="#########" width="32" height="32"><br>
+              <img class="iconlibs" src="../../../../icons/6464/iecandgate.png" alt="#########" width="32" height="32"> 
+			  <img class="iconlibs" src="../../../../icons/6464/iecorgate.png" alt="#########" width="32" height="32"> 
+			  <img class="iconlibs" src="../../../../icons/6464/iecnandgate.png" alt="#########" width="32" height="32"> 
+			  <img class="iconlibs" src="../../../../icons/6464/iecnorgate.png" alt="#########" width="32" height="32">
+            </td>
+            <td valign="center">
+              <h1>
+                <em>ទ្វារ AND/OR/NAND/NOR</em>
+              </h1>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <strong>បណ្ណាល័យ៖</strong>
+            </td>
+            <td>
+              <a href="index.html">ទ្វារតក្កវិទ្យា (Gates)</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>បានណែនាំ៖</strong>
+            </td>
+            <td>
+              2.0 Beta 1
+            </td>
+          </tr>
+          <tr>
+            <td valign="top">
+              <strong>រូបរាង៖</strong>
+            </td>
+            <td valign="top">
+              <table>
+                <tbody>
+                  <tr>
+                    <th></th>
+                    <th width="50">
+                      AND
+                    </th>
+                    <th width="50">
+                      OR
+                    </th>
+                    <th width="50">
+                      NAND
+                    </th>
+                    <th width="50">
+                      NOR
+                    </th>
+                  </tr>
+                  <tr>
+                    <th align="left">
+                      ANSI:
+                    </th>
+                    <td>
+                      <img class="appearancelibs" src="../../../../img-libs/ansandgate.png" alt="#########" width="64" height="64">
+                    </td>
+                    <td>
+                      <img class="appearancelibs" src="../../../../img-libs/ansorgate.png" alt="#########" width="64" height="64">
+                    </td>
+                    <td>
+                      <img class="appearancelibs" src="../../../../img-libs/ansnandgate.png" alt="#########" width="64" height="64">
+                    </td>
+                    <td>
+                      <img class="appearancelibs" src="../../../../img-libs/ansnorgate.png" alt="#########" width="64" height="64">
+                    </td>
+                  </tr>
+                  <tr>
+                    <th align="left">
+                      IEC:
+                    </th>
+                    <td>
+                      <img class="appearancelibs" src="../../../../img-libs/iecandgate.png" alt="#########" width="64" height="64">
+                    </td>
+                    <td>
+                      <img class="appearancelibs" src="../../../../img-libs/iecorgate.png" alt="#########" width="64" height="64">
+                    </td>
+                    <td>
+                      <img class="appearancelibs" src="../../../../img-libs/iecnandgate.png" alt="#########" width="64" height="64">
+                    </td>
+                    <td>
+                      <img class="appearancelibs" src="../../../../img-libs/iecnorgate.png" alt="#########" width="64" height="64">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        ឥរិយាបថ
+      </h2>
+      <p>
+        ទ្វារ AND, OR, NAND និង NOR នីមួយៗគណនាអនុគមន៍រៀងៗខ្លួននៃធាតុចូល ហើយបញ្ចេញលទ្ធផលនៅលើទិន្នផល។
+      </p>
+      <p>
+        តាមលំនាំដើម ធាតុចូលណាមួយដែលត្រូវបានទុកចោលមិនបានភ្ជាប់ត្រូវបានមិនអើពើ — នោះគឺប្រសិនបើធាតុចូលពិតជាគ្មានអ្វីភ្ជាប់ទៅនឹងវា សូម្បីតែខ្សែភ្លើងក៏គ្មាន។ តាមវិធីនេះ អ្នកអាចបញ្ចូលទ្វារ 5-ធាតុចូល ប៉ុន្តែភ្ជាប់តែធាតុចូលពីរប៉ុណ្ណោះ ហើយវានឹងដំណើរការជាទ្វារ 2-ធាតុចូល; នេះជួយសម្រួលអ្នកពីការព្រួយបារម្ភអំពីការកំណត់រចនាសម្ព័ន្ធចំនួនធាតុចូលរាល់ពេលដែលអ្នកបង្កើតទ្វារ។<br>
+        ប្រសិនបើធាតុចូលទាំងអស់មិនត្រូវបានភ្ជាប់ ទិន្នផលគឺជាតម្លៃកំហុស (<b class="evalue">E</b>)។ ទោះយ៉ាងណា អ្នកប្រើប្រាស់ខ្លះចូលចិត្តឱ្យ Logisim ទាមទារឱ្យធាតុចូលទាំងអស់ត្រូវបានភ្ជាប់ ព្រោះនេះជាអ្វីដែលត្រូវគ្នានឹងទ្វារក្នុងពិភពពិត។ អ្នកអាចបើកឥរិយាបថនេះដោយចូលទៅកាន់ធាតុម៉ឺនុយ <b class="menu">|&nbsp;Project&nbsp;|</b> &gt; <b class="menu">|&nbsp;Options…&nbsp;|</b> ហើយជ្រើសរើសផ្ទាំង <b class="menu">|&nbsp;Simulation&nbsp;|</b> និងជ្រើសរើស <q>Error for undefined inputs</q> សម្រាប់ <q>Gate Output When Undefined</q>។
+      </p>
+      <p>
+        តារាងភាពពិតធាតុចូលពីរសម្រាប់ទ្វារទាំងនោះមានដូចខាងក្រោម។ អក្សរ <b class="evalue">E</b> តំណាងឱ្យតម្លៃកំហុស ហើយអក្សរ <b class="uvalue">U</b> តំណាងឱ្យតម្លៃអណ្តែត។
+      </p>
+      <center>
+        <table class="encapsul" border="0">
+          <tbody>
+            <tr>
+              <td>
+                <table class="truthtable">
+                  <tbody>
+                    <tr>
+                      <th colspan="4">
+                        AND
+                      </th>
+                    </tr>
+                    <tr>
+                      <td class="tspace">
+                        -
+                      </td>
+                      <td class="tzerov">
+                        0
+                      </td>
+                      <td class="tunov">
+                        1
+                      </td>
+                      <td class="tspace">
+                        <b class="uvalue">U</b>/<b class="evalue">E</b>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="tzerov">
+                        0
+                      </td>
+                      <td class="zerov">
+                        0
+                      </td>
+                      <td class="zerov">
+                        0
+                      </td>
+                      <td class="zerov">
+                        0
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="tunov">
+                        1
+                      </td>
+                      <td class="zerov">
+                        0
+                      </td>
+                      <td class="unov">
+                        1
+                      </td>
+                      <td class="evalue">
+                        E
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="tspace">
+                        <b class="uvalue">U</b>/<b class="evalue">E</b>
+                      </td>
+                      <td class="zerov">
+                        0
+                      </td>
+                      <td class="evalue">
+                        E
+                      </td>
+                      <td class="evalue">
+                        E
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+              <td>
+                &nbsp;&nbsp;&nbsp;&nbsp;
+              </td>
+              <td>
+                <table class="truthtable">
+                  <tbody>
+                    <tr>
+                      <th colspan="4">
+                        OR
+                      </th>
+                    </tr>
+                    <tr>
+                      <td class="tspace">
+                        -
+                      </td>
+                      <td class="tzerov">
+                        0
+                      </td>
+                      <td class="tunov">
+                        1
+                      </td>
+                      <td class="tspace">
+                        <b class="uvalue">U</b>/<b class="evalue">E</b>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="tzerov">
+                        0
+                      </td>
+                      <td class="zerov">
+                        0
+                      </td>
+                      <td class="unov">
+                        1
+                      </td>
+                      <td class="evalue">
+                        E
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="tunov">
+                        1
+                      </td>
+                      <td class="unov">
+                        1
+                      </td>
+                      <td class="unov">
+                        1
+                      </td>
+                      <td class="unov">
+                        1
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="tspace">
+                        <b class="uvalue">U</b>/<b class="evalue">E</b>
+                      </td>
+                      <td class="evalue">
+                        E
+                      </td>
+                      <td class="unov">
+                        1
+                      </td>
+                      <td class="evalue">
+                        E
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                &nbsp;
+              </td>
+              <td></td>
+              <td></td>
+            </tr>
+            <tr>
+              <td>
+                <table class="truthtable">
+                  <tbody>
+                    <tr>
+                      <th colspan="4">
+                        NAND
+                      </th>
+                    </tr>
+                    <tr>
+                      <td class="tspace">
+                        -
+                      </td>
+                      <td class="tzerov">
+                        0
+                      </td>
+                      <td class="tunov">
+                        1
+                      </td>
+                      <td class="tspace">
+                        <b class="uvalue">U</b>/<b class="evalue">E</b>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="tzerov">
+                        0
+                      </td>
+                      <td class="unov">
+                        1
+                      </td>
+                      <td class="unov">
+                        1
+                      </td>
+                      <td class="unov">
+                        1
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="tunov">
+                        1
+                      </td>
+                      <td class="unov">
+                        1
+                      </td>
+                      <td class="zerov">
+                        0
+                      </td>
+                      <td class="evalue">
+                        E
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="tspace">
+                        <b class="uvalue">U</b>/<b class="evalue">E</b>
+                      </td>
+                      <td class="unov">
+                        1
+                      </td>
+                      <td class="evalue">
+                        E
+                      </td>
+                      <td class="evalue">
+                        E
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+              <td></td>
+              <td>
+                <table class="truthtable">
+                  <tbody>
+                    <tr>
+                      <th colspan="4">
+                        NOR
+                      </th>
+                    </tr>
+                    <tr>
+                      <td class="tspace">
+                        -
+                      </td>
+                      <td class="tzerov">
+                        0
+                      </td>
+                      <td class="tunov">
+                        1
+                      </td>
+                      <td class="tspace">
+                        <b class="uvalue">U</b>/<b class="evalue">E</b>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="tzerov">
+                        0
+                      </td>
+                      <td class="unov">
+                        1
+                      </td>
+                      <td class="zerov">
+                        0
+                      </td>
+                      <td class="evalue">
+                        E
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="tunov">
+                        1
+                      </td>
+                      <td class="zerov">
+                        0
+                      </td>
+                      <td class="zerov">
+                        0
+                      </td>
+                      <td class="zerov">
+                        0
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="tspace">
+                        <b class="uvalue">U</b>/<b class="evalue">E</b>
+                      </td>
+                      <td class="evalue">
+                        E
+                      </td>
+                      <td class="zerov">
+                        0
+                      </td>
+                      <td class="evalue">
+                        E
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </center>
+      <p>
+        សរុបមក សមាសភាគទាំងនេះដំណើរការដូចការរំពឹងទុកដរាបណាធាតុចូលទាំងអស់គឺ 0 ឬ 1។ ប្រសិនបើធាតុចូលមិនមែន 0 ឬ 1 (វាអណ្តែត <b class="uvalue">U</b> ឬជាតម្លៃកំហុស <b class="evalue">E</b>) នោះសមាសភាគចាត់ទុកវាជាទាំង 0 <em>និង</em> 1៖ ប្រសិនបើទិន្នផលនឹងដូចគ្នាទាំងពីររបៀប ដូចជានៅពេលដែលទ្វារ AND មានធាតុចូលមួយដែលប្រាកដជា 0 និងធាតុចូលទីពីរដែលគួរឱ្យសង្ស័យ នោះនឹងជាតម្លៃទិន្នផល; ប៉ុន្តែប្រសិនបើទិន្នផលផ្លាស់ប្តូរអាស្រ័យលើថាតើវាជា 0 ឬ 1 នោះទិន្នផលគឺជាតម្លៃកំហុស (<b class="evalue">E</b>)។
+      </p>
+      <p>
+        កំណែច្រើនប៊ីតនៃទ្វារនីមួយៗនឹងអនុវត្តការបំប្លែងមួយប៊ីតរបស់វាតាមប៊ីតនីមួយៗ (bitwise) លើធាតុចូលរបស់វា។
+      </p>
+      <h2>
+        ជើង (Pins) (ដោយសន្មតថាសមាសភាគបែរមុខទៅខាងកើត)
+      </h2>
+      <dl>
+        <dt>
+          គែមខាងលិច :
+        </dt>
+        <dd>
+            ធាតុចូលទៅក្នុងសមាសភាគ។ នឹងមានចំនួនទាំងនេះដូចបានបញ្ជាក់នៅក្នុងលក្ខណៈសម្បត្តិ Number of Inputs។ ទទឹងប៊ីតត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ <b class="propertie">Data Bits</b>។
+          <p>
+            សូមចំណាំថា ប្រសិនបើអ្នកកំពុងប្រើទ្វាររាងកោង (shaped gates) ផ្នែកខាងលិចនៃទ្វារ OR និង NOR នឹងកោង។ ទោះជាយ៉ាងណាក៏ដោយ ជើងធាតុចូលស្ថិតនៅក្នុងបន្ទាត់ត្រង់មួយ។ Logisim នឹងគូរបន្ទាត់ខ្លីៗបង្ហាញពីរឿងនេះ ហើយប្រសិនបើអ្នកគូរហួសបន្ទាត់ខ្លី វានឹងសន្មតដោយស្ងៀមស្ងាត់ថាអ្នកមិនមានបំណងគូរហួសវាទេ។ នៅក្នុង "printer view" បន្ទាត់ខ្លីៗទាំងនេះនឹងមិនត្រូវបានគូរទេ លុះត្រាតែពួកវាត្រូវបានភ្ជាប់ទៅខ្សែ។
+          </p>
+        </dd>
+        <dt>
+          គែមខាងកើត :
+        </dt>
+        <dd>
+            ទិន្នផលរបស់ទ្វារ ដែលតម្លៃរបស់វាត្រូវបានគណនាដោយផ្អែកលើធាតុចូលបច្ចុប្បន្នដូចបានពិពណ៌នាខាងលើ។ ទទឹងប៊ីតត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ <b class="propertie">Data Bits</b>។
+        </dd>
+      </dl>
+      <h2>
+        លក្ខណៈសម្បត្តិ
+      </h2>
+      <p>
+        នៅពេលសមាសភាគត្រូវបានជ្រើសរើស ឬកំពុងត្រូវបានបន្ថែម លេខ <b class="tkeybd">0</b> ដល់ <b class="tkeybd">9</b> ផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Number of Inputs</b> របស់វា <b class="tkeybd">Alt-0</b> ដល់ <b class="tkeybd">Alt-9</b> ផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Data Bits</b> របស់វា ហើយគ្រាប់ចុចព្រួញផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Facing</b> របស់វា។
+      </p>
+      <div class="attliste">
+        <dl>
+          <dt>
+            <b class="propertie">Facing</b>
+          </dt>
+          <dd>
+            ទិសដៅនៃសមាសភាគ (ទិន្នផលរបស់វាធៀបនឹងធាតុចូលរបស់វា)។
+          </dd>
+          <dt>
+            <b class="propertie">Data Bits</b>
+          </dt>
+          <dd>
+            ទទឹងប៊ីតនៃធាតុចូល និងទិន្នផលរបស់សមាសភាគ។
+          </dd>
+          <dt>
+            <b class="propertie">Gate Size</b>
+          </dt>
+          <dd>
+            កំណត់ថាតើត្រូវគូរកំណែធំទូលាយជាង ឬតូចចង្អៀតជាងនៃសមាសភាគ។ វាមិនប៉ះពាល់ដល់ចំនួនធាតុចូលដែលត្រូវបានបញ្ជាក់ដោយលក្ខណៈសម្បត្តិ Number of Inputs ទេ។ ទោះយ៉ាងណា ប្រសិនបើទ្វាររាងកោងត្រូវបានជ្រើសរើស នោះទ្វារនឹងត្រូវបានគូរដោយមាន <q>ស្លាប (wings)</q> ដើម្បីទទួលធាតុចូលបន្ថែមលើសពីអ្វីដែលរាងធម្មជាតិអាចទទួលបាន។
+          </dd>
+          <dt>
+            <b class="propertie">Number of Inputs</b>
+          </dt>
+          <dd>
+            កំណត់ចំនួនជើងដែលត្រូវមានសម្រាប់សមាសភាគនៅផ្នែកខាងលិចរបស់វា។
+          </dd>
+          <dt>
+            <b class="propertie">Output Value</b>
+          </dt>
+          <dd>
+            បង្ហាញពីរបៀបដែលលទ្ធផលមិនពិត និងពិតគួរត្រូវបានបកប្រែជាតម្លៃទិន្នផល។ តាមលំនាំដើម មិនពិតត្រូវបានបង្ហាញដោយតង់ស្យុងទាប (0) និងពិតដោយតង់ស្យុងខ្ពស់ (1) ប៉ុន្តែមួយឬផ្សេងទៀតអាចត្រូវបានជំនួសដោយតម្លៃអាំងប៉េដង់ខ្ពស់ (<q>អណ្តែត</q>) ជំនួសវិញ។ នេះអនុញ្ញាតឱ្យមានការតភ្ជាប់ wired-or និង wired-and ដូចបានបង្ហាញខាងក្រោម៖ នៅខាងឆ្វេង លក្ខណៈសម្បត្តិ Output Value របស់ទ្រនាប់គឺ floating/1 ហើយរេស៊ីស្តង់ទាញទៅ 0 ដែលផ្តល់ឥរិយាបថ wired-or; នៅខាងស្តាំ លក្ខណៈសម្បត្តិ Output Value របស់ទ្រនាប់គឺ 0/floating ហើយរេស៊ីស្តង់ទាញទៅ 1 ដែលផ្តល់ឥរិយាបថ wired-and។
+            <center>
+              <img src="../../../../img-libs/wand-wor.png" alt="#########" width="220" height="91">
+            </center>
+          </dd>
+          <dt>
+            <b class="propertie">Label</b>
+          </dt>
+          <dd>
+            អត្ថបទនៅក្នុងស្លាកដែលភ្ជាប់ជាមួយទ្វារ។
+          </dd>
+          <dt>
+            <b class="propertie">Label Font</b>
+          </dt>
+          <dd>
+            ពុម្ពអក្សរសម្រាប់បង្ហាញស្លាក។
+          </dd>
+          <dt>
+            <b class="propertie">Negate <var>x</var></b>
+          </dt>
+          <dd>
+            ប្រសិនបើ <q>yes</q> ធាតុចូលត្រូវបានបដិសេធ (បញ្ច្រាស) មុនពេលវាត្រូវបានបញ្ចូលទៅក្នុងទ្វារ។ ធាតុចូលត្រូវបានរាប់ពីលើចុះក្រោមប្រសិនបើទិសដៅគឺខាងកើត ឬខាងលិច ហើយពួកវាត្រូវបានរាប់ពីឆ្វេងទៅស្តាំប្រសិនបើទិសដៅគឺខាងជើង ឬខាងត្បូង។
+          </dd>
+        </dl>
+      </div>
+      <h2>
+        ឥរិយាបថឧបករណ៍ចុច (Poke Tool)
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <h2>
+        ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)
+      </h2>
+      <p>
+        អនុញ្ញាតឱ្យកែសម្រួលស្លាកដែលភ្ជាប់ជាមួយទ្វារ។
+      </p>
+      <p>
+        <b>ត្រឡប់ទៅ</b> <a href="../index.html">ឯកសារយោងបណ្ណាល័យ</a>
+      </p>
+    </div>
+  </body>
+</html>
