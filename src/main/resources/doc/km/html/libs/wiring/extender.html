@@ -1,0 +1,138 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2021-07-18T10:59:00.000000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      ឧបករណ៍ពង្រីកប៊ីត (Bit Extender)
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        <img class="iconlibs" src="../../../../icons/6464/extender.png" alt="#########" width="32" height="32"> <em>ឧបករណ៍ពង្រីកប៊ីត (Bit Extender)</em>
+      </h1>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <strong>បណ្ណាល័យ៖</strong>
+            </td>
+            <td>
+              <a href="index.html">ការតភ្ជាប់ខ្សែ (Wiring)</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>បានណែនាំ៖</strong>
+            </td>
+            <td>
+              2.5.0 (ក្នុងបណ្ណាល័យ Base, ផ្លាស់ទីទៅ Wiring ក្នុង 2.7.0)
+            </td>
+          </tr>
+          <tr>
+            <td valign="top">
+              <strong>រូបរាង៖</strong>
+            </td>
+            <td valign="top">
+			 <table>
+                <tbody>
+                  <tr>
+                    <td>
+                      <img class="appearancelibs" src="../../../../img-libs/extender.png" alt="#########" width="64" height="64">
+                    </td>
+                    <td>
+                      <img class="appearancelibs" src="../../../../img-libs/extender1.png" alt="#########" width="64" height="64">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        ឥរិយាបថ
+      </h2>
+      <p>
+        ឧបករណ៍ពង្រីកប៊ីតបំប្លែងតម្លៃមួយទៅជាតម្លៃដែលមានទទឹងប៊ីតផ្សេងទៀត។ ប្រសិនបើវាត្រូវបានបំប្លែងទៅជាទទឹងប៊ីតតូចជាង វាត្រូវបានកាត់ចោលយ៉ាងសាមញ្ញដើម្បីរក្សាទុកប៊ីតលំដាប់ទាបបំផុត។ ប្រសិនបើវាត្រូវបានបំប្លែងទៅជាទទឹងប៊ីតធំជាង ប៊ីតលំដាប់ទាបបំផុតនៅដដែល ហើយអ្នកមានជម្រើសអំពីអ្វីដែលប៊ីតលំដាប់ខ្ពស់បន្ថែមនឹងទៅជា៖ ពួកវាអាចជា 0 ទាំងអស់ ជា 1 ទាំងអស់ ត្រូវគ្នានឹង <q>ប៊ីតសញ្ញា (sign bit)</q> របស់ធាតុចូល (ប៊ីតលំដាប់ខ្ពស់បំផុតរបស់វា) ឬសមាសភាគអាចមានធាតុចូលមួយប៊ីតបន្ថែមដែលកំណត់អត្តសញ្ញាណនៃប៊ីតផ្សេងទៀតទាំងនេះ។
+      </p>
+      <h2>
+        ជើង (Pins)
+      </h2>
+      <dl>
+        <dt>
+          គែមខាងលិច (ធាតុចូល, ទទឹងប៊ីតពីលក្ខណៈសម្បត្តិ Bit Width In)
+        </dt>
+        <dd>
+          <p>
+            ធាតុចូលច្រើនប៊ីតដែលតម្លៃរបស់វាត្រូវបំប្លែង។
+          </p>
+        </dd>
+        <dt>
+          គែមខាងកើត (ទិន្នផល, ទទឹងប៊ីតពីលក្ខណៈសម្បត្តិ Bit Width Out)
+        </dt>
+        <dd>
+          <p>
+            ទិន្នផលដែលបានគណនា។
+          </p>
+        </dd>
+        <dt>
+          គែមខាងជើង (ធាតុចូល, ទទឹង 1 ប៊ីត)
+        </dt>
+        <dd>
+          <p>
+            បញ្ជាក់ថាតើប៊ីតបន្ថែមនៅក្នុងទិន្នផលគួរតែជាអ្វី។ ជើងនេះអាចប្រើបានតែនៅពេលដែលលក្ខណៈសម្បត្តិ Extension Type គឺ <q>Input</q> ប៉ុណ្ណោះ។
+          </p>
+        </dd>
+      </dl>
+      <h2>
+        លក្ខណៈសម្បត្តិ
+      </h2>
+      <p>
+        នៅពេលសមាសភាគត្រូវបានជ្រើសរើស ឬកំពុងត្រូវបានបន្ថែម លេខ <b class="tkeybd">0</b> ដល់ <b class="tkeybd">9</b> ផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Bit Width In</b> ហើយ <b class="tkeybd">Alt-0</b> ដល់ <b class="tkeybd">Alt-9</b> ផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Bit Width Out</b> របស់វា។
+      </p>
+	  <div class="attliste">
+      <dl>
+        <dt>
+          <b class="propertie">Bit Width In</b>
+        </dt>
+        <dd>
+          ទទឹងប៊ីតរបស់ធាតុចូល។
+        </dd>
+        <dt>
+          <b class="propertie">Bit Width Out</b>
+        </dt>
+        <dd>
+          ទទឹងប៊ីតរបស់ទិន្នផល។
+        </dd>
+        <dt>
+          <b class="propertie">Extension Type</b>
+        </dt>
+        <dd>
+          ដោយសន្មតថាទទឹងប៊ីតទិន្នផលលើសពីទទឹងប៊ីតធាតុចូល លក្ខណៈសម្បត្តិនេះកំណត់រចនាសម្ព័ន្ធនូវអ្វីដែលប៊ីតទិន្នផលបន្ថែមគួរតែជា។ ប្រសិនបើជា <q>Zero</q> ឬ <q>One</q> ប៊ីតបន្ថែមគឺ 0 ឬ 1 រៀងគ្នា។ ប្រសិនបើជា <q>Sign</q> ប៊ីតបន្ថែមត្រូវបានយកឱ្យត្រូវគ្នានឹងប៊ីតលំដាប់ខ្ពស់បំផុតនៅក្នុងធាតុចូល។ ហើយប្រសិនបើជា <q>Input</q> សមាសភាគមានធាតុចូលទីពីរនៅផ្នែកខាងជើងរបស់វា ដែលតម្លៃមួយប៊ីតរបស់វាត្រូវបានប្រើសម្រាប់ប៊ីតបន្ថែម។
+        </dd>
+      </dl>
+	  </div>
+      <h2>
+        ឥរិយាបថឧបករណ៍ចុច (Poke Tool)
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <h2>
+        ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <p>
+        <b>ត្រឡប់ទៅ</b> <a href="../index.html">ឯកសារយោងបណ្ណាល័យ</a>
+      </p>
+    </div>
+  </body>
+</html>

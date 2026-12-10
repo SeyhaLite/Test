@@ -1,0 +1,147 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      សមាសភាគថាមវន្ត (Dynamic Components)
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>សមាសភាគថាមវន្ត (Dynamic Components)</h1>
+      <p>
+        មុខងារ <b>សមាសភាគថាមវន្ត</b> ផ្តល់នូវមធ្យោបាយនៃការសង្កេត និងធ្វើអន្តរកម្មជាមួយសមាសភាគដែលលាក់នៅក្នុងសៀគ្វីរង ដោយផ្ទាល់ពីកម្រិតឋានានុក្រមខ្ពស់ជាងនៃការរចនា។
+      </p>
+      
+      <h3>គោលគំនិត និងដំណោះស្រាយ</h3>
+      <p>
+        ស្រមៃថាអ្នកបានដាក់ LED មួយនៅក្នុងសៀគ្វីដែលមានឈ្មោះថា <strong>MyNiceCircuit</strong> ។ ឥឡូវនេះអ្នកប្រើ <strong>MyNiceCircuit</strong> ជាសៀគ្វីរងនៅក្នុងសៀគ្វីកម្រិតកំពូលដែលមានឈ្មោះថា <strong>MyToplevel</strong> ។ ក្នុងអំឡុងពេលក្លែងធ្វើធម្មតានៅក្នុង <strong>MyToplevel</strong> អំពូល LED របស់អ្នកត្រូវបានលាក់នៅក្នុងប្លុកសៀគ្វីរង ដូច្នេះអ្នកមិនមានវិធីដឹងថាតើ LED នៅក្នុង <strong>MyNiceCircuit</strong> កំពុងភ្លឺឬអត់នោះទេ ដោយមិនចាំបាច់បើកសៀគ្វីរង។
+      </p>
+      <p>
+        មុខងារសមាសភាគថាមវន្តដោះស្រាយបញ្ហានេះ៖ វាផ្តល់លទ្ធភាពក្នុងការដាក់តំណាងរូបភាពនៃសូចនាករ (ឬសមាសភាគបញ្ជា) ដោយផ្ទាល់នៅលើនិមិត្តសញ្ញាសៀគ្វីរងរបស់ <strong>MyNiceCircuit</strong> ។
+      </p>
+      <p>
+        <i>សម្គាល់៖</i> មុខងារសមាសភាគថាមវន្តគឺដំណើរការជាលក្ខណៈហៅខ្លួនឯងបន្តបន្ទាប់ (recursive)។ នេះមានន័យថា ប្រសិនបើអ្នកមានរចនាសម្ព័ន្ធឋានានុក្រម វានឹងបង្ហាញសមាសភាគថាមវន្តដែលអាចប្រើបានទាំងអស់ចាប់ពីសៀគ្វីរងបច្ចុប្បន្នចុះក្រោម។
+      </p>
+
+      <h3>របៀបបន្ថែម</h3>
+      <ol>
+        <li>បើកសៀគ្វីដែលមានសមាសភាគនោះ (ឧ. <strong>MyNiceCircuit</strong>)។</li>
+        <li>បើក <a href="sub-appear.html">កម្មវិធីកែសម្រួលរូបរាង</a> នៃសៀគ្វីនោះ។</li>
+        <li>ចុចលើរូបតំណាងឧបករណ៍ <img src="../../../../icons/1616/dynamic_component.png" alt="dynamic component" title="Dynamic component"> ។</li>
+        <li>បង្អួចមួយនឹងបើកឡើងដោយរាយបញ្ជីសមាសភាគដែលអាចប្រើបានទាំងអស់នៅក្នុងសៀគ្វី ហើយអ្នកអាចជ្រើសរើសសមាសភាគណាដែលត្រូវបង្ហាញនៅលើនិមិត្តសញ្ញាសៀគ្វីរង និងដាក់វា។</li>
+      </ol>
+
+      <h3>សមាសភាគដែលគាំទ្រ</h3>
+      <p>បច្ចុប្បន្ន សមាសភាគខាងក្រោមគាំទ្រការបង្ហាញសមាសភាគថាមវន្ត៖</p>
+      
+      <table style="border: 0; border-collapse: collapse;">
+        <tbody>
+          <tr>
+            <td style="text-align: center; padding: 4px; width: 40px;">
+              <img src="../../../../icons/1616/led.png" alt="LED" title="LED">
+            </td>
+            <td style="padding: 4px;">
+              <a href="../../libs/io/led.html">LED</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center; padding: 4px;">
+              <img src="../../../../icons/1616/rgbled.png" alt="RGB-LED" title="RGB-LED">
+            </td>
+            <td style="padding: 4px;">
+              <a href="../../libs/io/led.html">RGB-LED</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center; padding: 4px;">
+              <img src="../../../../icons/1616/7seg.png" alt="7-Segment Display" title="7-Segment Display">
+            </td>
+            <td style="padding: 4px;">
+              <a href="../../libs/io/7seg.html">អេក្រង់ 7-Segment (7-Segment Display)</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center; padding: 4px;">
+              <img src="../../../../icons/1616/hexdig.png" alt="Hex Digit Display" title="Hex Digit Display">
+            </td>
+            <td style="padding: 4px;">
+              <a href="../../libs/io/hexdig.html">អេក្រង់លេខគោលដប់ប្រាំមួយ (Hex Digit Display)</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center; padding: 4px;">
+              <img src="../../../../icons/1616/dotmat.png" alt="Dot Matrix" title="Dot Matrix">
+            </td>
+            <td style="padding: 4px;">
+              <a href="../../libs/io/dotmat.html">ម៉ាទ្រីសចំណុច (Dot Matrix)</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center; padding: 4px;">
+              <img src="../../../../icons/1616/tty.png" alt="TTY" title="TTY">
+            </td>
+            <td style="padding: 4px;">
+              <a href="../../libs/io/tty.html">TTY</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center; padding: 4px;">
+              <img src="../../../../icons/1616/probe.png" alt="Probe" title="Probe">
+            </td>
+            <td style="padding: 4px;">
+              <a href="../../libs/wiring/probe.html">Probe</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center; padding: 4px;">
+              <img src="../../../../icons/1616/register.png" alt="Register" title="Register">
+            </td>
+            <td style="padding: 4px;">
+              <a href="../../libs/mem/register.html">Register</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center; padding: 4px;">
+              <img src="../../../../icons/1616/counter.png" alt="Counter" title="Counter">
+            </td>
+            <td style="padding: 4px;">
+              <a href="../../libs/mem/counter.html">Counter</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center; padding: 4px;">
+              <img src="../../../../icons/1616/up.png" alt="Nios2 Simulator" title="Nios2 Simulator">
+            </td>
+            <td style="padding: 4px;">
+              <a href="../../libs/soc/nios2.html">កម្មវិធីក្លែងធ្វើ Nios2 (Nios2 Simulator)</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center; padding: 4px;">
+              <img src="../../../../icons/1616/socvga.png" alt="VGA Screen" title="VGA Screen">
+            </td>
+            <td style="padding: 4px;">
+              <a href="../../libs/soc/socvga.html">អេក្រង់ VGA (VGA Screen)</a>
+            </td>
+          </tr>
+          <tr>
+            <td style="text-align: center; padding: 4px;">
+              <img src="../../../../icons/1616/up.png" alt="RISC-V IM Simulator" title="RISC-V IM Simulator">
+            </td>
+            <td style="padding: 4px;">
+              <a href="../../libs/soc/socriscv.html">កម្មវិធីក្លែងធ្វើ RISC-V IM (RISC-V IM Simulator)</a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        <b>បន្ទាប់៖</b> <a href="../index.html">មគ្គុទ្ទេសក៍អ្នកប្រើប្រាស់</a>។
+      </p>
+    </div>
+  </body>
+</html>

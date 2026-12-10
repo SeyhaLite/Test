@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>ឧបករណ៍បំប្លែងទសភាគអណ្តែត (Floating Point Converter)</title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1><strong>FP&rarr;FP</strong> <em>ឧបករណ៍បំប្លែងទសភាគអណ្តែត (Floating Point Converter)</em></h1>
+      <table>
+        <tbody>
+          <tr>
+            <td><strong>បណ្ណាល័យ៖</strong></td>
+            <td><a href="index.html">នព្វន្តទសភាគអណ្តែត (Floating Point Arithmetic)</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>ឥរិយាបថ</h2>
+      <p>
+        សមាសភាគនេះបំប្លែងតម្លៃទសភាគអណ្តែតរវាងទម្រង់ច្រកចូល និងច្រកចេញដែលបានជ្រើសរើសដោយឯករាជ្យ។
+        អក្សរដែលគូរនៅក្បែរច្រកសម្គាល់ទម្រង់៖ <b>M</b> សម្រាប់ minifloat 8-ប៊ីត,
+        <b>H</b> សម្រាប់ binary16, <b>F</b> សម្រាប់ binary32 និង <b>D</b> សម្រាប់ binary64។
+      </p>
+      <p>
+        ការបំប្លែងបង្រួម (narrowing conversion) បង្គត់ទៅភាពជាក់លាក់នៃច្រកចេញ។ តម្លៃកំណត់អាចលើសចំណុះទៅជា
+        អនន្ត ឬខ្វះចំណុះទៅជាតម្លៃ subnormal ឬសូន្យ។ ការបំប្លែងគឺជាលក្ខណៈលេខជាជាង
+        ការរក្សាប៊ីត ដូច្នេះទិន្នន័យ NaN អាចត្រូវបានធ្វើឱ្យមានលក្ខណៈស្តង់ដារ ទោះបីជាទំហំទាំងពីរដូចគ្នាក៏ដោយ។
+      </p>
+      <p>
+        ច្រកចេញ <var>ERR</var> មានតម្លៃ 1 នៅពេលច្រកចូលជា NaN និង 0 បើមិនដូច្នោះទេ។ ច្រកចូលដែលមាន
+        ប៊ីតមិនស្គាល់ ឬកំហុសត្រូវបានបំប្លែងទៅជា NaN។ ការលើសចំណុះទៅជាអនន្តមិនកំណត់
+        <var>ERR</var> ទេ។
+      </p>
+      <h2>ជើងភ្ជាប់ (Pins)</h2>
+      <dl>
+        <dt>គែមខាងលិច (ច្រកចូល ទទឹងប៊ីតត្រូវនឹង Input float size)</dt>
+        <dd>តម្លៃទសភាគអណ្តែតដែលត្រូវបំប្លែង។</dd>
+        <dt>គែមខាងកើត (ច្រកចេញ ទទឹងប៊ីតត្រូវនឹង Output float size)</dt>
+        <dd>តម្លៃដែលតំណាងក្នុងទម្រង់ច្រកចេញដែលបានជ្រើសរើស។</dd>
+        <dt>គែមខាងត្បូង (ច្រកចេញ ទទឹងប៊ីត 1)</dt>
+        <dd><var>ERR</var>៖ 1 ប្រសិនបើច្រកចូលជា NaN; បើមិនដូច្នោះទេ 0។</dd>
+      </dl>
+      <h2>គុណលក្ខណៈ (Attributes)</h2>
+      <div class="attliste">
+        <dl>
+          <dt><b class="propertie">Input float size</b></dt>
+          <dd>ទម្រង់ច្រកចូល៖ 8, 16, 32 ឬ 64 ប៊ីត។</dd>
+          <dt><b class="propertie">Output float size</b></dt>
+          <dd>ទម្រង់ច្រកចេញ៖ 8, 16, 32 ឬ 64 ប៊ីត។</dd>
+        </dl>
+      </div>
+      <h2>ឥរិយាបថឧបករណ៍ចុចកែតម្លៃ (Poke Tool)</h2>
+      <p>គ្មាន។</p>
+      <h2>ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)</h2>
+      <p>គ្មាន។</p>
+      <p><b>ត្រឡប់ទៅ</b> <a href="index.html">បណ្ណាល័យនព្វន្តទសភាគអណ្តែត</a></p>
+    </div>
+  </body>
+</html>

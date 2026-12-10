@@ -1,0 +1,75 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>ឧបករណ៍គុណទសភាគអណ្តែត (Floating Point Multiplier)</title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        <img class="iconlibs" src="../../../../icons/6464/multiplier.png" alt="Multiplier icon" width="32" height="32" align="middle">
+        <em>ឧបករណ៍គុណទសភាគអណ្តែត (Floating Point Multiplier)</em>
+      </h1>
+      <table>
+        <tbody>
+          <tr>
+            <td><strong>បណ្ណាល័យ៖</strong></td>
+            <td><a href="index.html">នព្វន្តទសភាគអណ្តែត (Floating Point Arithmetic)</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>ឥរិយាបថ</h2>
+      <p>
+        នៅក្នុងរបៀប <b class="propertie">Multiply</b> សមាសភាគនេះគុណតម្លៃទសភាគអណ្តែតទាំងពីរ
+        នៅលើច្រកចូលខាងលិចរបស់វា ហើយដាក់ផលគុណនៅលើច្រកចេញខាងកើត។
+      </p>
+      <p>
+        នៅក្នុងរបៀប <b class="propertie">Fused Multiply and Add</b> ច្រកចូលទីបីលេចឡើងនៅលើគែមខាងជើង។
+        សមាសភាគគណនា <var>a</var> &times; <var>b</var> + <var>c</var> ជាប្រមាណវិធីរួមបញ្ចូលគ្នា
+        ដោយមានការបង្គត់ចុងក្រោយតែម្តងគត់ទៅទំហំទសភាគអណ្តែតដែលបានជ្រើសរើស ជំនួសឱ្យការបង្គត់
+        ផលគុណដោយឡែកពីគ្នា។
+      </p>
+      <p>
+        ច្រកចេញ <var>ERR</var> មានតម្លៃ 1 នៅពេលផលគុណ ឬលទ្ធផលរួមបញ្ចូលគ្នាជា NaN និង 0 បើមិនដូច្នោះទេ។
+        ច្រកចូលដែលមានប៊ីតមិនស្គាល់ ឬកំហុសត្រូវបានបំប្លែងទៅជា NaN។
+      </p>
+      <h2>ជើងភ្ជាប់ (Pins)</h2>
+      <dl>
+        <dt>គែមខាងលិច ចុងខាងជើង (ច្រកចូល ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>កត្តាទីមួយ <var>a</var>។</dd>
+        <dt>គែមខាងលិច ចុងខាងត្បូង (ច្រកចូល ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>កត្តាទីពីរ <var>b</var>។</dd>
+        <dt>គែមខាងជើង (ច្រកចូល ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>
+          តួបូក <var>c</var>។ ជើងភ្ជាប់នេះមានវត្តមានតែនៅពេល <b class="propertie">Multiplier
+          Mode</b> ជា <b class="propertie">Fused Multiply and Add</b> ប៉ុណ្ណោះ។
+        </dd>
+        <dt>គែមខាងកើត (ច្រកចេញ ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>ផលគុណ <var>a</var> &times; <var>b</var> ឬលទ្ធផលរួមបញ្ចូលគ្នា <var>a</var> &times; <var>b</var> + <var>c</var>។</dd>
+        <dt>គែមខាងត្បូង (ច្រកចេញ ទទឹងប៊ីត 1)</dt>
+        <dd><var>ERR</var>៖ 1 ប្រសិនបើលទ្ធផលជា NaN; បើមិនដូច្នោះទេ 0។</dd>
+      </dl>
+      <h2>គុណលក្ខណៈ (Attributes)</h2>
+      <div class="attliste">
+        <dl>
+          <dt><b class="propertie">Float size</b></dt>
+          <dd>ទទឹងទសភាគអណ្តែតនៃច្រកចូលទាំងអស់ និងលទ្ធផល៖ 8, 16, 32 ឬ 64 ប៊ីត។</dd>
+          <dt><b class="propertie">Multiplier Mode</b></dt>
+          <dd>
+            <b class="propertie">Multiply</b> ជ្រើសរើសការគុណច្រកចូលពីរ។
+            <b class="propertie">Fused Multiply and Add</b> បូកច្រកចូលខាងជើង ហើយអនុវត្ត
+            ការបង្គត់ចុងក្រោយតែម្តងគត់។
+          </dd>
+        </dl>
+      </div>
+      <h2>ឥរិយាបថឧបករណ៍ចុចកែតម្លៃ (Poke Tool)</h2>
+      <p>គ្មាន។</p>
+      <h2>ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)</h2>
+      <p>គ្មាន។</p>
+      <p><b>ត្រឡប់ទៅ</b> <a href="index.html">បណ្ណាល័យនព្វន្តទសភាគអណ្តែត</a></p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>ត្រីកោណមាត្រទសភាគអណ្តែត (Floating Point Trigonometry)</title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1><strong>sin/cos</strong> <em>ត្រីកោណមាត្រទសភាគអណ្តែត (Floating Point Trigonometry)</em></h1>
+      <table>
+        <tbody>
+          <tr>
+            <td><strong>បណ្ណាល័យ៖</strong></td>
+            <td><a href="index.html">នព្វន្តទសភាគអណ្តែត (Floating Point Arithmetic)</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>ឥរិយាបថ</h2>
+      <p>
+        សមាសភាគនេះអនុវត្តអនុគមន៍ពាក់ព័ន្ធចំនួនបីទៅលើតម្លៃទសភាគអណ្តែតនៅលើច្រកចូលខាងលិចរបស់វា។
+        ច្រកចូលត្រីកោណមាត្រស្តង់ដារ និងលទ្ធផលត្រីកោណមាត្រច្រាសប្រើរ៉ាដ្យង់ (radians)។
+        លទ្ធផលទាំងបីត្រូវបានបង្គត់ទៅទំហំទសភាគអណ្តែតដែលបានជ្រើសរើស។
+      </p>
+      <dl>
+        <dt><b class="propertie">Standard trigonometry</b></dt>
+        <dd>ច្រកចេញខាងជើង កណ្តាល និងខាងត្បូងគឺ sin(<var>x</var>), tan(<var>x</var>) និង cos(<var>x</var>)។</dd>
+        <dt><b class="propertie">Inverse trigonometry</b></dt>
+        <dd>ច្រកចេញខាងជើង កណ្តាល និងខាងត្បូងគឺ asin(<var>x</var>), atan(<var>x</var>) និង acos(<var>x</var>)។</dd>
+        <dt><b class="propertie">Hyperbolic trigonometry</b></dt>
+        <dd>ច្រកចេញខាងជើង កណ្តាល និងខាងត្បូងគឺ sinh(<var>x</var>), tanh(<var>x</var>) និង cosh(<var>x</var>)។</dd>
+      </dl>
+      <p>
+        ច្រកចេញ <var>ERR</var> មានតម្លៃ 1 នៅពេលច្រកចូលជា NaN និង 0 បើមិនដូច្នោះទេ។ វាមិនបង្ហាញពី
+        លទ្ធផល NaN ដែលបង្កើតចេញពីច្រកចូលកំណត់ ឬអនន្តទេ។ ឧទាហរណ៍ asin(2) និង acos(2) គឺជា
+        NaN ខណៈដែល <var>ERR</var> នៅតែជា 0។ ច្រកចូលដែលមានប៊ីតមិនស្គាល់ ឬកំហុសត្រូវបានបំប្លែង
+        ទៅជា NaN។
+      </p>
+      <h2>ជើងភ្ជាប់ (Pins)</h2>
+      <dl>
+        <dt>គែមខាងលិច (ច្រកចូល ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>តម្លៃ <var>x</var> ដែលផ្គត់ផ្គង់ទៅឱ្យអនុគមន៍ដែលបានជ្រើសរើសទាំងបី។</dd>
+        <dt>គែមខាងកើត ចុងខាងជើង (ច្រកចេញ ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>លទ្ធផល sine, inverse-sine ឬ hyperbolic-sine។</dd>
+        <dt>គែមខាងកើត កណ្តាល (ច្រកចេញ ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>លទ្ធផល tangent, inverse-tangent ឬ hyperbolic-tangent។</dd>
+        <dt>គែមខាងកើត ចុងខាងត្បូង (ច្រកចេញ ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>លទ្ធផល cosine, inverse-cosine ឬ hyperbolic-cosine។</dd>
+        <dt>គែមខាងត្បូង (ច្រកចេញ ទទឹងប៊ីត 1)</dt>
+        <dd><var>ERR</var>៖ 1 ប្រសិនបើច្រកចូលជា NaN; បើមិនដូច្នោះទេ 0។</dd>
+      </dl>
+      <h2>គុណលក្ខណៈ (Attributes)</h2>
+      <div class="attliste">
+        <dl>
+          <dt><b class="propertie">Float size</b></dt>
+          <dd>ទទឹងទសភាគអណ្តែតនៃច្រកចូល និងលទ្ធផលទាំងអស់៖ 8, 16, 32 ឬ 64 ប៊ីត។</dd>
+          <dt><b class="propertie">Function Type</b></dt>
+          <dd>ជ្រើសរើសត្រីកោណមាត្រស្តង់ដារ ច្រាស ឬអ៊ីពែរបូលីក។</dd>
+        </dl>
+      </div>
+      <h2>ឥរិយាបថឧបករណ៍ចុចកែតម្លៃ (Poke Tool)</h2>
+      <p>គ្មាន។</p>
+      <h2>ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)</h2>
+      <p>គ្មាន។</p>
+      <p><b>ត្រឡប់ទៅ</b> <a href="index.html">បណ្ណាល័យនព្វន្តទសភាគអណ្តែត</a></p>
+    </div>
+  </body>
+</html>

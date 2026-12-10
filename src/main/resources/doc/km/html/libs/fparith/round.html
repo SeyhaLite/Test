@@ -1,0 +1,76 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>ឧបករណ៍បង្គត់ទសភាគអណ្តែត (Floating Point Round)</title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1><strong>round</strong> <em>ឧបករណ៍បង្គត់ទសភាគអណ្តែត (Floating Point Round)</em></h1>
+      <table>
+        <tbody>
+          <tr>
+            <td><strong>បណ្ណាល័យ៖</strong></td>
+            <td><a href="index.html">នព្វន្តទសភាគអណ្តែត (Floating Point Arithmetic)</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>ឥរិយាបថ</h2>
+      <p>
+        សមាសភាគនេះបង្គត់តម្លៃទសភាគអណ្តែតនៅលើច្រកចូលខាងលិចរបស់វាទៅជាតម្លៃចំនួនគត់ ហើយ
+        ត្រឡប់តម្លៃនោះក្នុងទម្រង់ទសភាគអណ្តែតដែលបានជ្រើសរើស។ គុណលក្ខណៈ
+        <b class="propertie">Rounding mode</b> ជ្រើសរើសប្រមាណវិធី។
+      </p>
+      <dl>
+        <dt><b class="propertie">Round up</b></dt>
+        <dd>ត្រឡប់តម្លៃចំនួនគត់តូចបំផុតដែលធំជាង ឬស្មើនឹងច្រកចូល។</dd>
+        <dt><b class="propertie">Round down</b></dt>
+        <dd>ត្រឡប់តម្លៃចំនួនគត់ធំបំផុតដែលតូចជាង ឬស្មើនឹងច្រកចូល។</dd>
+        <dt><b class="propertie">Round to nearest</b></dt>
+        <dd>ត្រឡប់តម្លៃចំនួនគត់ដែលនៅជិតបំផុត។ ករណីពាក់កណ្តាលត្រូវបានបង្គត់ឆ្ពោះទៅរកអនន្តវិជ្ជមាន។</dd>
+        <dt><b class="propertie">Round to nearest, ties to even</b></dt>
+        <dd>ត្រឡប់តម្លៃចំនួនគត់ដែលនៅជិតបំផុត។ ករណីពាក់កណ្តាលត្រូវបានបង្គត់ទៅចំនួនគត់គូ។</dd>
+        <dt><b class="propertie">Truncate</b></dt>
+        <dd>បោះបង់ផ្នែកប្រភាគ ដោយបង្គត់ឆ្ពោះទៅរកសូន្យ។</dd>
+      </dl>
+      <p>
+        <b class="propertie">Round to nearest</b> និង <b class="propertie">Truncate</b> ប្រើ
+        ចំនួនគត់ 64-ប៊ីតមានសញ្ញាជាមធ្យម។ តម្លៃនៅក្រៅជួរនោះ រួមទាំងអនន្ត ត្រូវបាន
+        កំណត់ត្រឹមចំណុចចុង 64-ប៊ីតមានសញ្ញាដែលនៅជិតបំផុត មុនពេលត្រូវបានអ៊ិនកូដក្នុងទម្រង់
+        ទសភាគអណ្តែតដែលបានជ្រើសរើស។ របៀបបីផ្សេងទៀតរក្សាអនន្ត។
+      </p>
+      <p>
+        ច្រកចេញ <var>ERR</var> មានតម្លៃ 1 នៅពេលច្រកចូលជា NaN និង 0 បើមិនដូច្នោះទេ។ ច្រកចូលដែលមាន
+        ប៊ីតមិនស្គាល់ ឬកំហុសត្រូវបានបំប្លែងទៅជា NaN។ ជាមួយច្រកចូល NaN របៀប <b class="propertie">Round to
+        nearest</b> និង <b class="propertie">Truncate</b> បង្កើតសូន្យ ខណៈដែលរបៀបផ្សេងទៀត
+        បង្កើត NaN។ លទ្ធផលមិនគួរត្រូវបានប្រើនៅពេល <var>ERR</var> ជា 1 ទេ។
+      </p>
+      <h2>ជើងភ្ជាប់ (Pins)</h2>
+      <dl>
+        <dt>គែមខាងលិច (ច្រកចូល ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>តម្លៃទសភាគអណ្តែតដែលត្រូវបង្គត់។</dd>
+        <dt>គែមខាងកើត (ច្រកចេញ ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>លទ្ធផលទសភាគអណ្តែតដែលមានតម្លៃជាចំនួនគត់។</dd>
+        <dt>គែមខាងត្បូង (ច្រកចេញ ទទឹងប៊ីត 1)</dt>
+        <dd><var>ERR</var>៖ 1 ប្រសិនបើច្រកចូលជា NaN; បើមិនដូច្នោះទេ 0។</dd>
+      </dl>
+      <h2>គុណលក្ខណៈ (Attributes)</h2>
+      <div class="attliste">
+        <dl>
+          <dt><b class="propertie">Float size</b></dt>
+          <dd>ទទឹងទសភាគអណ្តែតនៃច្រកចូល និងលទ្ធផល៖ 8, 16, 32 ឬ 64 ប៊ីត។</dd>
+          <dt><b class="propertie">Rounding mode</b></dt>
+          <dd>ជ្រើសរើស round up, round down, nearest, nearest with ties to even ឬ truncate។</dd>
+        </dl>
+      </div>
+      <h2>ឥរិយាបថឧបករណ៍ចុចកែតម្លៃ (Poke Tool)</h2>
+      <p>គ្មាន។</p>
+      <h2>ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)</h2>
+      <p>គ្មាន។</p>
+      <p><b>ត្រឡប់ទៅ</b> <a href="index.html">បណ្ណាល័យនព្វន្តទសភាគអណ្តែត</a></p>
+    </div>
+  </body>
+</html>

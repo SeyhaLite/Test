@@ -1,0 +1,115 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2019-12-16T06:18:42.262000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      មេរៀន៖ ការសាកល្បងសៀគ្វីរបស់អ្នក
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <p>
+        <b>មុន៖</b> <a href="tutor-text.html">ជំហានទី 3៖ ការបន្ថែមអក្សរ</a>
+      </p>
+      <h2>
+        ជំហានទី 4៖ ការសាកល្បងសៀគ្វីរបស់អ្នក
+      </h2>
+      <p>
+        ជំហានចុងក្រោយរបស់យើងគឺការសាកល្បងសៀគ្វី ដើម្បីធានាថាវាពិតជាដំណើរការដូចអ្វីដែលយើងចង់បាន។ Logisim កំពុងក្លែងធ្វើសៀគ្វីរួចជាស្រេចហើយ។ ចូរក្រឡេកមើលកន្លែងដែលយើងបានបញ្ចប់មុននេះ។
+      </p>
+      <p align="center">
+        <img src="../../../img-guide/tutorial-7-all2.png" alt="#########">
+      </p>
+      <p>
+        សូមកត់សម្គាល់ថាជើងធាតុចូលទាំងពីរមានតម្លៃ 0 ហើយជើងលទ្ធផលក៏មានតម្លៃ 0 ដែរ។ នេះប្រាប់យើងរួចហើយថាសៀគ្វីគណនាចេញតម្លៃ 0 នៅពេលធាតុចូលទាំងពីរស្មើ 0។
+      </p>
+      <p>
+        ឥឡូវនេះសូមសាកល្បងបន្សំធាតុចូលផ្សេងទៀត។ ជ្រើសរើសឧបករណ៍ <b class=propertie>"Poke"</b> (<img class="icontxt" src="../../../../icons/1616/toolpoke.png" alt="#########">) ហើយចាប់ផ្តើមចុចលើធាតុចូលនានា។ រាល់ពេលដែលអ្នកចុចលើធាតុចូលមួយ តម្លៃរបស់វានឹងផ្លាស់ប្តូរ។ ឧទាហរណ៍ យើងអាចចុចលើធាតុចូលខាងក្រោម (<var>y</var>) ជាមុនសិន។
+      </p>
+      <p align="center">
+        <img src="../../../img-guide/tutorial-8-test.png" alt="#########">
+      </p>
+      <p>
+        នៅពេលអ្នកផ្លាស់ប្តូរតម្លៃធាតុចូល Logisim នឹងបង្ហាញអ្នកពីតម្លៃដែលរត់តាមខ្សែ ដោយគូរខ្សែពណ៌បៃតងខ្ចីសម្រាប់តម្លៃ 1 ឬពណ៌បៃតងចាស់ (ស្ទើរតែខ្មៅ) សម្រាប់តម្លៃ 0។ អ្នកក៏អាចឃើញថាតម្លៃលទ្ធផលបានប្តូរទៅជា 1 ផងដែរ។
+      </p>
+      <p>
+        មកទល់ពេលនេះ យើងបានសាកល្បងជួរដេកពីរដំបូងនៃតារាងការពិតរបស់យើង ហើយលទ្ធផល (0 និង 1) ត្រូវគ្នានឹងលទ្ធផលដែលចង់បាន។
+      </p>
+      <center>
+        <table class=truthtable>
+          <tbody>
+            <tr>
+              <th class="tspace">
+                &nbsp;x&nbsp;
+              </th>
+              <th class="tspace">
+                &nbsp;y&nbsp;
+              </th>
+              <th class="tspace">
+                x&nbsp;XOR&nbsp;y
+              </th>
+            </tr>
+            <tr>
+              <td class=zerov>
+                0
+              </td>
+              <td class=zerov>
+                0
+              </td>
+              <td class=zerov>
+                0
+              </td>
+            </tr>
+            <tr>
+              <td class=unov>
+                1
+              </td>
+              <td class=zerov>
+                0
+              </td>
+              <td class=unov>
+                1
+              </td>
+            </tr>
+            <tr>
+              <td class=zerov>
+                0
+              </td>
+              <td class=unov>
+                1
+              </td>
+              <td class=unov>
+                1
+              </td>
+            </tr>
+            <tr>
+              <td class=unov>
+                1
+              </td>
+              <td class=unov>
+                1
+              </td>
+              <td class=zerov>
+                0
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </center>
+      <p>
+        ដោយការចុចប្តូរកុងតាក់តាមបន្សំផ្សេងៗ យើងអាចផ្ទៀងផ្ទាត់ជួរដេកពីរទៀតបាន។ ប្រសិនបើវាត្រូវគ្នាទាំងអស់ នោះយើងរួចរាល់ហើយ៖ សៀគ្វីដំណើរការ!
+      </p>
+      <p>
+        ដើម្បីរក្សាទុកស្នាដៃដែលបានបញ្ចប់របស់អ្នក អ្នកប្រហែលជាចង់រក្សាទុក (save) ឬបោះពុម្ព (print) សៀគ្វីរបស់អ្នក។ ម៉ឺនុយ <b class=menu>|&nbsp;File&nbsp;|</b> អនុញ្ញាតឱ្យធ្វើកិច្ចការនេះ ហើយជាការពិតណាស់វាក៏អនុញ្ញាតឱ្យអ្នកចាកចេញពី Logisim ផងដែរ។ ប៉ុន្តែហេតុអ្វីត្រូវឈប់ឥឡូវនេះ?
+      </p>
+      <p>
+        <b>បន្ទាប់៖</b> <a href="tutor-step.html">ជំហានទី 5៖ មុខងារមួយជំហានម្តងៗ</a>
+      </p>
+    </div>
+  </body>
+</html>

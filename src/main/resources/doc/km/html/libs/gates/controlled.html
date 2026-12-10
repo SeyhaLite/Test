@@ -1,0 +1,306 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2018-10-23T06:18:42.262000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      ទ្រនាប់/ឧបករណ៍បញ្ច្រាសដែលបានគ្រប់គ្រង (Controlled Buffer/Inverter)
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+	   <table>
+        <tbody>
+          <tr>
+            <td>
+              <img class="iconlibs" src="../../../../icons/6464/anscontrolledbuffer.png" alt="#########" height="32" width="32"> 
+		     <img class="iconlibs" src="../../../../icons/6464/anscontrolledinverter.png" alt="#########" height="32" width="32"><br>
+		     <img class="iconlibs" src="../../../../icons/6464/ieccontrolledbuffer.png" alt="#########" height="32" width="32"> 
+		     <img class="iconlibs" src="../../../../icons/6464/ieccontrolledinverter.png" alt="#########" height="32" width="32">
+            </td>
+            <td valign="center">
+              <h1>
+                <em>ទ្រនាប់/ឧបករណ៍បញ្ច្រាសដែលបានគ្រប់គ្រង (Controlled Buffer/Inverter)</em>
+              </h1>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <strong>បណ្ណាល័យ៖</strong>
+            </td>
+            <td>
+              <a href="index.html">ទ្វារតក្កវិទ្យា (Gates)</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <strong>បានណែនាំ៖</strong>
+            </td>
+            <td>
+              2.0 Beta 1
+            </td>
+          </tr>
+          <tr>
+            <td valign="top">
+              <strong>រូបរាង៖</strong>
+            </td>
+			<td valign="top">
+              <table>
+                <tbody>
+				  <tr>
+				     <td>
+                      <img class="appearancelibs" src="../../../../img-libs/anscontrolledbuffer.png" alt="#########" height="64" width="64">
+                    </td>
+					<td>
+                      <img class="appearancelibs" src="../../../../img-libs/anscontrolledinverter.png" alt="#########" height="64" width="64">
+                    </td>
+				  </tr>
+			
+                </tbody>
+              </table>
+			  </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        ឥរិយាបថ
+      </h2>
+      <p>
+        ទ្រនាប់ និងឧបករណ៍បញ្ច្រាសដែលបានគ្រប់គ្រង ដែលជារឿយៗត្រូវបានគេហៅថា <em>three-state buffers/inverters</em> នីមួយៗមានជើងធាតុចូល "control" មួយប៊ីតនៅផ្នែកខាងត្បូង។ តម្លៃនៅជើងគ្រប់គ្រងនេះប៉ះពាល់ដល់របៀបដែលសមាសភាគដំណើរការ៖
+      </p>
+      <ul>
+        <li>នៅពេលតម្លៃនៅលើជើងនេះគឺ <b class="unov">1</b> នោះសមាសភាគដំណើរការដូចសមាសភាគរៀងៗខ្លួនគឺ <a href="buffer.html">ទ្រនាប់ (buffer)</a> ឬ <a href="not.html">ឧបករណ៍បញ្ច្រាស (inverter)</a> (ទ្វារ NOT)។
+        </li>
+        <li>នៅពេលតម្លៃគឺ <b class="zerov">0</b> ឬអណ្តែត (<b class="uvalue">U</b>) ទិន្នផលរបស់សមាសភាគគឺអណ្តែត (<b class="uvalue">U</b>)។
+        </li>
+        <li>នៅពេលតម្លៃជាតម្លៃកំហុស (<b class="evalue">E</b>) (ដូចជាកើតឡើងនៅពេលតម្លៃផ្ទុយគ្នាពីរកំពុងត្រូវបានបញ្ចូលទៅក្នុងធាតុចូល) នោះទិន្នផលក៏ជាតម្លៃកំហុស (<b class="evalue">E</b>) ដែរ។
+        </li>
+      </ul>
+	  <p>
+	    <center>
+        <table>
+          <tbody>
+            <tr>
+              <th class="tspace" colspan="2">
+                ធាតុចូល (Inputs)
+              </th>
+              <th class="tspace" colspan="2">
+                ទិន្នផល (Outputs)
+              </th>
+            </tr>
+            <tr>
+              <th class="tspace">
+                In
+              </th>
+              <th class="tspace">
+                En.
+              </th>
+              <th class="tspace">
+                Buf.
+              </th>
+              <th class="tspace">
+                Inv.
+              </th>
+            </tr>
+            <tr>
+              <td class="tspace">
+                ទាំងអស់
+              </td>
+              <td class="tzerov">
+                0
+              </td>
+              <td class="uvalue">
+                U
+              </td>
+              <td class="uvalue">
+                U
+              </td>
+            </tr>
+            <tr>
+              <td class="tspace">
+                ទាំងអស់
+              </td>
+              <td class="tuvalue">
+                U
+              </td>
+              <td class="uvalue">
+                U
+              </td>
+              <td class="uvalue">
+                U
+              </td>
+            </tr>
+            <tr>
+              <td class="tzerov">
+                0
+              </td>
+              <td class="tunov">
+                1
+              </td>
+              <td class="zerov">
+                0
+              </td>
+              <td class="unov">
+                1
+              </td>
+            </tr>
+            <tr>
+              <td class="tunov">
+                1
+              </td>
+              <td class="tunov">
+                1
+              </td>
+              <td class="unov">
+                1
+              </td>
+              <td class="zerov">
+                0
+              </td>
+            </tr>
+            <tr>
+              <td class="tspace">
+                <b class="uvalue">U</b>
+              </td>
+              <td class="tunov">
+                1
+              </td>
+              <td class="uvalue">
+                U
+              </td>
+              <td class="evalue">
+                E
+              </td>
+            </tr>
+            <tr>
+              <td class="tspace">
+                <b class="evalue">E</b>
+              </td>
+              <td class="tunov">
+                1
+              </td>
+              <td class="evalue">
+                E
+              </td>
+              <td class="evalue">
+                E
+              </td>
+            </tr>
+            <tr>
+              <td class="tspace">
+                ទាំងអស់
+              </td>
+              <td class="tspace">
+                <b class="evalue">E</b>
+              </td>
+              <td class="evalue">
+                E
+              </td>
+              <td class="evalue">
+                E
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </center>
+	  </p>
+      <p>
+        ទ្រនាប់ដែលបានគ្រប់គ្រងអាចមានប្រយោជន៍នៅពេលអ្នកមានខ្សែ (ជារឿយៗហៅថា <em>ប៊ឺស (bus)</em>) ដែលតម្លៃរបស់វាគួរតែត្រូវគ្នានឹងទិន្នផលនៃសមាសភាគមួយក្នុងចំណោមសមាសភាគជាច្រើន។ តាមរយៈការដាក់ទ្រនាប់ដែលបានគ្រប់គ្រងរវាងទិន្នផលសមាសភាគនីមួយៗ និងប៊ឺស អ្នកអាចគ្រប់គ្រងថាតើទិន្នផលរបស់សមាសភាគនោះត្រូវបានបញ្ជូនទៅលើប៊ឺសឬអត់។
+      </p>
+      <h2>
+        ជើង (Pins) (ដោយសន្មតថាសមាសភាគបែរមុខទៅខាងកើត បន្ទាត់គ្រប់គ្រងនៅខាងស្តាំ)
+      </h2>
+	  <div class="attliste">
+      <dl>
+        <dt class="lib">
+          គែមខាងលិច៖
+        </dt>
+        <dd>
+          ធាតុចូលសមាសភាគដែលនឹងត្រូវបានប្រើដើម្បីគណនាទិន្នផលប្រសិនបើធាតុចូលគ្រប់គ្រងគឺ <b class="unov">1</b>។ ទទឹងប៊ីតត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ <b class="propertie">Data Bits</b>។
+        </dd>
+        <dt class="lib">
+          គែមខាងត្បូង៖
+        </dt>
+        <dd>
+          ធាតុចូលគ្រប់គ្រងរបស់សមាសភាគ។ ទទឹង 1 ប៊ីត។
+        </dd>
+        <dt class="lib">
+          គែមខាងកើត៖
+        </dt>
+        <dd>
+          ទិន្នផលរបស់សមាសភាគ ដែលនឹងអណ្តែត (<b class="uvalue">U</b>) ប្រសិនបើធាតុចូលគ្រប់គ្រងគឺ <b class="zerov">0</b> ឬអណ្តែត (<b class="uvalue">U</b>), ជាតម្លៃកំហុស (<b class="evalue">E</b>) ប្រសិនបើធាតុចូលគ្រប់គ្រងជាតម្លៃកំហុស (<b class="evalue">E</b>) ហើយនឹងត្រូវបានគណនាដោយផ្អែកលើធាតុចូលផ្នែកខាងលិចប្រសិនបើធាតុចូលគ្រប់គ្រងគឺ <b class="unov">1</b>។ ទទឹងប៊ីតត្រូវគ្នានឹងលក្ខណៈសម្បត្តិ <b class="propertie">Data Bits</b>។
+        </dd>
+      </dl>
+	  </div>
+      <h2>
+        លក្ខណៈសម្បត្តិ
+      </h2>
+      <p>
+        នៅពេលសមាសភាគត្រូវបានជ្រើសរើស ឬកំពុងត្រូវបានបន្ថែម <b class="tkeybd">Alt-0</b> ដល់ <b class="tkeybd">Alt-9</b> ផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Data Bits</b> របស់វា ហើយគ្រាប់ចុចព្រួញផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Facing</b> របស់វា។
+      </p>
+	  <div class="attliste">
+      <dl>
+        <dt class="lib">
+          Facing
+        </dt>
+        <dd>
+          ទិសដៅនៃសមាសភាគ ទិន្នផលរបស់វាធៀបនឹងធាតុចូល។
+        </dd>
+        <dt class="lib">
+          Data Bits
+        </dt>
+        <dd>
+          ទទឹងប៊ីតនៃធាតុចូល និងទិន្នផលរបស់សមាសភាគ។
+        </dd>
+       <dt class="lib">
+          Gate Size
+        </dt>
+        <dd>
+          (សម្រាប់តែ Controlled inverter ប៉ុណ្ណោះ) កំណត់ថាតើត្រូវគូរកំណែធំជាង ឬតូចជាងនៃសមាសភាគ។
+        </dd>
+        <dt class="lib">
+          Control Line Location
+        </dt>
+        <dd>
+          ទីតាំងនៃបន្ទាត់គ្រប់គ្រង ដោយស្រមៃថាយើងកំពុងបែរមុខទៅទិន្នផលពីធាតុចូល៖ ប្រសិនបើសមាសភាគបែរមុខទៅខាងកើត និងជា <q>right-handed</q> បន្ទាត់គ្រប់គ្រងគឺនៅខាងត្បូង ប៉ុន្តែប្រសិនបើវាជា <q>left-handed</q> បន្ទាត់គ្រប់គ្រងគឺនៅខាងជើង។
+        </dd>
+        <dt class="lib">
+          Label
+        </dt>
+        <dd>
+          អត្ថបទនៅក្នុងស្លាកដែលភ្ជាប់ជាមួយទ្វារ។
+        </dd>
+        <dt class="lib">
+          Label Font
+        </dt>
+        <dd>
+          ពុម្ពអក្សរសម្រាប់បង្ហាញស្លាក។
+        </dd>
+      </dl>
+	  </div>
+      <h2>
+        ឥរិយាបថឧបករណ៍ចុច (Poke Tool)
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <h2>
+        ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)
+      </h2>
+      <p>
+        អនុញ្ញាតឱ្យកែសម្រួលស្លាកដែលភ្ជាប់ជាមួយទ្វារ។
+      </p>
+      <p>
+        <b>ត្រឡប់ទៅ</b> <a href="../index.html">ឯកសារយោងបណ្ណាល័យ</a>
+      </p>
+    </div>
+  </body>
+</html>

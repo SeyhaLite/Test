@@ -1,0 +1,81 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="changed" content="2026-08-22T00:00:00.000000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>Programmable Logic Array</title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        <img class="iconlibs" src="../../../../icons/6464/pla.png"
+            alt="Programmable Logic Array icon" width="32" height="32" align="middle">
+        <em>Programmable Logic Array</em>
+      </h1>
+      <table>
+        <tbody>
+          <tr>
+            <td><strong>បណ្ណាល័យ៖</strong></td>
+            <td><a href="index.html">ច្រកចូល/ច្រកចេញបន្ថែម (Input/Output-Extra)</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>ដំណើរការ</h2>
+      <p>
+        អនុវត្តអនុគមន៍ផលបូកនៃផលគុណ (sum-of-products) ដែលអាចសរសេរកម្មវិធីបាន។ ជួរដេកនីមួយៗក្នុងកម្មវិធីកែសម្រួលគឺជាតួ AND។ ជួរដេកអាចជ្រើសរើសទម្រង់ធម្មតា ឬទម្រង់បំពេញ (complemented) នៃប៊ីតច្រកចូលនីមួយៗ; ប្លង់ទីពីរភ្ជាប់តួ AND ដែលបានជ្រើសរើសទៅទ្វារ OR ច្រកចេញ។ ម៉ាទ្រីសដែលបានកំណត់រចនាសម្ព័ន្ធត្រូវបានរក្សាទុកជាមួយសៀគ្វី។
+      </p>
+      <p>
+        តួ AND ដែលគ្មានអថេរច្រកចូលដែលបានជ្រើសរើសនឹងបង្កើតតម្លៃកំហុស (error value)។ ច្រកចេញដែលគ្មានតួ AND ភ្ជាប់មកក៏បង្កើតតម្លៃកំហុសផងដែរ។ នៅពេលការជ្រើសរើសបន្ទះឈីប (chip select) មិនសកម្ម រាល់ប៊ីតច្រកចេញទាំងអស់គឺមិនស្គាល់។
+      </p>
+
+      <h2>ជើង (Pins)</h2>
+      <dl>
+        <dt>Input</dt>
+        <dd>ខ្សែបញ្ជូន (bus) ដែលទទឹងរបស់វាត្រូវបានជ្រើសរើសដោយ <q>Input Bit Width</q>។</dd>
+        <dt>Output</dt>
+        <dd>ខ្សែបញ្ជូន (bus) ដែលទទឹងរបស់វាត្រូវបានជ្រើសរើសដោយ <q>Output Bit Width</q>។</dd>
+        <dt>sel (1 bit)</dt>
+        <dd>
+          ការជ្រើសរើសបន្ទះឈីប (Chip select)។ កម្រិតសកម្មរបស់វាត្រូវបានជ្រើសរើសដោយ <q>Select</q>; លំនាំដើមគឺសកម្មទាប (active low)។
+        </dd>
+      </dl>
+
+      <h2>លក្ខណៈសម្បត្តិ</h2>
+      <dl>
+        <dt>Input Bit Width</dt>
+        <dd>ជ្រើសរើសចាប់ពី 1 ដល់ 32 ប៊ីតច្រកចូល។</dd>
+        <dt>Number of And Gates</dt>
+        <dd>ជ្រើសរើសចាប់ពី 1 ដល់ 32 តួផលគុណ (product terms)។</dd>
+        <dt>Output Bit Width</dt>
+        <dd>ជ្រើសរើសចាប់ពី 1 ដល់ 32 ប៊ីតច្រកចេញ។</dd>
+        <dt>Label</dt>
+        <dd>អក្សរដែលភ្ជាប់ជាមួយសមាសភាគ។</dd>
+        <dt>Label Font</dt>
+        <dd>ពុម្ពអក្សរដែលប្រើសម្រាប់គូរស្លាក។</dd>
+        <dt>Label Visible</dt>
+        <dd>គ្រប់គ្រងថាតើស្លាកត្រូវបានបង្ហាញឬអត់។</dd>
+        <dt>Contents</dt>
+        <dd>បើកកម្មវិធីកែសម្រួលម៉ាទ្រីសដែលអាចសរសេរកម្មវិធីបាន។</dd>
+        <dt>Select</dt>
+        <dd>ជ្រើសរើសថាតើច្រកចូល chip-select ជា active low ឬ active high។</dd>
+      </dl>
+
+      <h2>ការកែសម្រួលម៉ាទ្រីស</h2>
+      <p>
+        ចុច <q>Contents</q> ក្នុងតារាងលក្ខណៈសម្បត្តិ ឬប្រើ <q>Edit Contents…</q> ក្នុងម៉ឺនុយបរិបទរបស់សមាសភាគ។ នៅក្នុងប្លង់ច្រកចូល ចុចចំណុចប្រសព្វជាមួយច្រកចូល ឬបំពេញរបស់វា ដើម្បីបន្ថែម ឬដកអថេរនោះចេញ។ នៅក្នុងប្លង់ច្រកចេញ ចុចចំណុចប្រសព្វដើម្បីភ្ជាប់ ឬផ្តាច់តួ AND ពីច្រកចេញ។ ការជ្រើសរើសប៉ូលមួយនៃច្រកចូលនឹងសម្អាតប៉ូលផ្សេងទៀតនៅក្នុងតួដូចគ្នាដោយស្វ័យប្រវត្តិ។ ម៉ឺនុយបរិបទក៏ផ្តល់ជូន <q>Clear Contents</q> ផងដែរ។
+      </p>
+
+      <h2>ដំណើរការជាមួយឧបករណ៍ Poke</h2>
+      <p>គ្មាន។ ប្រើលក្ខណៈសម្បត្តិ Contents ឬម៉ឺនុយបរិបទរបស់សមាសភាគដើម្បីកែសម្រួលម៉ាទ្រីស។</p>
+
+      <h2>ដំណើរការជាមួយឧបករណ៍អក្សរ (Text Tool)</h2>
+      <p>អនុញ្ញាតឱ្យកែសម្រួលស្លាកដែលភ្ជាប់ជាមួយសមាសភាគ។</p>
+
+      <p><a href="../index.html">ត្រឡប់ទៅ <em>ឯកសារយោងបណ្ណាល័យសមាសភាគ</em></a></p>
+    </div>
+  </body>
+</html>

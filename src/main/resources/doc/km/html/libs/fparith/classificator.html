@@ -1,0 +1,59 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>ឧបករណ៍ចាត់ថ្នាក់ទសភាគអណ្តែត (Floating Point Classificator)</title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1><strong>class</strong> <em>ឧបករណ៍ចាត់ថ្នាក់ទសភាគអណ្តែត (Floating Point Classificator)</em></h1>
+      <table>
+        <tbody>
+          <tr>
+            <td><strong>បណ្ណាល័យ៖</strong></td>
+            <td><a href="index.html">នព្វន្តទសភាគអណ្តែត (Floating Point Arithmetic)</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>ឥរិយាបថ</h2>
+      <p>
+        សមាសភាគនេះចាត់ថ្នាក់តម្លៃទសភាគអណ្តែតនៅលើច្រកចូលខាងលិចរបស់វា។ សម្រាប់ច្រកចូលដែលបានកំណត់ពេញលេញ
+        មានច្រកចេញតែមួយគត់ក្នុងចំណោម Zero, Subnormal, Normal, Infinite និង NaN ដែលមានតម្លៃ 1។ ច្រកចេញ
+        Negative រាយការណ៍ប៊ីតសញ្ញាដែលបានអ៊ិនកូដដោយឯករាជ្យ ដូច្នេះវាអាចជា 1 ក្នុងពេលដំណាលគ្នា
+        ជាមួយច្រកចេញថ្នាក់ណាមួយ រួមទាំងសម្រាប់សូន្យអវិជ្ជមាន ឬ NaN ដែលមានប៊ីតសញ្ញាត្រូវបានកំណត់។
+      </p>
+      <p>
+        Zero ទទួលស្គាល់ទាំងសូន្យវិជ្ជមាន និងអវិជ្ជមាន។ Subnormal ទទួលស្គាល់ស្វ័យគុណសូន្យ
+        ដែលមានប្រភាគមិនមែនសូន្យ។ Normal ទទួលស្គាល់ស្វ័យគុណមិនមែនសូន្យ និងមិនមែនអតិបរមា។ ច្រកចេញ NaN
+        គ្របដណ្តប់លើការអ៊ិនកូដ NaN ទាំងអស់។ សមាសភាគមិនបែងចែក quiet NaN ពី signaling NaN ទេ។
+        ច្រកចូលដែលមានប៊ីតមិនស្គាល់ ឬកំហុសត្រូវបានចាត់ទុកជា NaN ដោយការបំប្លែងតម្លៃបច្ចុប្បន្ន។
+      </p>
+      <p>សមាសភាគនេះមិនមានច្រកចេញ <var>ERR</var> ទេ។</p>
+      <h2>ជើងភ្ជាប់ (Pins)</h2>
+      <dl>
+        <dt>គែមខាងលិច (ច្រកចូល ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>តម្លៃទសភាគអណ្តែតដែលត្រូវចាត់ថ្នាក់។</dd>
+        <dt>គែមខាងកើត ពីលើចុះក្រោម (ច្រកចេញប្រាំមួយ ទទឹងប៊ីត 1 នីមួយៗ)</dt>
+        <dd>
+          <b>Negative</b>, <b>Zero</b>, <b>Subnormal</b>, <b>Normal</b>, <b>Infinite</b> និង
+          <b>NaN</b> តាមលំដាប់នោះ។
+        </dd>
+      </dl>
+      <h2>គុណលក្ខណៈ (Attributes)</h2>
+      <div class="attliste">
+        <dl>
+          <dt><b class="propertie">Float size</b></dt>
+          <dd>ទទឹងទសភាគអណ្តែតនៃច្រកចូល៖ 8, 16, 32 ឬ 64 ប៊ីត។</dd>
+        </dl>
+      </div>
+      <h2>ឥរិយាបថឧបករណ៍ចុចកែតម្លៃ (Poke Tool)</h2>
+      <p>គ្មាន។</p>
+      <h2>ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)</h2>
+      <p>គ្មាន។</p>
+      <p><b>ត្រឡប់ទៅ</b> <a href="index.html">បណ្ណាល័យនព្វន្តទសភាគអណ្តែត</a></p>
+    </div>
+  </body>
+</html>

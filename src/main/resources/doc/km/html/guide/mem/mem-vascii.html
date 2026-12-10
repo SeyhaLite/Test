@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2020-01-24T06:18:10.521000000">
+    <meta name="changed" content="2020-01-26T07:26:01.212000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      Ascii byte escape
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <h1>
+      Ascii byte escape big-endian
+    </h1>
+    <div class="maindiv">
+      <p>
+        ការអ៊ិនកូដ ASCII ជាមួយកូដ escape ទិន្នន័យនឹងត្រូវបានកត់ត្រាម្តងមួយបៃៗ លើកលែងតែតួអក្សរដែលមិនអាចបោះពុម្ពបាន និងតួអក្សរមិនស្តង់ដារ។ តួអក្សរនៅក្រៅចន្លោះ 0x20 - 0x7E នឹងត្រូវបានមិនអើពើ។ សម្រាប់តួអក្សរប្រភេទនេះ អ្នកត្រូវតែប្រើកូដ escape គោលដប់ប្រាំមួយ \x... ឬកូដទូទៅមួយក្នុងចំណោមកូដ \0 \a \b \t \n \v \f \r ។
+      </p>
+      <blockquote>
+        <pre>\0\0hello world\r\nGood morning!\r\n
+\xCD\xCD\xCD\xCD\xCD\0\0\0\0</pre>
+      </blockquote>
+      <p>
+        នៅក្នុងរបៀប big-endian អង្គចងចាំត្រូវបានចាត់ទុកថាជាលំដាប់នៃបៃដោយមិនគិតពីទំហំនៃពាក្យរបស់វា ដោយពីឆ្វេងទៅស្តាំគឺបៃខ្ពស់ ហើយបន្ទាប់មកបៃទាប។ អ្នកអាចរកមើលរូបភាពបង្ហាញនៅក្នុង <a href="mem-v3byte.html#little">v3.0 hex bytes addressed big-endian</a>
+      </p>
+      <h1 id="addr">
+        Ascii byte escape little-endian
+      </h1>
+      <p>
+        ទម្រង់នេះដូចគ្នាបេះបិទនឹងទម្រង់មុនដែលមានលក្ខណៈសម្បត្តិដូចគ្នា។ នៅក្នុងរបៀប little-endian អង្គចងចាំត្រូវបានចាត់ទុកថាជាលំដាប់នៃបៃដោយពីស្តាំទៅឆ្វេងគឺប៊ីតដែលសំខាន់តិចបំផុត ហើយបន្ទាប់មកប៊ីតដែលសំខាន់បំផុត។ អ្នកអាចរកមើលរូបភាពបង្ហាញនៅក្នុង <a href="mem-v3byte.html#little">v3.0 hex bytes addressed little-endian</a>
+      </p>
+      <p>
+        <b>បន្ទាប់៖</b> <a href="mem-menu.html">ម៉ឺនុយលេចឡើង និងឯកសារ</a>។
+      </p>
+    </div>
+  </body>
+</html>

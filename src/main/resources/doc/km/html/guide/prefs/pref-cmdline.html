@@ -1,0 +1,174 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2019-03-16T06:18:10.521000000">
+    <meta name="changed" content="2026-08-31T00:00:00.000000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>ជម្រើសបន្ទាត់ពាក្យបញ្ជា (Command-line options)</title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>ជម្រើសបន្ទាត់ពាក្យបញ្ជា (Command-line options)</h1>
+      <p>
+        ជម្រើសបន្ទាត់ពាក្យបញ្ជាអាចជ្រើសរើសចំណូលចិត្តពេលចាប់ផ្តើម ដំណើរការគម្រោងដោយគ្មានចំណុចប្រទាក់ក្រាហ្វិក ឬហៅដំណើរការផ្ទៀងផ្ទាត់ និង FPGA។ វាក្យសម្ព័ន្ធទូទៅគឺ៖
+      </p>
+      <blockquote>
+        <pre>java -jar <i><b>jarFileName</b></i> <i>[options]</i> <i>[project-files]</i></pre>
+      </blockquote>
+      <p>
+        ឯកសារគម្រោងដែលមិនត្រូវបានប្រើជាអាគុយម៉ង់ជម្រើស ត្រូវបានបើកដោយ Logisim-evolution។
+        ឈ្មោះជម្រើសវែងត្រូវបានបង្ហាញខាងក្រោម; កន្លែងដែលមាន ឈ្មោះខ្លីដែលត្រូវគ្នាត្រូវបានបង្ហាញជាមុន។ ឧទាហរណ៍៖
+      </p>
+      <blockquote>
+        <pre>java -jar <i><b>jarFileName</b></i> --user-template plain --gates ansi --locale en</pre>
+      </blockquote>
+
+      <h2>ជម្រើសទូទៅ</h2>
+      <dl>
+        <dt><tt>-h, --help</tt></dt>
+        <dd><p>បង្ហាញសេចក្តីសង្ខេបជម្រើសបន្ទាត់ពាក្យបញ្ជាបច្ចុប្បន្ន ហើយចាកចេញ។</p></dd>
+
+        <dt><tt>-v, --version</tt></dt>
+        <dd><p>បង្ហាញព័ត៌មានកំណែ និងការបង្កើត ហើយចាកចេញ។</p></dd>
+
+        <dt><tt>--clear-prefs</tt></dt>
+        <dd><p>សម្អាតចំណូលចិត្តកម្មវិធីដែលបានរក្សាទុកនៅពេលចាប់ផ្តើម។</p></dd>
+
+        <dt><tt>-g, --gates <i>[ansi|iec]</i></tt></dt>
+        <dd><p>ជ្រើសរើសនិមិត្តសញ្ញាច្រករាង ANSI ឬរាងចតុកោណ IEC។</p></dd>
+
+        <dt><tt>-m, --geometry <i>WIDTHxHEIGHT[+X+Y]</i></tt></dt>
+        <dd>
+          <p>
+            កំណត់វិមាត្របង្អួចមេ និងទីតាំងនៃជ្រុងខាងឆ្វេងខាងលើរបស់វា នៅពេលត្រូវបានផ្តល់ឱ្យ។ ឧទាហរណ៍៖ <tt>--geometry 600x400+100+100</tt>។
+          </p>
+        </dd>
+
+        <dt><tt>-o, --locale <i>LANGUAGE</i></tt></dt>
+        <dd>
+          <p>ជ្រើសរើសលេខសម្គាល់ភាសាដែលគាំទ្រណាមួយ៖</p>
+          <table>
+            <tbody>
+              <tr><td><tt>de</tt> អាល្លឺម៉ង់</td></tr>
+              <tr><td><tt>el</tt> ក្រិក</td></tr>
+              <tr><td><tt>en</tt> អង់គ្លេស</td></tr>
+              <tr><td><tt>es</tt> អេស្ប៉ាញ</td></tr>
+              <tr><td><tt>fr</tt> បារាំង</td></tr>
+              <tr><td><tt>pt</tt> ព័រទុយហ្គាល់</td></tr>
+              <tr><td><tt>ru</tt> រុស្ស៊ី</td></tr>
+              <tr><td><tt>it</tt> អ៊ីតាលី</td></tr>
+              <tr><td><tt>km</tt> ខ្មែរ</td></tr>
+              <tr><td><tt>nl</tt> ហូឡង់</td></tr>
+              <tr><td><tt>ja</tt> ជប៉ុន</td></tr>
+              <tr><td><tt>pl</tt> ប៉ូឡូញ</td></tr>
+              <tr><td><tt>tr</tt> ទួរគី</td></tr>
+              <tr><td><tt>zh</tt> ចិនសាមញ្ញ</td></tr>
+            </tbody>
+          </table>
+        </dd>
+
+        <dt><tt>-u, --user-template <i>[empty|plain|FILE]</i></tt></dt>
+        <dd>
+          <p>
+            ជ្រើសរើសគំរូទទេ គំរូធម្មតាលំនាំដើម ឬឯកសារគំរូផ្ទាល់ខ្លួនដែលអាចអានបាន។
+          </p>
+        </dd>
+
+        <dt><tt>--no-splash</tt></dt>
+        <dd><p>លាក់អេក្រង់ចាប់ផ្តើម (splash screen) នៅពេលចាប់ផ្តើម។</p></dd>
+
+        <dt><tt>-s, --substitute <i>LIBRARY1 LIBRARY2</i></tt></dt>
+        <dd>
+          <p>
+            ជំនួសសេចក្តីយោងទៅកាន់ <i>LIBRARY1</i> ដោយ <i>LIBRARY2</i> នៅពេលផ្ទុកគម្រោង។ សូមមើល
+            <a href="../verify/sub.html">ការជំនួសបណ្ណាល័យ</a>។
+          </p>
+        </dd>
+        
+        <dt><tt>--load-lib <i>FILE</i></tt></dt>
+        <dd>
+          <p>
+            ផ្ទុកបណ្ណាល័យ JAR ឬបណ្ណាល័យ Logisim-evolution (<tt>.circ</tt>) ទៅក្នុងគម្រោងដែលបានបើកនៅពេលចាប់ផ្តើម ដូចដែល <b>Project &gt; Load Library</b> ធ្វើដែរ។ បណ្ណាល័យ JAR ត្រូវតែដាក់ឈ្មោះ class បណ្ណាល័យរបស់វានៅក្នុងគុណលក្ខណៈ <tt>Library-Class</tt> នៃ manifest របស់វា។ ជម្រើសនេះអាចត្រូវបានធ្វើម្តងទៀតដើម្បីផ្ទុកបណ្ណាល័យជាច្រើន ហើយមិនអាចផ្សំជាមួយ <tt>--tty</tt> បានទេ។
+          </p>
+        </dd>
+      </dl>
+
+      <h2>ជម្រើសក្លែងធ្វើ TTY</h2>
+      <dl>
+        <dt><tt>-t, --tty <i>FORMAT[,FORMAT...]</i></tt></dt>
+        <dd>
+          <p>
+            ដំណើរការដោយគ្មានចំណុចប្រទាក់ក្រាហ្វិក។ ទម្រង់ដែលបំបែកដោយសញ្ញាក្បៀសដែលទទួលយកបានគឺ
+            <tt>table</tt>, <tt>speed</tt>, <tt>tty</tt>, <tt>halt</tt>, <tt>stats</tt>,
+            <tt>binary</tt>, <tt>hex</tt>, <tt>csv</tt>, និង <tt>tabs</tt>។ សូមមើល
+            <a href="../verify/other.html">ជម្រើសផ្ទៀងផ្ទាត់ផ្សេងទៀត</a>។
+          </p>
+        </dd>
+
+        <dt><tt>-l, --load <i>FILE [LABEL]</i></tt></dt>
+        <dd>
+          <p>
+            ផ្ទុករូបភាពអង្គចងចាំមុនពេលក្លែងធ្វើ TTY។ ជាមួយនឹងស្លាក (label) វាអនុវត្តចំពោះសមាសភាគ RAM និង ROM ដែលត្រូវគ្នា; ដោយគ្មានស្លាក វាផ្តល់រូបភាពបម្រុង (fallback image)។ ជម្រើសនេះអាចត្រូវបានធ្វើម្តងទៀតសម្រាប់ស្លាកផ្សេងៗគ្នា ហើយដំណើរការតែជាមួយ <tt>--tty</tt> ប៉ុណ្ណោះ។
+          </p>
+        </dd>
+
+        <dt><tt>--save <i>FILE</i></tt></dt>
+        <dd>
+          <p>
+            រក្សាទុកខ្លឹមសារ RAM ទៅក្នុងឯកសាររូបភាពបន្ទាប់ពីដំណើរការ TTY។ ជម្រើសនេះដំណើរការតែជាមួយ
+            <tt>--tty</tt> ប៉ុណ្ណោះ។
+          </p>
+        </dd>
+
+        <dt><tt>--toplevel-circuit <i>NAME</i></tt></dt>
+        <dd><p>ជ្រើសរើសសៀគ្វីដែលត្រូវប្រើជាសៀគ្វីកម្រិតកំពូល (top-level circuit)។</p></dd>
+      </dl>
+
+      <h2>ជម្រើសផ្ទៀងផ្ទាត់ និងបម្លែង</h2>
+      <dl>
+        <dt><tt>-w, --test-vector <i>CIRCUIT VECTOR_FILE PROJECT_FILE</i></tt></dt>
+        <dd>
+          <p>
+            ដំណើរការ <i>VECTOR_FILE</i> ប្រឆាំងនឹង <i>CIRCUIT</i> នៅក្នុង <i>PROJECT_FILE</i> រួចចាកចេញ។ សូមមើល
+            <a href="../verify/test.html">វ៉ិចទ័រសាកល្បង</a>។
+          </p>
+        </dd>
+
+        <dt><tt>-b, --test-circuit <i>CIRC_FILE</i></tt></dt>
+        <dd><p>បើកគម្រោង ដំណើរការ test bench របស់វា រាយការណ៍ពីភាពជោគជ័យ ឬបរាជ័យ ហើយចាកចេញ។</p></dd>
+
+        <dt><tt>-n, --new-file-format <i>INPUT OUTPUT</i></tt></dt>
+        <dd>
+          <p>
+            បើក <i>INPUT</i> ជាគម្រោង Logisim ហើយសរសេរវាទៅ <i>OUTPUT</i> ដោយប្រើទម្រង់ឯកសារ Logisim-evolution បច្ចុប្បន្ន។
+          </p>
+        </dd>
+      </dl>
+
+      <h2>ជម្រើស FPGA</h2>
+      <dl>
+        <dt>
+          <tt>-f, --test-fpga <i>CIRC_FILE CIRCUIT BOARD [TICK_FREQUENCY] [HDLONLY]</i></tt>
+        </dt>
+        <dd>
+          <p>
+            ដំណើរការលំហូរអនុវត្ត FPGA សម្រាប់ <i>CIRCUIT</i> នៅលើ <i>BOARD</i>។ ប្រេកង់ចង្វាក់ជាជម្រើសគឺគិតជាហឺត (hertz)។ <tt>HDLONLY</tt> ឈប់បន្ទាប់ពីការបង្កើត HDL; តម្លៃជាជម្រើសទាំងពីរអាចត្រូវបានផ្តល់ឱ្យតាមលំដាប់ណាមួយក៏បាន។
+          </p>
+        </dd>
+
+        <dt><tt>--fpga-cable <i>NAME</i></tt></dt>
+        <dd>
+          <p>
+            ជ្រើសរើសខ្សែ Intel/Altera Quartus តាមឈ្មោះពិតប្រាកដដែលវាបានរាយការណ៍។ ជម្រើសនេះទាមទារ
+            <tt>--test-fpga</tt> ហើយមានសុពលភាពតែសម្រាប់គោលដៅ Intel/Altera ប៉ុណ្ណោះ។
+          </p>
+        </dd>
+      </dl>
+
+      <p><b>បន្ទាប់៖</b> <a href="../index.html">មគ្គុទ្ទេសក៍អ្នកប្រើប្រាស់</a>។</p>
+    </div>
+  </body>
+</html>

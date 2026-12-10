@@ -1,0 +1,111 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN">
+<html lang="km">
+<head>
+	<META name="viewport" content="width=device-width, initial-scale=1.0"> 
+	<meta name="created" content="2018-10-23T06:18:10.521000000"/>
+	<meta name="changed" content="2018-10-23T06:18:42.262000000"/>
+	<META http-equiv="content-type" content="text/html; charset=UTF-8">
+	<META http-equiv="Content-Language" content="km">
+	<title>ការប្រើប្រាស់ Command Line</title>
+	<link rel="stylesheet" type="text/css" href="../../style.css">
+	<link rel="stylesheet" type="text/css" href="codefix.css">
+</head>
+<body>
+
+<h1>ការប្រើប្រាស់ Command Line</h1>
+
+<p>ដើម្បីជួយសម្រួលដល់ការសាកល្បងដោយស្វ័យប្រវត្តិ មុខងារ test vector អាចត្រូវបានដំណើរការពី command line៖</p>
+
+<blockquote>
+<div class="forcode">
+<tt>logisim --test-vector &lt;circuit_name&gt; &lt;test_vector_file&gt; &lt;project.circ&gt;</tt>
+</div>
+</blockquote>
+
+<p>ឬប្រើឯកសារ JAR៖</p>
+
+<blockquote>
+<div class="forcode">
+<tt>java -jar logisim-evolution.jar --test-vector &lt;circuit_name&gt; &lt;test_vector_file&gt; &lt;project.circ&gt;</tt>
+</div>
+</blockquote>
+
+<h2>អាគុយម៉ង់ (Arguments)</h2>
+
+<ul>
+<li><strong>&lt;circuit_name&gt;</strong>៖ ឈ្មោះនៃសៀគ្វីដែលត្រូវសាកល្បង (ត្រូវតែត្រូវគ្នានឹងសៀគ្វីនៅក្នុងឯកសារគម្រោង)</li>
+<li><strong>&lt;test_vector_file&gt;</strong>៖ ផ្លូវទៅកាន់ឯកសារ test vector (ឧទាហរណ៍ <code>TestsDLatch.txt</code>)</li>
+<li><strong>&lt;project.circ&gt;</strong>៖ ផ្លូវទៅកាន់ឯកសារគម្រោង Logisim ដែលមានសៀគ្វី</li>
+</ul>
+
+<h2>ឧទាហរណ៍</h2>
+
+<blockquote>
+<div class="forcode">
+<tt>java -jar logisim-evolution.jar --test-vector dlatch TestsRegisterFile.txt /home/user/Computer.circ</tt>
+</div>
+</blockquote>
+
+<h2>អ្វីដែលពាក្យបញ្ជាធ្វើ</h2>
+
+<p>ពាក្យបញ្ជានឹង៖</p>
+
+<ol>
+<li>ផ្ទុកសៀគ្វីដែលបានបញ្ជាក់ពីឯកសារគម្រោង</li>
+<li>ផ្ទុក និងវិភាគឯកសារ test vector</li>
+<li>ដំណើរការការសាកល្បងទាំងអស់ (ដោយគោរពតាមច្បាប់ប្រតិបត្តិតាមលំដាប់)</li>
+<li>បោះពុម្ពលទ្ធផលដែលបង្ហាញពីការសាកល្បងដែលបានជាប់ និងធ្លាក់</li>
+<li>ចាកចេញដោយប្រើលេខកូដស្ថានភាព 0 នៅពេលជោគជ័យ និងមិនមែនសូន្យនៅពេលបរាជ័យ</li>
+</ol>
+
+<h2>ឧទាហរណ៍លទ្ធផលពាក្យបញ្ជា</h2>
+
+<p>លទ្ធផលនៃការសាកល្បងដែលជោគជ័យនឹងត្រូវបានបញ្ជូនទៅ standard output (stdout) ឧទាហរណ៍៖</p>
+
+	<pre class="code">
+Loading test vector "testv1b.txt" ...
+Running 4 vectors ...
+1 
+2 
+3 
+4 
+
+Passed : 4, Failed : 0
+</pre>
+
+<p>និងក្នុងករណីបរាជ័យ៖</p>
+
+	<pre class="code">
+Loading test vector "testv1a.txt" ...
+Running 4 vectors ...
+1 
+2 
+3 
+
+  ob = 0 (expected 1)
+4 
+
+  ob = 1 (expected 0)
+
+Passed : 2, Failed : 2
+</pre>
+
+<p><strong>ចំណាំ៖</strong> នៅក្នុងលទ្ធផលកំហុស (stderr) អ្នកនឹងអានឃើញ៖</p>
+
+	<pre class="code">
+Error on test vector 3 (line 4):
+Error on test vector 4 (line 5):
+</pre>
+
+<p>សម្រាប់វ៉ិចទ័រដែលមានតម្លៃ <tt>&lt;set&gt;</tt> និង <tt>&lt;seq&gt;</tt> មិនមែនសូន្យ កំហុសក៏រួមបញ្ចូលលេខទាំងពីរផងដែរ ឧទាហរណ៍៖</p>
+
+	<pre class="code">
+Error on test vector 75 (set 8, sequence 19, line 92):
+</pre>
+
+<p>
+	<b>មុន៖</b> <a href="test_vector_sequential.html">ការសាកល្បងតាមលំដាប់</a> | <b>បន្ទាប់៖</b> <a href="test_vector_tips.html">គន្លឹះ និងការអនុវត្តល្អបំផុត</a>។
+</p>
+
+</body>
+</html>

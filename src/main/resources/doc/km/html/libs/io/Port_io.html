@@ -1,0 +1,104 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="created" content="2026-06-26T14:48:00.000000000">
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<title>Port I/O</title>
+	<link rel="stylesheet" type="text/css" href="../../style.css">
+</head>
+
+<body>
+	<div class="maindiv">
+		<h1>
+			<img class="iconlibs" src="../../../../icons/6464/portio.png" alt="#########" height="32" width="32">
+			<em>Port I/O</em>
+		</h1>
+		<table>
+			<tbody>
+				<tr>
+					<td><strong>បណ្ណាល័យ៖</strong></td>
+					<td><a href="index.html">ច្រកចូល/ច្រកចេញ (Input/Output)</a></td>
+				</tr>
+				<tr>
+					<td><strong>បានណែនាំនៅកំណែ៖</strong></td>
+					<td>4.0.0</td>
+				</tr>
+				<tr>
+					<td valign="top"><strong>រូបរាង៖</strong></td>
+					<td valign="top">
+						<img src="../../../../img-libs/portio.png" width="89" height="84">
+					</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<h2>ដំណើរការ</h2>
+		<p>
+			សមាសភាគ Port I/O ក្លែងធ្វើក្រុមនៃជើងច្រកចូល/ច្រកចេញគោលបំណងទូទៅ (GPIO) ដែលអាចកំណត់រចនាសម្ព័ន្ធសម្រាប់ប្រតិបត្តិការច្រកចូល ច្រកចេញ ឬទ្វេទិស (bidirectional)។ ជើងនីមួយៗនៅក្នុងប្លុកត្រូវគ្នានឹងសូចនាករការ៉េផ្ទាល់ខ្លួន ដែលពណ៌របស់វាបង្ហាញតម្លៃតក្កវិទ្យាបច្ចុប្បន្ន។
+		</p>
+		<p>
+			អាស្រ័យលើតម្លៃនៃលក្ខណៈសម្បត្តិ <b class="propertie">Port Direction</b> សមាសភាគដំណើរការក្នុងរបៀបមួយក្នុងចំណោមរបៀបខាងក្រោម៖
+		</p>
+		<ul>
+			<li>
+				<b>Input៖</b> សមាសភាគដើរតួជាប្រភពសញ្ញាសម្រាប់សៀគ្វី។ អ្នកប្រើប្រាស់អាចផ្លាស់ប្តូរស្ថានភាពនៃជើងនីមួយៗដោយចុចលើវាជាមួយឧបករណ៍ Poke។ ស្ថានភាពទាំងនេះត្រូវបានបញ្ចេញទៅសៀគ្វី។
+			</li>
+			<li>
+				<b>Output៖</b> សមាសភាគទទួលសញ្ញាពីសៀគ្វី ហើយបង្ហាញពួកវានៅលើសូចនាករ។
+			</li>
+			<li>
+				<b>Bidirectional (shared OE)៖</b> របៀបទ្វេទិសជាមួយសញ្ញាបើកច្រកចេញរួម (shared output enable)។ មានច្រកចូល output enable (OE) 1-bit បន្ថែម។ នៅពេល OE មានតម្លៃ <b class="unov">1</b> សមាសភាគដើរតួជាច្រកចូលសម្រាប់សៀគ្វី ហើយបញ្ជូនបន្តតម្លៃដែលមកពីប្រភពផ្សេងទៀតនៅលើ bus។ នៅពេល OE មានតម្លៃ <b class="zerov">0</b> សមាសភាគដើរតួជាឧបករណ៍បញ្ជូន ហើយជំរុញ bus ជាមួយតម្លៃដែលកំណត់ដោយអ្នកប្រើប្រាស់ដោយប្រើឧបករណ៍ Poke។
+			</li>
+			<li>
+				<b>Bidirectional (bit-wise OE)៖</b> របៀបទ្វេទិសជាមួយការគ្រប់គ្រងទិសដៅតាមប៊ីត។ ប៊ីតបើកច្រកចេញពិសេសមួយត្រូវបានផ្តល់ជូនសម្រាប់ជើងនីមួយៗនៅក្នុង bus បញ្ជាច្រើនប៊ីត។
+			</li>
+		</ul>
+
+		<h2>ជើង (Pins) (សម្រាប់សមាសភាគបែរទៅទិសខាងកើត)</h2>
+		<dl>
+			<dt>គែមខាងលិច ជើងខាងលើ (ច្រកចូល, ទទឹង 1 ប៊ីត ឬស្មើនឹងចំនួនជើង)៖</dt>
+			<dd>
+				សញ្ញាបើកច្រកចេញ (OE / Out Enable)។ មានតែនៅក្នុងរបៀបទ្វេទិសប៉ុណ្ណោះ។ នៅក្នុងរបៀប shared OE ទទឹងប៊ីតរបស់វាគឺ 1; នៅក្នុងរបៀប bit-wise OE ទទឹងប៊ីតត្រូវគ្នានឹងចំនួនជើង។
+			</dd>
+			<dt>គែមខាងលិច ជើងកណ្តាល (ច្រកចេញ, ទទឹងប៊ីតស្មើនឹងចំនួនជើង)៖</dt>
+			<dd>ជើងច្រកចេញពីសមាសភាគទៅសៀគ្វី (បញ្ជូនតម្លៃទៅសៀគ្វីក្នុងរបៀប Input ឬនៅពេល OE ត្រូវបានបិទក្នុងរបៀបទ្វេទិស)។</dd>
+			<dt>គែមខាងលិច ជើងខាងក្រោម (ច្រកចូល, ទទឹងប៊ីតស្មើនឹងចំនួនជើង)៖</dt>
+			<dd>ជើងច្រកចូលទៅសមាសភាគពីសៀគ្វី (ទទួលតម្លៃពីសៀគ្វីក្នុងរបៀប Output ឬនៅពេល OE ត្រូវបានបើកក្នុងរបៀបទ្វេទិស)។</dd>
+		</dl>
+
+		<h2>លក្ខណៈសម្បត្តិ</h2>
+		<p>
+			នៅពេលសមាសភាគត្រូវបានជ្រើសរើស ឬកំពុងត្រូវបានបន្ថែម គ្រាប់ចុចព្រួញផ្លាស់ប្តូរលក្ខណៈសម្បត្តិ <b class="propertie">Facing</b> របស់វា។
+		</p>
+		<div class="attliste">
+			<dl>
+				<dt><b class="propertie">Facing</b></dt>
+				<dd>កំណត់ជ្រុងដែលជើងរបស់សមាសភាគស្ថិតនៅ។</dd>
+				<dt><b class="propertie">Number of Pins</b></dt>
+				<dd>ចំនួនជើងនៅក្នុងច្រក I/O (ចាប់ពី 1 ដល់ 32)។</dd>
+				<dt><b class="propertie">Port Direction</b></dt>
+				<dd>
+					បញ្ជាក់របៀបប្រតិបត្តិការ៖ <b>Input</b>, <b>Output</b>, <b>Bidirectional (shared OE)</b> ឬ <b>Bidirectional (bit-wise OE)</b>។
+				</dd>
+				<dt><b class="propertie">Label</b>, <b class="propertie">Label Location</b>, <b class="propertie">Label Font</b>, <b class="propertie">Label Color</b></dt>
+				<dd>ការកំណត់រចនាសម្ព័ន្ធសម្រាប់ស្លាកអក្សររបស់សមាសភាគ។</dd>
+				<dt><b class="propertie">Label Visible</b></dt>
+				<dd>កំណត់ថាតើស្លាកត្រូវបានបង្ហាញឬអត់។</dd>
+			</dl>
+		</div>
+
+		<h2>ដំណើរការជាមួយឧបករណ៍ Poke</h2>
+		<p>
+			នៅក្នុងរបៀបដែលអាចបញ្ចូលបាន ("Input" ឬរបៀបទ្វេទិសនៅពេល output enable ត្រូវបានបិទ) ការចុចលើសូចនាករជើងនឹងប្តូរតម្លៃរបស់វាជាវដ្ត៖ <b class="zerov">0</b> &rarr; <b class="unov">1</b> &rarr; ស្ថានភាពអាំប៉េដង់ខ្ពស់ (Z/X)។
+		</p>
+
+		<h2>ដំណើរការជាមួយឧបករណ៍អក្សរ (Text Tool)</h2>
+		<p>អនុញ្ញាតឱ្យកែសម្រួលស្លាករបស់សមាសភាគ។</p>
+
+		<p><b>ត្រឡប់ទៅ</b> <a href="index.html">ឯកសារយោងបណ្ណាល័យសមាសភាគ</a></p>
+	</div>
+</body>
+
+</html>

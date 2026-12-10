@@ -1,0 +1,158 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2021-05-15T07:25:12.532000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      ការប្ដូររូបរាងតាមបំណង
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        ការប្ដូររូបរាងតាមបំណង
+      </h1>
+      <p>
+        រូបរាងលំនាំដើមគឺងាយស្រួលប្រើប្រាស់ណាស់ ហើយ Logisim ក៏ធ្លាប់ដំណើរការអស់ជាច្រើនឆ្នាំដោយគ្មានជម្រើសផ្សេងទៀតដែរ។ ទោះជាយ៉ាងណាក៏ដោយ ប្រសិនបើអ្នកចង់ឱ្យសៀគ្វីរងត្រូវបានគូរខុសពីនេះ អ្នកអាចជ្រើសរើស <b class=menu>|&nbsp;Project&nbsp;|</b>→<b class=menu>|&nbsp;Edit Circuit Appearance&nbsp;|</b> ហើយចំណុចប្រទាក់របស់ Logisim នឹងប្តូរពីចំណុចប្រទាក់កែសម្រួលប្លង់ធម្មតា ទៅជាចំណុចប្រទាក់សម្រាប់គូររូបរាងនៃសៀគ្វី។ អ្នកក៏អាចចុចលើរូបតំណាងនៅខាងស្តាំបំផុត (<img class="icontxt" src="../../../../img-guide/projdesign.png" alt="#########" width=16 height=16>) នៅក្នុងរបារឧបករណ៍ខាងលើនៃផ្ទាំងរុករក។<br> ខាងក្រោមនេះ យើងកំពុងកែសម្រួលរូបរាងរបស់ multiplexer 2:1 ដើម្បីឱ្យវាត្រូវបានគូរជារាងចតុកោណព្នាយធម្មតា ជំនួសឱ្យចតុកោណកែង។
+      </p>
+      <p align="center">
+        <img src="../../../img-guide/subcirc-5-custom-appear.png" alt="#########">
+      </p>
+      <p>
+        ជាមួយនឹងរូបរាងសម្រាប់ multiplexer 2:1 ដែលបានគូរដូចខាងលើ ប្លង់សម្រាប់ multiplexer 4:1 នឹងបង្ហាញដូចខាងក្រោម។
+      </p>
+      <p align="center">
+        <img src="../../../img-guide/subcirc-6-custom-layout.png" alt="#########">
+      </p>
+      <p>
+        កម្មវិធីកែសម្រួលរូបរាងគឺដូចជាកម្មវិធីគូររូបបុរាណដែរ ប៉ុន្តែមាននិមិត្តសញ្ញាពិសេសមួយចំនួនសម្រាប់បង្ហាញពីរបៀបដែលគំនូរដំណើរការនៅពេលដាក់ចូលទៅក្នុងប្លង់សៀគ្វី។ និមិត្តសញ្ញាពិសេសទាំងនេះមិនអាចលុបចោលបានទេ។
+      </p>
+      <ul>
+        <li>
+          <p>
+            រង្វង់ពណ៌បៃតងដែលមានបន្ទាត់ចេញពីវា ដែលយើងនឹងហៅថា <b>ចំណុចយុថ្កា (anchor)</b> (<img class="icontxt" src="../../../../img-guide/anchor.png" alt="#########">)។ មានចំណុចយុថ្កាតែមួយគត់នៅក្នុងរូបរាងសៀគ្វីរងនីមួយៗ។ សមាសភាគនីមួយៗនៅក្នុងសៀគ្វីមានចំណុចតែមួយដែលកំណត់ទីតាំងរបស់វា។ អ្នកប្រើប្រាស់ឃើញរឿងនេះនៅពេលបង្កើតសមាសភាគថ្មី៖ ការចុចកណ្ដុរកំណត់ទីតាំងតែមួយ ហើយសមាសភាគត្រូវបានដាក់ធៀបនឹងចំណុចនោះ (ជាធម្មតាជាមួយនឹងលទ្ធផលចម្បងនៅត្រង់ទីតាំងកណ្ដុរ)។ ចំណុចយុថ្កាកំណត់ទីតាំងរបស់កណ្ដុរធៀបនឹងគំនូរទាំងមូលនៅពេលដែលសៀគ្វីរងត្រូវបានបង្កើត។
+          </p>
+          <p>
+            <b>ចំណុចយុថ្កា</b> ក៏កំណត់ទិសដៅនៃរូបរាងផងដែរ ដូចដែលបានបង្ហាញដោយទិសដៅដែលបន្ទាត់របស់ចំណុចយុថ្កាចង្អុលចេញពីរង្វង់របស់វា។ នៅពេលដាក់សៀគ្វីរងទៅក្នុងប្លង់ អ្នកប្រើប្រាស់អាចផ្លាស់ប្តូរទិសដៅរបស់សៀគ្វីរង។ ទិសដៅរបស់ចំណុចយុថ្កាបង្ហាញពីទិសដៅដែលរូបរាងត្រូវបានបែរមុខ។ នៅក្នុងឧទាហរណ៍របស់យើង ចំណុចយុថ្កាកំពុងបែរមុខទៅទិសខាងកើត ហើយច្បាប់ចម្លងនីមួយៗនៃសៀគ្វីរងនៅក្នុង <b class=reffig>Mux_4to1</b> ក៏បែរមុខទៅទិសខាងកើតដែរ ដូច្នេះពួកវាទាំងអស់ត្រូវបានគូរក្នុងទិសដៅដូចគ្នានឹងរូបរាង <b class=reffig>Mux_2to1</b> ។
+          </p>
+        </li>
+        <li>
+          <p>
+            រង្វង់ពណ៌ខៀវ (<img class="icontxt" src="../../../../img-guide/pinoutput.png" alt="#########">) និងការ៉េដែលមានចំណុចនៅខាងក្នុង (<img class="icontxt" src="../../../../img-guide/pininput.png" alt="#########">) គឺជា <q>ច្រក (ports)</q> របស់សៀគ្វីរង។ មានចំនួនច្រកស្មើគ្នានឹងចំនួនជើងធាតុចូល និងជើងលទ្ធផលនៅក្នុងសៀគ្វី។ ច្រកដែលត្រូវគ្នានឹងធាតុចូលត្រូវបានគូរជាការ៉េ ចំណែកឯច្រកដែលត្រូវគ្នានឹងលទ្ធផលត្រូវបានគូរជារង្វង់។ ច្រកនីមួយៗបង្ហាញពីរបៀបដែលខ្សែភ្ជាប់ចូលទៅក្នុងសៀគ្វីនឹងត្រូវគ្នាទៅនឹងជើងធាតុចូល ឬជើងលទ្ធផលនៅក្នុងប្លង់។
+          </p>
+        </li>
+      </ul>
+      <p>
+        នៅពេលអ្នកជ្រើសរើសច្រកមួយ Logisim នឹងបង្ហាញជើងដែលត្រូវគ្នាដោយបង្ហាញដ្យាក្រាមតូចមួយនៃប្លង់នៅជ្រុងខាងក្រោមខាងស្តាំនៃបង្អួច ជាមួយនឹងជើងដែលត្រូវគ្នាគូរជាពណ៌ខៀវ។ រឿងនេះមិនកើតឡើងទេនៅពេលដែលច្រកទាំងអស់ត្រូវបានជ្រើសរើស។
+      </p>
+      <p align="center">
+        <img src="../../../img-guide/subcirc-7-custom-layout.png" alt="#########">
+      </p>
+	  <p>
+	    យើងអាចផ្លាស់ប្តូរការពង្រីករូបភាពជាមួយ <b class="tkeybd">Ctrl+កង់រមូរកណ្ដុរ</b> ឬដោយប្រើប៊ូតុងកែវពង្រីក ឬរបាររំកិលនៅផ្នែកខាងក្រោមខាងឆ្វេងនៃផ្ទៃការងារ។ កម្រិតពង្រីកត្រូវបានបង្ហាញនៅទីនោះ។
+	  </p>
+      <p>
+        របារឧបករណ៍មានឧបករណ៍សម្រាប់បន្ថែមរាងបន្ថែម ដូចបង្ហាញខាងក្រោម។ គ្រាប់ចុចមួយចំនួន (<b class="tkeybd">Ctrl, Alt, Shift</b>) មានឥទ្ធិពលលើរបៀបដែលរាងត្រូវបានគូរ។ គ្រាប់ចុចទាំងនេះអាចត្រូវបានប្រើផ្សំគ្នាបាន។ 
+      </p>
+	   <blockquote>
+        <b class="tkeybd">Ctrl</b>៖ តម្រឹមចំណុចចុងនៅលើក្រឡាចត្រង្គ។<br>
+        <b class="tkeybd">Shift</b>៖ តម្រង់ទិសបន្ទាត់នៅមុំពហុគុណនៃ 45° ឬធ្វើឱ្យរូបរាងមានភាពស៊ីមេទ្រី (ការ៉េ ការ៉េជ្រុងមូល រង្វង់)។<br>
+        <b class="tkeybd">Alt</b>៖ គូររូបរាងចេញពីចំណុចកណ្តាលរបស់វា។ 
+      </blockquote>
+      <p>
+        ខាងក្រោមនេះគឺជាការបង្ហាញសង្ខេបនៃឧបករណ៍នីមួយៗ
+      </p>
+      <table class=toolslist>
+        <tbody>
+          <tr>
+            <td class=toolslist valign="top">
+              <img class=inbullet src="../../../../img-guide/toolselect.png" alt="#########" border="1">
+            </td>
+            <td>
+              <strong>ឧបករណ៍ Selection៖</strong> ជ្រើសរើស ផ្លាស់ទី ចម្លង និងបិទភ្ជាប់និមិត្តសញ្ញា។
+            </td>
+          </tr>
+          <tr>
+            <td class=toolslist valign="top">
+              <img class=inbullet src="../../../../img-guide/tooltext.png" alt="#########" border="1">
+            </td>
+            <td>
+              <strong>ឧបករណ៍ Text៖</strong> បន្ថែម បញ្ចូល ឬកែសម្រួលអក្សរ។
+            </td>
+          </tr>
+          <tr>
+            <td class=toolslist valign="top">
+             <img class=inbullet src="../../../../img-guide/tooldrawline.png" alt="#########" border="1">
+            </td>
+            <td>
+              <strong>ឧបករណ៍ Line៖</strong> បង្កើតអង្កត់បន្ទាត់មួយ។
+            </td>
+          </tr>
+          <tr>
+            <td class=toolslist valign="top">
+              <img class=inbullet src="../../../../img-guide/tooldrawcurv.png" alt="#########" border="1">
+            </td>
+            <td>
+              <strong>ឧបករណ៍ Curve៖</strong> បង្កើតខ្សែកោង Bezier ការ៉េ។ ការ <b class="tkeybd">ចុច</b> និងអូសលើកទីមួយកំណត់ចំណុចចាប់ផ្តើមនៃបន្ទាត់ ការ <b class="tkeybd">ចុច</b> និងអូសលើកទីពីរបញ្ចប់បន្ទាត់ និងកំណត់កោង។ ការ <b class="tkeybd">ចុច</b> លើបន្ទាត់បង្ហាញចំណុចត្រួតពិនិត្យទាំងបី។ <b class="tkeybd">Shift</b> និងចុចលើចំណុចត្រួតពិនិត្យកណ្តាលកំណត់ខ្សែកោងស៊ីមេទ្រី។ <b class="tkeybd">Alt</b> និងចុចលើចំណុចកណ្តាលគូរខ្សែកោងកាត់តាមចំណុចត្រួតពិនិត្យ (នៅក្រោមកណ្ដុរ)។
+            </td>
+          </tr>
+          <tr>
+            <td class=toolslist valign="top">
+              <img class=inbullet src="../../../../img-guide/tooldrawplin.png" alt="#########" border="1">
+            </td>
+            <td>
+              <strong>ឧបករណ៍ Polylines៖</strong> បង្កើតលំដាប់នៃបន្ទាត់តភ្ជាប់គ្នា រាល់ការ <b class="tkeybd">ចុច</b> ចាប់ផ្តើមបន្ទាត់ថ្មីមួយ។ ការ <b class="tkeybd">ចុចទ្វេដង</b> បញ្ចប់លំដាប់។
+            </td>
+          </tr>
+          <tr>
+            <td class=toolslist valign="top">
+              <img class=inbullet src="../../../../img-guide/tooldrawrect.png" alt="#########" border="1">
+            </td>
+            <td>
+              <strong>ឧបករណ៍ Rectangle៖</strong> បង្កើតចតុកោណកែង ឬការ៉េ (<b class="tkeybd">Shift</b>) ដោយអូសពីជ្រុងមួយទៅជ្រុងឈម។
+            </td>
+          </tr>
+          <tr>
+            <td class=toolslist valign="top">
+              <img class=inbullet src="../../../../img-guide/tooldrawrrct.png" alt="#########" border="1">
+            </td>
+            <td>
+              <strong>ឧបករណ៍ Round Rectangle៖</strong> បង្កើតចតុកោណកែង ឬការ៉េដែលមានជ្រុងមូល (<b class="tkeybd">Shift</b>) ដោយអូសពីជ្រុងមួយទៅជ្រុងឈម។
+            </td>
+          </tr>
+          <tr>
+            <td class=toolslist valign="top">
+              <img class=inbullet src="../../../../img-guide/tooldrawoval.png" alt="#########" border="1">
+            </td>
+            <td>
+              <strong>ឧបករណ៍ Oval៖</strong> បង្កើតរាងពងក្រពើ ឬរង្វង់ (<b class="tkeybd">Shift</b>) ដោយអូសពីជ្រុងមួយនៃប្រអប់ព្រំដែនរបស់វាទៅជ្រុងឈម។
+            </td>
+          </tr>
+          <tr>
+            <td class=toolslist valign="top">
+              <img class=inbullet src="../../../../img-guide/tooldrawpoly.png" alt="#########" border="1">
+            </td>
+            <td>
+              <strong>ឧបករណ៍ Polygon៖</strong> បង្កើតពហុកោណតាមចិត្ត រាល់ការ <b class="tkeybd">ចុច</b> ចាប់ផ្តើមជ្រុងថ្មីមួយ។ <b class="tkeybd">ចុចទ្វេដង</b> ឬគ្រាប់ចុច <b class="tkeybd">Enter</b> ឬ <b class="tkeybd">ចុច</b> លើកំពូលចាប់ផ្តើមដើម្បីបញ្ចប់រាង។
+            </td>
+          </tr>
+		  <tr>
+            <td class=toolslist valign="top">
+              <img class=inbullet src="../../../../img-guide/tooldrawdyncomp.png" alt="#########" border="1">
+            </td>
+			<td>
+              <strong>សមាសភាគថាមវន្ត (Dynamic components)៖</strong> ដាក់សមាសភាគថាមវន្ត ការ <b class="tkeybd">ចុច</b> បើកបង្អួចសម្រាប់ជ្រើសរើសសមាសភាគនៅក្នុងសៀគ្វីរង។
+            </td>
+		   </tr>
+        </tbody>
+      </table>
+      <p>
+        <b>បន្ទាប់៖</b> <a href="sub-debug.html">ការស្វែងរកកំហុសក្នុងសៀគ្វីរង</a>។
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2019-12-31T06:18:10.521000000">
+    <meta name="changed" content="2019-12-31T06:45:12.725000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      ឧបករណ៍បំបែកខ្សែ (Splitters)
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        ឧបករណ៍បំបែកខ្សែ (Splitters)
+      </h1>
+      <p>
+        នៅពេលអ្នកធ្វើការជាមួយតម្លៃច្រើនប៊ីត អ្នកតែងតែចង់បញ្ជូនប៊ីតផ្សេងៗគ្នាទៅតាមទិសដៅផ្សេងៗគ្នា។ ឧបករណ៍ <b class=propertie>splitter</b> របស់បណ្ណាល័យ Wiring (<img class=intxt src="../../../../img-guide/splitter1.png" alt="#########">) អនុញ្ញាតឱ្យអ្នកធ្វើកិច្ចការនេះបាន។
+      </p>
+      <p>
+        ឧទាហរណ៍ ឧបមាថាយើងចង់បានសៀគ្វីដែលគណនា bitwise AND នៃ nibble ទាំងពីរនៃធាតុចូលប្រាំបីប៊ីតរបស់វា (បួនប៊ីតខាងលើ និងបួនប៊ីតខាងក្រោម)។ យើងនឹងមានតម្លៃប្រាំបីប៊ីតចេញពីជើងធាតុចូល ហើយយើងចង់បំបែកវាទៅជាតម្លៃបួនប៊ីតចំនួនពីរ។ នៅក្នុងសៀគ្វីខាងក្រោម យើងបានប្រើ splitter ដើម្បីសម្រេចកិច្ចការនេះ៖ ធាតុចូល 8-ប៊ីតចូលទៅក្នុង splitter ដែលបែងចែក 8 ប៊ីតទៅជាតម្លៃ 4-ប៊ីតពីរ ដែលបន្ទាប់មកត្រូវបានបញ្ចូលទៅក្នុងច្រក AND ហើយពីទីនោះទៅកាន់លទ្ធផល។
+      </p>
+      <p align="center">
+        <img class="notscal" src="../../../../img-guide/bundles-splitter-circ.png" alt="#########">
+      </p>
+      <p>
+        នៅក្នុងឧទាហរណ៍នេះ splitter <b>បំបែក</b> តម្លៃដែលចូលមកទៅជាតម្លៃចេញច្រើន។ ប៉ុន្តែ splitter ក៏អាចដំណើរការបញ្ច្រាសវិញបានដែរ៖ វាអាច <b>បញ្ចូលគ្នា</b> នូវតម្លៃច្រើនទៅជាតម្លៃតែមួយ។ តាមពិតទៅ ពួកវាមិនមានទិសដៅកំណត់ទេ៖ ពួកវាអាចបញ្ជូនតម្លៃទៅម្ខាងនៅពេលមួយ និងទៅម្ខាងទៀតនៅពេលក្រោយ ហើយពួកវាថែមទាំងអាចធ្វើទាំងពីរក្នុងពេលតែមួយបានទៀតផង ដូចនៅក្នុងឧទាហរណ៍ខាងក្រោម ដែលតម្លៃមួយរត់ទៅទិសខាងកើតឆ្លងកាត់ splitter ទាំងពីរ បន្ទាប់មកត្រូវបានបញ្ជូនត្រឡប់ទៅទិសខាងលិចវិញតាមរយៈពួកវាម្តងទៀត ហើយបន្ទាប់មកត្រឡប់ទៅទិសខាងកើតវិញរហូតដល់លទ្ធផល។
+      </p>
+      <p align="center">
+        <img class="notscal" src="../../../../img-guide/bundles-splitter-2way.png" alt="#########">
+      </p>
+      <p>
+        គន្លឹះក្នុងការស្វែងយល់ពី splitter គឺគុណលក្ខណៈរបស់វា។ នៅក្នុងផ្នែកខាងក្រោម ពាក្យ <b>Split End</b> សំដៅលើខ្សែមួយក្នុងចំណោមខ្សែច្រើននៅម្ខាង ចំណែកពាក្យ <b>data bus</b> សំដៅលើខ្សែទោលនៅម្ខាងទៀត។
+      </p>
+      <ul>
+        <li>គុណលក្ខណៈ <b class=propertie>Facing</b> ប្រាប់ពីទីតាំងដែលចុងបំបែក (split ends) គួរស្ថិតនៅធៀបនឹង Fan Out ។
+          <div>
+            <table>
+              <tbody>
+                <tr>
+                  <td valign="top">
+                    Data bus
+                  </td>
+                  <td>
+                    <br>
+                    <img class="notscal" src="../../../../img-guide/splitter-right.png" align="middle" alt="#########">
+                  </td>
+                  <td>
+                    Split End
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li>គុណលក្ខណៈ <b class=propertie>Fan Out</b> បញ្ជាក់ពីចំនួនចុងបំបែកដែលមាន។
+        </li>
+        <li>គុណលក្ខណៈ <b class=propertie>Bit Width In</b> បញ្ជាក់ពីទំហំប៊ីតនៃចុងបញ្ចូលគ្នា។
+        </li>
+		<li>គុណលក្ខណៈ <b class=propertie>Appearence</b> កំណត់ពីរបៀបដែលចុងបំបែកត្រូវបានគូរធៀបនឹង data bus របស់វា។<br>
+          <div class="twodiv">
+            <table>
+              <tbody>
+                <tr>
+                  <td>
+                    <img class="notscal" src="../../../../img-libs/splitter-right.png" align="middle" alt="#########">
+                  </td>
+                  <td>
+                    <img class="notscal" src="../../../../img-libs/splitter-left.png" align="middle" alt="#########">
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    ស្តាំ (Right)
+                  </td>
+                  <td>
+                    ឆ្វេង (Left)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="twodiv">
+            <table>
+              <tbody>
+                <tr>
+                  <td>
+                    <img class="notscal" src="../../../../img-guide/splitter-center.png" align="middle" alt="#########">
+                  </td>
+                  <td>
+                    <img class="notscal" src="../../../../img-guide/splitter-legacy.png" align="middle" alt="#########">
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    កណ្តាល (Center)
+                  </td>
+                  <td>
+                    បុរាណ (Legacy)
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li>គុណលក្ខណៈ <b class=propertie>Spacing</b> បញ្ជាក់ពីគម្លាតរវាងចុងបំបែកនីមួយៗ។
+        </li>
+        <li>
+		គុណលក្ខណៈ <b class=propertie>Bit <var>x</var></b> កំណត់ថាតើចុងបំបែកដាច់ដោយឡែកណាមួយត្រូវគ្នាទៅនឹងប៊ីត <b>x</b> ណាមួយនៃ data bus ។ វាអាចកែប្រែបាន និងអនុញ្ញាតឱ្យអ្នករៀបចំលំដាប់នៃចុងបំបែកដោយដៃ។ ប្រសិនបើប៊ីតជាច្រើនត្រូវគ្នាទៅនឹងចុងបំបែកតែមួយ (ឧទាហរណ៍ទីមួយខាងលើ) នោះលំដាប់ធៀបនឹងដូចគ្នានៅក្នុង bus ។ ឧបករណ៍បំបែករបស់ Logisim មិនអាចឱ្យប៊ីត bus មួយត្រូវបានភ្ជាប់ទៅនឹងចុងបំបែកច្រើនជាងមួយបានទេ។
+        </li>
+      </ul>
+      <p>
+        សូមចំណាំថាការផ្លាស់ប្តូរណាមួយចំពោះគុណលក្ខណៈ Fan Out ឬ Bit Width In នឹងកំណត់គុណលក្ខណៈ Bit <var>x</var> ទាំងអស់ឡើងវិញ ដើម្បីឱ្យពួកវាចែកចាយប៊ីតនៃតម្លៃរួមឱ្យស្មើគ្នាតាមដែលអាចធ្វើទៅបានក្នុងចំណោមចុងបំបែក។
+      </p>
+      <p>
+        <b>បន្ទាប់៖</b> <a href="fet-colors.html">ពណ៌ខ្សែភ្លើង</a>។
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="created" content="2026-06-26T14:48:00.000000000">
+	<meta http-equiv="content-type" content="text/html; charset=utf-8">
+	<title>Repetar Local Bus</title>
+	<link rel="stylesheet" type="text/css" href="../../style.css">
+</head>
+
+<body>
+	<div class="maindiv">
+		<h1>
+			<img class="iconlibs" src="../../../../icons/6464/repetar.png" alt="#########" height="32" width="32">
+			<em>Repetar Local Bus</em>
+		</h1>
+		<table>
+			<tbody>
+				<tr>
+					<td><strong>បណ្ណាល័យ៖</strong></td>
+					<td><a href="index.html">ច្រកចូល/ច្រកចេញ (Input/Output)</a></td>
+				</tr>
+				<tr>
+					<td><strong>បានណែនាំនៅកំណែ៖</strong></td>
+					<td>3.0.0</td>
+				</tr>
+				<tr>
+					<td valign="top"><strong>រូបរាង៖</strong></td>
+					<td valign="top">
+						<img src="../../../../img-libs/repetar.png" width="170" height="169">
+					</td>
+				</tr>
+			</tbody>
+		</table>
+
+		<h2>ដំណើរការ</h2>
+		<p>
+			សមាសភាគ Reptar Local Bus គឺជាប្លុកចំណុចប្រទាក់ពិសេសដែលរចនាឡើងដើម្បីភ្ជាប់សៀគ្វីតក្កវិទ្យា Logisim-Evolution ជាមួយផ្នែករឹង bus រូបវន្តនៃបន្ទះអភិវឌ្ឍន៍ Reptar (ផ្អែកលើ Spartan-6 FPGA)។
+		</p>
+		<p>
+			<b>សម្គាល់សំខាន់៖</b> ការក្លែងធ្វើកម្មវិធីនៃ Reptar Local Bus ដោយផ្ទាល់នៅក្នុង Logisim-Evolution <b>មិនត្រូវបានគាំទ្រទេ</b>។ សមាសភាគនេះត្រូវបានបម្រុងទុកសម្រាប់តែការបង្កើតកូដ VHDL និងការសំយោគសៀគ្វីទៅលើបន្ទះ FPGA រូបវន្តប៉ុណ្ណោះ។ អំឡុងពេលដំណើរការក្លែងធ្វើក្នុង Logisim-Evolution សញ្ញានៅច្រករបស់សមាសភាគមិនត្រូវបានដំណើរការទេ។
+		</p>
+
+		<h2>ជើង (Pins) (ជើងទាំងអស់ស្ថិតនៅលើគែមខាងស្តាំ)</h2>
+		<dl>
+			<dt>SP6_LB_nCS3_o (ច្រកចេញ, ទទឹង 1 ប៊ីត)៖</dt>
+			<dd>សញ្ញា Chip Select 3 (active low) ដែលបញ្ជូនពី bus ទៅសៀគ្វី។</dd>
+			<dt>SP6_LB_nADV_ALE_o (ច្រកចេញ, ទទឹង 1 ប៊ីត)៖</dt>
+			<dd>សញ្ញា Address Valid / Address Latch Enable (active low) ដែលបញ្ជូនពី bus ទៅសៀគ្វី។</dd>
+			<dt>SP6_LB_RE_nOE_o (ច្រកចេញ, ទទឹង 1 ប៊ីត)៖</dt>
+			<dd>សញ្ញា Read Enable / Output Enable (active low) ដែលបញ្ជូនពី bus ទៅសៀគ្វី។</dd>
+			<dt>SP6_LB_nWE_o (ច្រកចេញ, ទទឹង 1 ប៊ីត)៖</dt>
+			<dd>សញ្ញា Write Enable (active low) ដែលបញ្ជូនពី bus ទៅសៀគ្វី។</dd>
+			<dt>SP6_LB_WAIT3_i (ច្រកចូល, ទទឹង 1 ប៊ីត)៖</dt>
+			<dd>សញ្ញាច្រកចូល Wait 3 ដែលបញ្ជូនពីសៀគ្វីទៅ bus។</dd>
+			<dt>Addr_Data_LB_o (ច្រកចេញ, ទទឹង 16 ប៊ីត)៖</dt>
+			<dd>bus ច្រកចេញអាសយដ្ឋាន/ទិន្នន័យ 16-bit ពី local bus ទៅសៀគ្វី។</dd>
+			<dt>Addr_Data_LB_i (ច្រកចូល, ទទឹង 16 ប៊ីត)៖</dt>
+			<dd>bus ច្រកចូលអាសយដ្ឋាន/ទិន្នន័យ 16-bit ពីសៀគ្វីទៅ local bus។</dd>
+			<dt>Addr_Data_LB_tris_i (ច្រកចូល, ទទឹង 1 ប៊ីត)៖</dt>
+			<dd>គ្រប់គ្រងរបៀបអាំប៉េដង់ខ្ពស់ (tri-state) នៃ bus អាសយដ្ឋាន/ទិន្នន័យ។</dd>
+			<dt>Addr_LB_o (ច្រកចេញ, ទទឹង 9 ប៊ីត)៖</dt>
+			<dd>bus ច្រកចេញអាសយដ្ឋាន 9-bit ពី local bus ទៅសៀគ្វី។</dd>
+			<dt>IRQ_i (ច្រកចូល, ទទឹង 1 ប៊ីត)៖</dt>
+			<dd>សញ្ញា Interrupt Request ដែលបញ្ជូនពីសៀគ្វីទៅ local bus។</dd>
+		</dl>
+
+		<h2>លក្ខណៈសម្បត្តិ</h2>
+		<div class="attliste">
+			<dl>
+				<dt><b class="propertie">Label</b></dt>
+				<dd>ឈ្មោះនៃ local bus នៅក្នុងកូដ VHDL ដែលបានបង្កើត (លំនាំដើមគឺ "LocalBus" មិនអាចផ្លាស់ប្តូរបានទេ)។</dd>
+			</dl>
+		</div>
+
+		<p><b>ត្រឡប់ទៅ</b> <a href="index.html">ឯកសារយោងបណ្ណាល័យសមាសភាគ</a></p>
+	</div>
+</body>
+
+</html>

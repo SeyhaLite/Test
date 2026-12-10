@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="created" content="2018-10-23T06:18:10.521000000">
+    <meta name="changed" content="2026-01-14T16:20:12.432000000">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>
+      RAM
+    </title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1>
+        <img class="iconlibs" src="../../../../icons/6464/ram.png" alt="#########" width="32" height="32"> <em>RAM</em>
+      </h1>
+      <table>
+        <tbody>
+          <tr>
+            <td>
+              <b>បណ្ណាល័យ៖</b>
+            </td>
+            <td>
+              <a href="index.html">អង្គចងចាំ (Memory)</a>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <b>បានដាក់បញ្ចូល៖</b>
+            </td>
+            <td>
+              2.0 Beta 1
+            </td>
+          </tr>
+          <tr>
+            <td valign="top">
+              <b>រូបរាង៖</b>
+            </td>
+            <td valign="top">
+              <table>
+                <tbody>
+                  <tr>
+                    <th>
+                      Logisim-evolution
+                    </th>
+                    <th>
+                    </th>
+                    <th>
+                      Classic Logisim
+                    </th>
+                  </tr>
+                  <tr>
+                    <td>
+                      <img src="../../../../img-libs/ram.png" alt="Appearance of RAM (Logisim-evolution)" width="160">
+                    </td>
+                    <td>&nbsp;
+                    </td>
+                    <td>
+                      <img src="../../../../img-libs/ramlc.png" alt="Appearance of RAM (Classic Logisim)" width="160">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>
+        ឥរិយាបថ
+      </h2>
+      <p>
+        សមាសភាគ RAM ដែលជាសមាសភាគស្មុគស្មាញបំផុតនៅក្នុងបណ្ណាល័យភ្ជាប់មកជាមួយរបស់ Logisim ផ្ទុកតម្លៃរហូតដល់ 16,777,216 តម្លៃ (កំណត់ក្នុងគុណលក្ខណៈ <b class="propertie">Address Bit Width</b>) ដែលតម្លៃនីមួយៗអាចរួមបញ្ចូលរហូតដល់ 32 ប៊ីត (កំណត់ក្នុងគុណលក្ខណៈ <b class="propertie">Data Bit Width</b>)។ សៀគ្វីអាចផ្ទុក និងរក្សាទុកតម្លៃនៅក្នុង RAM។ លើសពីនេះ អ្នកប្រើប្រាស់អាចកែប្រែតម្លៃនីមួយៗដោយអន្តរកម្មតាមរយៈឧបករណ៍ <b class="propertie">"Poke"</b> (<img class="icontxt" src="../../../../icons/1616/toolpoke.png" alt="Icon of Poke tool">) ឬអ្នកប្រើប្រាស់អាចកែប្រែមាតិកាទាំងមូលតាមរយៈម៉ឺនុយបរិបទ (contextual menu)។ សូមមើល <a href="../../guide/mem/index.html">សមាសភាគអង្គចងចាំ (Memory components)</a> នៅក្នុង <em>សៀវភៅណែនាំអ្នកប្រើប្រាស់</em> សម្រាប់ព័ត៌មានលម្អិតបន្ថែម។
+      </p>
+      <p>
+        តម្លៃបច្ចុប្បន្នត្រូវបានបង្ហាញនៅក្នុងសមាសភាគ។ អាសយដ្ឋានដែលបង្ហាញត្រូវបានរាយជាពណ៌ប្រផេះនៅខាងឆ្វេងនៃតំបន់បង្ហាញ។ នៅខាងក្នុង តម្លៃនីមួយៗត្រូវបានរាយដោយប្រើលេខគោលដប់ប្រាំមួយ។ តម្លៃនៅត្រង់អាសយដ្ឋានដែលបានជ្រើសរើសបច្ចុប្បន្ននឹងត្រូវបានបង្ហាញដោយបន្លិចពណ៌ (សលើខ្មៅ)។
+      </p>
+      <p>
+        សមាសភាគ RAM គាំទ្រចំណុចប្រទាក់ផ្សេងៗគ្នា អាស្រ័យលើគុណលក្ខណៈខាងក្រោម៖ <b class="propertie">Asynchronous read:</b>, <b class="propertie">Data bus implementation</b> និង <b class="propertie">Enables:</b>។
+      </p>
+      <p>
+        លក្ខណៈសម្បត្តិ <b class="propertie">Data bus implementation</b> អនុញ្ញាតឱ្យអ្នកកែប្រែស្ថាបត្យកម្មនៃខ្សែបញ្ជូនទិន្នន័យ៖ ខ្សែបញ្ជូន <var>Data</var> ទ្វេទិសមួយ ខ្សែបញ្ជូនច្រកចូល/ច្រកចេញដាច់ដោយឡែកជាមួយឥរិយាបថច្រកចេញជាប់ (latched output) ឬខ្សែបញ្ជូនច្រកចូល/ច្រកចេញដាច់ដោយឡែកជាមួយឥរិយាបថភាពធន់ខ្ពស់ដែលគ្រប់គ្រងដោយ output-enable។
+      </p>
+      <dl>
+        <dt>
+          ការកំណត់លំនាំដើមគឺខ្សែបញ្ជូនផ្ទុក និងអានដាច់ដោយឡែកជាមួយការគ្រប់គ្រងសមកាល។
+        </dt>
+        <dd>
+          <p>
+            ច្រកផ្ទុកដែលគ្រប់គ្រងដោយសញ្ញា <var>Output enable</var>។ ច្រកអានដែលបញ្ជាដោយសញ្ញា <var>Write enable</var>។ ការផ្ទុក និងការអានត្រូវបានធ្វើសមកាលកម្មដោយនាឡិកាតាមរបៀបកេះដំណើរការដែលកំណត់ដោយលក្ខណៈសម្បត្តិ <b class="propertie">Trigger</b>។ ប្រសិនបើខ្សែបញ្ជាទាំងពីរត្រូវបានកំណត់ទៅ <b class="unov">1</b> នោះការអានកើតឡើងបន្ទាប់ពីការសរសេរ។ ដំណើរការនេះអាចបញ្ច្រាសបានដោយកែប្រែលក្ខណៈសម្បត្តិ <b class="propertie">Read behavior</b>។
+          </p>
+        </dd>
+        <dt>
+          ការអានអសមកាល និងការបើកដំណើរការអានតាមបៃ។
+        </dt>
+        <dd>
+          <p>
+            ប្រសិនបើលក្ខណៈសម្បត្តិ <b class="propertie">Enables</b> ត្រូវបានកំណត់ទៅ <b class="vprop">Use byte enables</b> ហើយលក្ខណៈសម្បត្តិ Asynchronous read ត្រូវបានកំណត់ទៅ <b class="vprop">Yes</b> មានតែស្ថានភាពនៃសញ្ញា <var>Output enable</var> ប៉ុណ្ណោះដែលកេះដំណើរការបង្ហាញទិន្នន័យនៅលើខ្សែបញ្ជូនច្រកចេញ។ ការផ្ទុកត្រូវបានអនុវត្តតាមវិធីដូចមុន។
+          </p>
+        </dd>
+        <dt>
+          ការអានអសមកាល និងការប្រើ line enable។
+        </dt>
+        <dd>
+          <p>
+            ប្រសិនបើលក្ខណៈសម្បត្តិ <b class="propertie">Enables</b> ជា <b class="vprop">Use line enables</b> ហើយលក្ខណៈសម្បត្តិ <b class="propertie">Line size</b> ជា <b class="vprop">Single</b> នោះទិន្នន័យនឹងមានវត្តមានភ្លាមៗនៅលើខ្សែបញ្ជូនច្រកចេញភ្លាមនៅពេលអាសយដ្ឋានត្រូវបានផ្លាស់ប្តូរ។ ការផ្ទុកត្រូវបានអនុវត្តតាមវិធីដូចមុន។
+          </p>
+        </dd>
+        <dt>
+          ការអានសមកាល និងការប្រើ line enable។ បន្ទាត់ច្រើន។
+        </dt>
+        <dd>
+          <p>
+            ប្រសិនបើលក្ខណៈសម្បត្តិ <b class="propertie">Enables</b> ជា <b class="vprop">Use line enables</b> ហើយលក្ខណៈសម្បត្តិ <b class="propertie">Line size</b> ខុសពី <b class="vprop">Single</b> នោះទិន្នន័យនឹងមានវត្តមានភ្លាមៗនៅលើខ្សែបញ្ជូនច្រកចេញភ្លាមនៅពេលអាសយដ្ឋានត្រូវបានផ្លាស់ប្តូរ។ សម្រាប់ការផ្ទុក សញ្ញាបន្ថែម LE1..LE7 អនុញ្ញាតឱ្យជ្រើសរើសបន្ទាត់ទិន្នន័យសកម្ម។ របៀបកេះដំណើរការនាឡិកាត្រូវបានកំណត់ដោយលក្ខណៈសម្បត្តិ <b class="propertie">Trigger</b>។
+          </p>
+        </dd>
+      </dl>
+      <p>
+        មានការកំណត់លម្អិតផ្សេងទៀតជាច្រើន ដូច្នេះសូមអានការពិពណ៌នាជើងភ្ជាប់ និងលក្ខណៈសម្បត្តិខាងក្រោមសម្រាប់ព័ត៌មានលម្អិតបន្ថែម។
+      </p>
+      <h2>
+        ជើងភ្ជាប់ (Pins)
+      </h2>
+      <div class="attliste">
+        <dl>
+          <dt class="lib">
+            <var>Clear</var>
+          </dt>
+          <dd>
+            ច្រកចូល៖ ជើងភ្ជាប់នេះមានវត្តមានតែប្រសិនបើលក្ខណៈសម្បត្តិ <b class="propertie">Use clear pin</b> ត្រូវបានកំណត់ទៅ <b class="vprop">Yes</b> ប៉ុណ្ណោះ។ នៅពេលតម្លៃនេះជា <b class="unov">1</b> តម្លៃទាំងអស់នៅក្នុងអង្គចងចាំត្រូវបានកំណត់ទៅ <b class="zerov">0</b> ដោយមិនគិតពីច្រកចូលផ្សេងទៀតឡើយ។
+          </dd>
+          <dt class="lib">
+            <var>Address</var>
+          </dt>
+          <dd>
+            ខ្សែបញ្ជូនច្រកចូល៖ ជ្រើសរើសថាតើតម្លៃណាមួយនៅក្នុងអង្គចងចាំកំពុងត្រូវបានចូលប្រើដោយសៀគ្វី។
+          </dd>
+          <dt class="lib">
+            <var>Write enable</var>
+          </dt>
+          <dd>
+            ច្រកចូល៖ នៅពេលសកម្ម វាអនុញ្ញាតឱ្យរក្សាទុកទិន្នន័យនៅទីតាំងដែលកំណត់ដោយតម្លៃដែលមាននៅលើខ្សែបញ្ជូន Address។ អាស្រ័យលើតម្លៃនៃលក្ខណៈសម្បត្តិ <b class="propertie">Trigger</b> វាសកម្មនៅ <b class="unov">1</b> លើតម្លៃ <b class="vprop">Rising Edge/Falling Edge</b> នៅពេលធ្វើសមកាលកម្មដោយសញ្ញានាឡិកា។ វាសកម្មនៅ <b class="unov">1</b> លើតម្លៃ <b class="vprop">High Level</b> និងនៅ <b class="zerov">0</b> លើតម្លៃ <b class="vprop">Low Level</b> ដោយឯករាជ្យពីសញ្ញានាឡិកា។
+            <p>
+              ខាងក្រោមអ្នកអាចមើលឃើញតារាងបង្ហាញករណីផ្សេងៗនៃការកេះដំណើរការសរសេរអង្គចងចាំយោងតាមស្ថានភាពនៃលក្ខណៈសម្បត្តិសមាសភាគផ្សេងៗ។
+            </p>
+            <center>
+              <br>
+              <table class="truthtable">
+                <caption>
+                  របៀបកេះដំណើរការសរសេរ
+                </caption>
+                <tbody>
+                  <tr>
+                    <th class="tspace1">
+                      លក្ខណៈសម្បត្តិ <b class="propertie">Trigger</b>
+                    </th>
+                    <th class="tspace">
+                      សញ្ញា Clock
+                    </th>
+                    <th class="tspace">
+                      សញ្ញា Write enable
+                    </th>
+                  </tr>
+                  <tr>
+                    <td>
+                      Rising Edge
+                    </td>
+                    <td>
+                      ↑
+                    </td>
+                    <td>
+                      1
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Falling Edge
+                    </td>
+                    <td>
+                      ↓
+                    </td>
+                    <td>
+                      1
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      High Level
+                    </td>
+                    <td>
+                      --
+                    </td>
+                    <td>
+                      1
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Low Level
+                    </td>
+                    <td>
+                      --
+                    </td>
+                    <td>
+                      0
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </center>
+          </dd>
+          <dt class="lib">
+            <var>Output enable</var>
+          </dt>
+          <dd>
+            នៅពេលសកម្ម វាបើកដំណើរការបញ្ជូនទិន្នន័យពីទីតាំងដែលកំណត់ដោយតម្លៃដែលមាននៅលើខ្សែបញ្ជូន Address។
+            <p>
+              ខាងក្រោមអ្នកអាចមើលឃើញតារាងបង្ហាញករណីផ្សេងៗនៃការអានពីអង្គចងចាំទៅកាន់ច្រកចេញ អាស្រ័យលើស្ថានភាពនៃលក្ខណៈសម្បត្តិសមាសភាគផ្សេងៗ។
+            </p>
+            <center>
+              <br>
+              <table class="truthtable">
+                <caption>
+                  របៀបកេះដំណើរការអាន
+                </caption>
+                <tbody>
+                  <tr>
+                    <th class="tspace1">
+                      Enables
+                    </th>
+                    <th class="tspace1">
+                      លក្ខណៈសម្បត្តិ <b class="propertie">Trigger</b>
+                    </th>
+                    <th class="tspace1">
+                      លក្ខណៈសម្បត្តិ <b class="propertie">Asynchronous read</b>
+                    </th>
+                    <th class="tspace">
+                      សញ្ញា Clock
+                    </th>
+                    <th class="tspace">
+                      សញ្ញា Output enable
+                    </th>
+                  </tr>
+                  <tr>
+                    <td>
+                      Use byte enables
+                    </td>
+                    <td>
+                      Rising edge
+                    </td>
+                    <td>
+                      No
+                    </td>
+                    <td>
+                      ↑
+                    </td>
+                    <td>
+                      1
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Use byte enables
+                    </td>
+                    <td>
+                      Falling edge
+                    </td>
+                    <td>
+                      No
+                    </td>
+                    <td>
+                      ↓
+                    </td>
+                    <td>
+                      1
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Use byte enables
+                    </td>
+                    <td>
+                      High level
+                    </td>
+                    <td>
+                      --
+                    </td>
+                    <td>
+                      --
+                    </td>
+                    <td>
+                      1
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Use byte enables
+                    </td>
+                    <td>
+                      Low level
+                    </td>
+                    <td>
+                      --
+                    </td>
+                    <td>
+                      --
+                    </td>
+                    <td>
+                      1
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Use byte enables
+                    </td>
+                    <td>
+                      គ្មានឥទ្ធិពល
+                    </td>
+                    <td>
+                      Yes
+                    </td>
+                    <td>
+                      គ្មានឥទ្ធិពល
+                    </td>
+                    <td>
+                      1
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Use line enables
+                    </td>
+                    <td>
+                      គ្មានឥទ្ធិពល
+                    </td>
+                    <td>
+                      --
+                    </td>
+                    <td>
+                      គ្មានឥទ្ធិពល
+                    </td>
+                    <td>
+                      --
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </center>
+          </dd>
+          <dt class="lib">
+            <var>Clock (C1 ឬ E1)</var>
+          </dt>
+          <dd>
+            ច្រកចូល៖ ជើងភ្ជាប់នេះមានវត្តមានតែប្រសិនបើលក្ខណៈសម្បត្តិ <b class="propertie">Trigger</b> ត្រូវបានកំណត់ទៅ <b class="vprop">Rising edge/Falling edge</b> និងក្នុងករណីផ្សេងទៀតទាំងអស់ប្រសិនបើលក្ខណៈសម្បត្តិ <b class="propertie">Enables</b> ត្រូវបានកំណត់ទៅ <b class="vprop">Use line enables</b>។ នៅពេលកេះដំណើរការ អង្គចងចាំនឹងរក្សាទុក ឬបង្ហាញទិន្នន័យ។ របៀបកេះដំណើរការត្រូវបានកំណត់ដោយប៉ារ៉ាម៉ែត្រនៃលក្ខណៈសម្បត្តិ <b class="propertie">Trigger</b>។<br>
+            សូមមើលតារាងទាំងពីរខាងលើ។
+          </dd>
+          <dt class="lib">
+            <var>LE0</var> ដល់ <var>LE7</var>
+          </dt>
+          <dd>
+            ច្រកចូល៖ ជើងភ្ជាប់ទាំងនេះមានវត្តមានតែប្រសិនបើលក្ខណៈសម្បត្តិ <b class="propertie">Enables</b> ត្រូវបានកំណត់ទៅ <b class="vprop">Use line enables</b> ប៉ុណ្ណោះ។ ចំនួនរបស់ពួកវា (2, 4, 8) អាស្រ័យលើលក្ខណៈសម្បត្តិ <b class="vprop">Line size</b>។ ជើងនីមួយៗបើកដំណើរការបន្ទាត់ច្រកចូលមួយ។
+          </dd>
+          <dt class="lib">
+            <var>Input</var>
+          </dt>
+          <dd>
+            ខ្សែបញ្ជូនច្រកចូល៖ ខ្សែបញ្ជូននេះមានវត្តមានតែប្រសិនបើលក្ខណៈសម្បត្តិ <b class="propertie">Data bus implementation</b> ប្រើខ្សែបញ្ជូនទិន្នន័យអាន និងសរសេរដាច់ដោយឡែកប៉ុណ្ណោះ។ វាទទួលទិន្នន័យដែលនឹងត្រូវសរសេរទៅក្នុងអង្គចងចាំនៅទីតាំងដែលកំណត់ដោយតម្លៃនៃជើងអាសយដ្ឋាននៅពេលការកេះដំណើរការកើតឡើង។ សូមមើលតារាងខាងលើ។
+          </dd>
+          <dt class="lib">
+            <var>Input0</var> ដល់ <var>Input7</var>
+          </dt>
+          <dd>
+            ខ្សែបញ្ជូនច្រកចូល៖ ជើងភ្ជាប់ទាំងនេះមានវត្តមានតែប្រសិនបើលក្ខណៈសម្បត្តិ <b class="propertie">Enables</b> ត្រូវបានកំណត់ទៅ <b class="vprop">Use line enables</b> ហើយលក្ខណៈសម្បត្តិ <b class="propertie">Line size</b> ខុសពី <b class="vprop">Single</b> ប៉ុណ្ណោះ។ មុខងាររបស់ពួកវាដូចគ្នានឹងខ្សែបញ្ជូន Input ដែរ ដោយខុសគ្នាត្រង់ថា Input0 ចង្អុលទៅ Address, Input1 ចង្អុលទៅ Address + 1 ជាដើម។ បន្ទាត់ច្រកចូលនីមួយៗមានសញ្ញាបើកដំណើរការភ្ជាប់ជាមួយគឺ LE0..LE7។
+          </dd>
+          <dt class="lib">
+            <var>Data</var>
+          </dt>
+          <dd>
+            ខ្សែបញ្ជូនច្រកចេញ៖ ខ្សែបញ្ជូននេះមានវត្តមានតែប្រសិនបើលក្ខណៈសម្បត្តិ <b class="propertie">Data bus implementation</b> ប្រើខ្សែបញ្ជូនទិន្នន័យអាន និងសរសេរដាច់ដោយឡែកប៉ុណ្ណោះ។ ជាមួយជម្រើស latched-output ការបិទ output enable នឹងរក្សាតម្លៃច្រកចេញមុនឱ្យនៅដដែល។ ជាមួយជម្រើស controlled-output ការបិទ output enable នឹងជំរុញច្រកចេញទៅភាពធន់ខ្ពស់ (<b class="uvalue">U</b>)។ សូមមើលតារាងខាងលើ។
+          </dd>
+          <dt class="lib">
+            <var>Data0</var> ដល់ <var>Data7</var>
+          </dt>
+          <dd>
+            ខ្សែបញ្ជូនច្រកចេញ៖ ខ្សែបញ្ជូនទាំងនេះមានវត្តមានតែប្រសិនបើលក្ខណៈសម្បត្តិ <b class="propertie">Enables</b> ត្រូវបានកំណត់ទៅ <b class="vprop">Use line enables</b> ហើយលក្ខណៈសម្បត្តិ <b class="propertie">Line size</b> ខុសពី <b class="vprop">Single</b> ប៉ុណ្ណោះ។ មុខងាររបស់ពួកវាដូចគ្នានឹងច្រកចេញ Data ដែរ ដោយខុសគ្នាត្រង់ថា៖ Data0 បញ្ជូនទិន្នន័យពីទីតាំងអង្គចងចាំដែលកំណត់ដោយតម្លៃជើងអាសយដ្ឋាន, Data1 បញ្ជូន address + 1, Data2 បញ្ជូន address + 2 ជាដើម។<br>
+            លក្ខណៈសម្បត្តិ <b class="propertie">Allow misaligned?</b> កំណត់ថាតើកំហុសត្រូវបានបង្កើតឬអត់ នៅពេលអាសយដ្ឋានមិនតម្រឹមតាមពហុគុណនៃចំនួនបន្ទាត់។
+          </dd>
+        </dl>
+      </div>
+      <h2>
+        គុណលក្ខណៈ (Attributes)
+      </h2>
+      <p>
+        នៅពេលសមាសភាគត្រូវបានជ្រើសរើស ឬកំពុងត្រូវបានបន្ថែម លេខ <b class="tkeybd">0</b> ដល់ <b class="tkeybd">9</b> ផ្លាស់ប្តូរគុណលក្ខណៈ <b class="propertie">Address Bit Width</b> របស់វា ហើយ <b class="tkeybd">Alt-0</b> ដល់ <b class="tkeybd">Alt-9</b> ផ្លាស់ប្តូរគុណលក្ខណៈ <b class="propertie">Data Bit Width</b> របស់វា។
+      </p>
+      <div class="attliste">
+        <dl>
+          <dt class="lib">
+            ទទឹងប៊ីតអាសយដ្ឋាន (Address Bit Width)
+          </dt>
+          <dd>
+            ចំនួនប៊ីតអាសយដ្ឋាន។ ចំនួនតម្លៃដែលផ្ទុកក្នុង RAM គឺ 2<sup><var>Address Bit Width</var></sup>។
+          </dd>
+          <dt class="lib">
+            ទទឹងប៊ីតទិន្នន័យ (Data Bit Width)
+          </dt>
+          <dd>
+            ទទឹងទិន្នន័យគិតជាប៊ីតនៃតម្លៃនីមួយៗក្នុងអង្គចងចាំ។
+          </dd>
+          <dt class="lib">
+            ការបើកដំណើរការ (Enables)
+          </dt>
+          <dd>
+            កំណត់របៀបដែលទិន្នន័យត្រូវបានបង្ហាញទៅកាន់សមាសភាគ។ <b class="vprop">Use byte enables</b>៖ មានខ្សែបញ្ជូនទិន្នន័យតែមួយ។<br>
+            <b class="vprop">Use line enables</b>៖ បន្ទាត់ទិន្នន័យមួយ ឬច្រើនបង្កើតជាខ្សែបញ្ជូនទិន្នន័យ។ បន្ទាត់នីមួយៗមានសញ្ញាជ្រើសរើសផ្ទាល់ខ្លួន។ លក្ខណៈសម្បត្តិ Number of lines អនុញ្ញាតឱ្យអ្នកកំណត់ចំនួនបន្ទាត់ (1, 2, 4, 8)។
+          </dd>
+          <dt class="lib">
+            ប្រភេទ RAM (Ram type)
+          </dt>
+          <dd>
+            កំណត់របៀបដែលមាតិកាអង្គចងចាំត្រូវបានកែប្រែនៅពេលការក្លែងធ្វើត្រូវបានចាប់ផ្តើមឡើងវិញ៖<br>
+            <b class="vprop">Non Volatile</b>៖ មាតិកាអង្គចងចាំមិនត្រូវបានកែប្រែទេ។<br>
+            <b class="vprop">Volatile</b>៖ មាតិកា RAM កំណត់ឡើងវិញទៅសូន្យ ឬដោយចៃដន្យ (យោងតាមជម្រើសគម្រោងនៃ <a href="../../guide/opts/opts-simulate.html">ផ្ទាំងការក្លែងធ្វើ (Simulation tab)</a>)។
+          </dd>
+          <dt class="lib">
+            ប្រើជើងសម្អាត (Use clear pin)
+          </dt>
+          <dd>
+            កំណត់ថាតើមានជើង <var>Clear</var> ឬអត់។ ប្រសិនបើជើងនេះត្រូវបានកំណត់ទៅ <b class="unov">1</b> មាតិកាអង្គចងចាំត្រូវបានកំណត់ទៅ <b class="zerov">0</b> ដោយអសមកាល ហើយពាក្យបញ្ជាផ្សេងទៀតគ្មានឥទ្ធិពលទេ។
+          </dd>
+          <dt class="lib">
+            ទំហំបន្ទាត់ (Line size)
+          </dt>
+          <dd>
+            លក្ខណៈសម្បត្តិនេះមានវត្តមានតែប្រសិនបើលក្ខណៈសម្បត្តិ <b class="propertie">Enables</b> ត្រូវបានកំណត់ទៅ <b class="vprop">Use line enables</b> ប៉ុណ្ណោះ។ កំណត់ចំនួនបន្ទាត់ទិន្នន័យដែលមាននៅច្រកចូល និងច្រកចេញ 1, 2, 4 ឬ 8។ បន្ទាត់នីមួយៗត្រូវបានបញ្ជានៅពេលផ្ទុកដោយសញ្ញាផ្ទាល់ខ្លួន (LE0..LE7)។ បន្ទាត់ទី 0 ចង្អុលទៅអាសយដ្ឋាន 0 បន្ទាត់ទី 1 ទៅ address+1 ជាដើម។
+          </dd>
+          <dt class="lib">
+            អនុញ្ញាតឱ្យមិនតម្រឹម? (Allow misaligned?)
+          </dt>
+          <dd>
+            លក្ខណៈសម្បត្តិនេះមានវត្តមានតែប្រសិនបើលក្ខណៈសម្បត្តិ <b class="propertie">Enables</b> ត្រូវបានកំណត់ទៅ <b class="vprop">Use line enables</b> ប៉ុណ្ណោះ។ កំណត់ថាតើបន្ទាត់ទិន្នន័យអាចមានអន្តរកម្មជាមួយអាសយដ្ឋានអង្គចងចាំទាំងអស់ ឬថាតើបន្ទាត់ទិន្នន័យត្រូវបានតម្រឹមជាមួយទីតាំងអង្គចងចាំដែលជាពហុគុណនៃចំនួនរបស់ពួកវា។ ឧទាហរណ៍ ប្រសិនបើអ្នកមានបន្ទាត់ពីរ បន្ទាត់ទីមួយភ្ជាប់ទៅ address + 0 បន្ទាត់ទីពីរទៅ address + 1 ហើយការកំណត់អាសយដ្ឋានរបស់អ្នកអាចទទួលបានតែតម្លៃដែលជាពហុគុណនៃ 2 ប៉ុណ្ណោះ បើមិនដូច្នោះទេច្រកចេញនឹងមានកំហុស (<b class="evalue">E</b>)។ សូមមើលរូបភាពក្រោម Data0..Data7។
+          </dd>
+          <dt class="lib">
+            ការកេះដំណើរការ (Trigger)
+          </dt>
+          <dd>
+            កំណត់រចនាសម្ព័ន្ធរបៀបបកស្រាយច្រកចូលនាឡិកា។ តម្លៃ៖<br>
+            <b class="vprop">Rising edge</b> បង្ហាញថាឧបករណ៍គួរធ្វើបច្ចុប្បន្នភាពតម្លៃរបស់វានៅខណៈដែលនាឡិកាកើនឡើងពី <b class="zerov">0</b> ទៅ <b class="unov">1</b>។<br>
+            <b class="vprop">Falling edge</b> បង្ហាញថាវាគួរធ្វើបច្ចុប្បន្នភាពនៅខណៈដែលនាឡិកាធ្លាក់ចុះពី <b class="unov">1</b> ទៅ <b class="zerov">0</b>។<br>
+            <b class="vprop">High level</b> បង្ហាញថាអង្គចងចាំគួរធ្វើបច្ចុប្បន្នភាពជាបន្តបន្ទាប់នៅពេលច្រកចូលផ្ទុកនៅត្រឹម <b class="unov">1</b>។<br>
+            <b class="vprop">Low level</b> បង្ហាញថាវាគួរធ្វើបច្ចុប្បន្នភាពជាបន្តបន្ទាប់នៅពេលច្រកចូលផ្ទុកជា <b class="zerov">0</b>។
+          </dd>
+          <dt class="lib">
+            ការអានអសមកាល (Asynchronous read:)
+          </dt>
+          <dd>
+            កំណត់ថាតើសញ្ញានាឡិកាពាក់ព័ន្ធនឹងដំណើរការអានអង្គចងចាំឬអត់។<br>
+            <b class="vprop">Yes</b> មានន័យថាមានតែសញ្ញាផ្ទុកប៉ុណ្ណោះដែលកេះដំណើរការអាន។<br>
+            <b class="vprop">No</b> ការអាននឹងត្រូវបានកេះដំណើរការដោយសញ្ញាផ្ទុក និងគែមមួយនៃសញ្ញានាឡិកា។
+          </dd>
+          <dt class="lib">
+            ឥរិយាបថអាន (Read behavior)
+          </dt>
+          <dd>
+            កំណត់ឥរិយាបថសមាសភាគប្រសិនបើការអាន និងការសរសេរត្រូវបានបើកដំណើរការក្នុងពេលដំណាលគ្នា។<br>
+            <b class="vprop">Read after write</b>៖ ទិន្នន័យនៅក្នុងក្រឡាអង្គចងចាំដែលចង្អុលដោយ <b class="vprop">Address</b> នឹងត្រូវបានសរសេរ បន្ទាប់មកអាន និងបញ្ជូនទៅច្រកចេញ។<br>
+            <b class="vprop">Write after read</b>៖ ទិន្នន័យនៃក្រឡាអង្គចងចាំដែលចង្អុលដោយ <b class="vprop">Address</b> នឹងត្រូវបានបញ្ជូនទៅច្រកចេញ បន្ទាប់មកតម្លៃនៃក្រឡាអង្គចងចាំនឹងត្រូវបានកែប្រែដោយទិន្នន័យចូល។
+          </dd>
+          <dt class="lib">
+            ការអនុវត្តខ្សែបញ្ជូនទិន្នន័យ (Data bus implementation)
+          </dt>
+          <dd>
+            កំណត់ស្ថាបត្យកម្មនៃខ្សែបញ្ជូនទិន្នន័យ។ តម្លៃ៖<br>
+            <b class="vprop">One bidirectional data bus</b>៖ មានខ្សែបញ្ជូនមួយសម្រាប់ទិន្នន័យចូល និងចេញ។ ប៊ូហ្វ័រដែលមានការគ្រប់គ្រងត្រូវតែប្រើដើម្បីគ្រប់គ្រងលំហូរទិន្នន័យ។<br>
+            <b class="vprop">Separate data buses with latched output</b>៖ មានខ្សែបញ្ជូនពីរ មួយសម្រាប់ចូល និងមួយសម្រាប់ចេញ។ ការបិទ output enable រក្សាតម្លៃច្រកចេញមុនឱ្យនៅដដែល។<br>
+            <b class="vprop">Separate data buses with controlled output</b>៖ មានខ្សែបញ្ជូនពីរ មួយសម្រាប់ចូល និងមួយសម្រាប់ចេញ។ ការបិទ output enable ជំរុញច្រកចេញទៅភាពធន់ខ្ពស់ (<b class="uvalue">U</b>)។
+          </dd>
+          <dt class="lib">
+            ស្លាក (Label)
+          </dt>
+          <dd>
+            អក្សរនៅក្នុងស្លាកដែលភ្ជាប់ជាមួយសមាសភាគ។
+          </dd>
+          <dt class="lib">
+            ពុម្ពអក្សរស្លាក (Label Font)
+          </dt>
+          <dd>
+            ពុម្ពអក្សរសម្រាប់បង្ហាញស្លាក។
+          </dd>
+          <dt class="lib">
+            បង្ហាញស្លាក (Label Visible)
+          </dt>
+          <dd>
+            ថាតើស្លាកអាចមើលឃើញឬអត់។
+          </dd>
+          <dt class="lib">
+            រូបរាង (Appearance)
+          </dt>
+          <dd>
+            <b class="vprop">Logisim-HolyCross / Logisim-Evolution</b>៖ ការបង្ហាញថ្មីតាមបែប IEC។ <b class="vprop">Classic Logisim</b>៖ បង្ហាញតាមរចនាបថចាស់របស់ Logisim។
+          </dd>
+        </dl>
+      </div>
+      <h2>
+        ឥរិយាបថឧបករណ៍ចុចកែតម្លៃ (Poke Tool)
+      </h2>
+      <p>
+        សូមមើល <a href="../../guide/mem/mem-poke.html">ការចុចកែតម្លៃអង្គចងចាំ (poking memory)</a> នៅក្នុង <em>សៀវភៅណែនាំអ្នកប្រើប្រាស់</em>។
+      </p>
+      <h2>
+        ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)
+      </h2>
+      <p>
+        គ្មាន។
+      </p>
+      <h2>
+        ឥរិយាបថឧបករណ៍ម៉ឺនុយ (Menu Tool)
+      </h2>
+      <p>
+        សូមមើល <a href="../../guide/mem/mem-menu.html">ម៉ឺនុយលេចឡើង និងឯកសារ (pop-up menus and files)</a> នៅក្នុង <em>សៀវភៅណែនាំអ្នកប្រើប្រាស់</em>។
+      </p>
+      <p>
+        <b>ត្រឡប់ទៅ</b> <a href="../index.html#hlibmem">ឯកសារយោងបណ្ណាល័យសមាសភាគ</a>
+      </p>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="km">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="content-type" content="text/html; charset=utf-8">
+    <meta http-equiv="Content-Language" content="km">
+    <title>ឧបករណ៍លើកស្វ័យគុណទសភាគអណ្តែត (Floating Point Exponentiator)</title>
+    <link rel="stylesheet" type="text/css" href="../../style.css">
+  </head>
+  <body>
+    <div class="maindiv">
+      <h1><strong>y<sup>x</sup></strong> <em>ឧបករណ៍លើកស្វ័យគុណទសភាគអណ្តែត (Floating Point Exponentiator)</em></h1>
+      <table>
+        <tbody>
+          <tr>
+            <td><strong>បណ្ណាល័យ៖</strong></td>
+            <td><a href="index.html">នព្វន្តទសភាគអណ្តែត (Floating Point Arithmetic)</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <h2>ឥរិយាបថ</h2>
+      <p>
+        សមាសភាគនេះគណនាអនុគមន៍អិចស្ប៉ូណង់ស្យែលទសភាគអណ្តែតមួយក្នុងចំណោមបី ដែលជ្រើសរើសដោយ
+        គុណលក្ខណៈ <b class="propertie">Exponentiation Mode</b>។ លទ្ធផលត្រូវបានបង្គត់ទៅ
+        ទំហំទសភាគអណ្តែតដែលបានជ្រើសរើស។
+      </p>
+      <dl>
+        <dt><b class="propertie">Arbitrary base</b></dt>
+        <dd>
+          គណនា <var>y</var><sup><var>x</var></sup> ដោយប្រើច្រកចូលខាងលិចផ្នែកខាងលើជាគោល
+          <var>y</var> និងច្រកចូលខាងលិចផ្នែកខាងក្រោមជាស្វ័យគុណ <var>x</var>។
+        </dd>
+        <dt><b class="propertie">Exponential</b></dt>
+        <dd>គណនា e<sup><var>x</var></sup> ពីច្រកចូលខាងលិចតែមួយ។</dd>
+        <dt><b class="propertie">Exponential minus one</b></dt>
+        <dd>
+          គណនា e<sup><var>x</var></sup> &minus; 1 ពីច្រកចូលខាងលិចតែមួយ។ របៀបនេះ
+          រក្សាភាពត្រឹមត្រូវខាងលេខបានល្អជាងការដក 1 ចេញពីលទ្ធផលអិចស្ប៉ូណង់ស្យែលនៅពេល
+          <var>x</var> នៅជិតសូន្យ។
+        </dd>
+      </dl>
+      <p>
+        ច្រកចេញ <var>ERR</var> មានតម្លៃ 1 នៅពេលលទ្ធផលជា NaN និង 0 បើមិនដូច្នោះទេ។ ច្រកចូលដែលមាន
+        ប៊ីតមិនស្គាល់ ឬកំហុសត្រូវបានបំប្លែងទៅជា NaN។ លទ្ធផលទសភាគអណ្តែតផ្សេងទៀត រួមទាំង
+        អនន្តវិជ្ជមាន ឬអវិជ្ជមាន មិនកំណត់ <var>ERR</var> ទេ។
+      </p>
+      <h2>ជើងភ្ជាប់ (Pins)</h2>
+      <dl>
+        <dt>គែមខាងលិច ចុងខាងជើង (ច្រកចូល ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>គោល <var>y</var>។ ជើងភ្ជាប់នេះមានវត្តមានតែក្នុងរបៀប <b class="propertie">Arbitrary base</b> ប៉ុណ្ណោះ។</dd>
+        <dt>គែមខាងលិច ចុងខាងត្បូង (ច្រកចូល ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>ស្វ័យគុណ <var>x</var> នៅក្នុងរបៀប <b class="propertie">Arbitrary base</b>។</dd>
+        <dt>គែមខាងលិច កណ្តាល (ច្រកចូល ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>ស្វ័យគុណ <var>x</var> នៅក្នុងរបៀបអិចស្ប៉ូណង់ស្យែលច្រកចូលតែមួយណាមួយ។</dd>
+        <dt>គែមខាងកើត (ច្រកចេញ ទទឹងប៊ីតត្រូវនឹង Float size)</dt>
+        <dd>លទ្ធផលអិចស្ប៉ូណង់ស្យែលដែលបានជ្រើសរើស។</dd>
+        <dt>គែមខាងត្បូង (ច្រកចេញ ទទឹងប៊ីត 1)</dt>
+        <dd><var>ERR</var>៖ 1 ប្រសិនបើលទ្ធផលជា NaN; បើមិនដូច្នោះទេ 0។</dd>
+      </dl>
+      <h2>គុណលក្ខណៈ (Attributes)</h2>
+      <div class="attliste">
+        <dl>
+          <dt><b class="propertie">Float size</b></dt>
+          <dd>ទទឹងទសភាគអណ្តែតនៃច្រកចូលទាំងអស់ និងលទ្ធផល៖ 8, 16, 32 ឬ 64 ប៊ីត។</dd>
+          <dt><b class="propertie">Exponentiation Mode</b></dt>
+          <dd>ជ្រើសរើសការលើកស្វ័យគុណគោលតាមចិត្ត អិចស្ប៉ូណង់ស្យែលធម្មជាតិ ឬអិចស្ប៉ូណង់ស្យែលធម្មជាតិដកមួយ។</dd>
+        </dl>
+      </div>
+      <h2>ឥរិយាបថឧបករណ៍ចុចកែតម្លៃ (Poke Tool)</h2>
+      <p>គ្មាន។</p>
+      <h2>ឥរិយាបថឧបករណ៍អក្សរ (Text Tool)</h2>
+      <p>គ្មាន។</p>
+      <p><b>ត្រឡប់ទៅ</b> <a href="index.html">បណ្ណាល័យនព្វន្តទសភាគអណ្តែត</a></p>
+    </div>
+  </body>
+</html>
