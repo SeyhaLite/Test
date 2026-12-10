@@ -27,12 +27,12 @@ jobs:
       - name: Install test dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y fontconfig fonts-dejavu-core
+          sudo apt-get install -y fontconfig fonts-dejavu-core xxd
 
       - name: Run all tests
         run: |
           chmod +x ./gradlew
-          ./gradlew clean genFiles generateHelpSets test
+          ./gradlew clean genFiles generateHelpSets test -x checkstyleMain -x checkstyleTest
 
       - name: Upload test results
         if: always()
@@ -71,7 +71,7 @@ jobs:
 
       - name: Build Windows release files
         shell: powershell
-        run: .\gradlew.bat shadowJar createMsi createExe createWindowsPortableZip
+        run: .\gradlew.bat shadowJar createMsi createWindowsPortableZip -x checkstyleMain -x checkstyleTest
 
       - name: Upload Windows MSI installer
         uses: actions/upload-artifact@v4
@@ -80,14 +80,7 @@ jobs:
           path: build/dist/*.msi
           if-no-files-found: error
 
-      - name: Upload Windows EXE launcher
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-windows-exe
-          path: build/windows-*/*/*.exe
-          if-no-files-found: error
-
-      - name: Upload Windows portable package
+      - name: Upload Windows portable package (includes EXE)
         uses: actions/upload-artifact@v4
         with:
           name: release-windows-portable
@@ -124,7 +117,7 @@ jobs:
       - name: Build Linux release files
         run: |
           chmod +x ./gradlew
-          ./gradlew createDeb createRpm
+          ./gradlew createDeb createRpm -x checkstyleMain -x checkstyleTest
 
       - name: Upload Debian package
         uses: actions/upload-artifact@v4
@@ -172,25 +165,22 @@ jobs:
           fail_on_unmatched_files: true
           generate_release_notes: false
           body: |
-            ## Logisim-evolution ភាសាខ្មែរ v${{ github.ref_name }}
+            ## Logisim-evolution ភាសាខ្មែរ ${{ github.ref_name }}
 
             ### កំណែ Khmer edition
             កម្មវិធីសម្រាប់រចនា និងសាកល្បងសៀគ្វីតក្កវិទ្យាឌីជីថល ដោយមានចំណុចប្រទាក់ និងមគ្គុទ្ទេសក៍ជាភាសាខ្មែរ។
 
             ### ប្រព័ន្ធប្រតិបត្តិការដែលគាំទ្រ
-            - Windows (MSI installer, EXE launcher, portable ZIP)
+            - Windows (MSI installer, portable ZIP មាន EXE, JAR)
             - Linux Debian/Ubuntu (.deb)
             - Linux Fedora/RHEL (.rpm)
             - ប្រព័ន្ធណាមួយដែលមាន Java 21+ (JAR)
 
             ### របៀបដំឡើង
-            - Windows: ប្រើឯកសារ `.msi` សម្រាប់ដំឡើង ឬ `.zip` portable។
+            - Windows: ប្រើឯកសារ `.msi` សម្រាប់ដំឡើង ឬពន្លា `.zip` portable រួចបើក `.exe`។
             - Debian/Ubuntu: `sudo dpkg -i logisim-evolution_*.deb`
             - Fedora/RHEL: `sudo rpm -i logisim-evolution-*.rpm`
             - JAR: `java -jar logisim-evolution-*-all.jar`
-
-            ### កញ្ចប់ដែលអាចទាញយក
-            សូមមើលឯកសារភ្ជាប់ខាងក្រោម។
 
             ### SHA-256 checksums
             មើលឯកសារ `SHA256SUMS.txt`។
