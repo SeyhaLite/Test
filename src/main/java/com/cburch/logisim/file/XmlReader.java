@@ -404,15 +404,17 @@ class XmlReader {
       // circuits...
       if (sourceVersion.compareTo(new LogisimVersion(2, 7, 2)) < 0) {
         isEvolutionFile = true;
-        OptionPane.showMessageDialog(
-            proj.getFrame(),
-            // FIXME: hardcoded string
-            """
-                You are opening a file created with original Logisim code.
-                You might encounter some problems in the execution, since some components evolved since then.
-                Moreover, labels will be converted to match VHDL limitations for variable names.""",
-            "Old file format -- compatibility mode",
-            OptionPane.WARNING_MESSAGE);
+        if (proj != null) {
+          OptionPane.showMessageDialog(
+              proj.getFrame(),
+              // FIXME: hardcoded string
+              """
+                  You are opening a file created with original Logisim code.
+                  You might encounter some problems in the execution, since some components evolved since then.
+                  Moreover, labels will be converted to match VHDL limitations for variable names.""",
+              "Old file format -- compatibility mode",
+              OptionPane.WARNING_MESSAGE);
+        }
       }
 
       // first, load the sublibraries
@@ -1274,13 +1276,15 @@ class XmlReader {
       newBaseElt = doc.createElement("lib");
       newBaseElt.setAttribute("desc", "#Base");
       newBaseElt.setAttribute("name", newBaseLabel);
-      root.insertBefore(newBaseElt, lastLibElt.getNextSibling());
+      if (lastLibElt == null) root.appendChild(newBaseElt);
+      else root.insertBefore(newBaseElt, lastLibElt.getNextSibling());
     } else {
       wiringLabel = "" + (maxLabel + 1);
       wiringElt = doc.createElement("lib");
       wiringElt.setAttribute("desc", "#Wiring");
       wiringElt.setAttribute("name", wiringLabel);
-      root.insertBefore(wiringElt, lastLibElt.getNextSibling());
+      if (lastLibElt == null) root.appendChild(wiringElt);
+      else root.insertBefore(wiringElt, lastLibElt.getNextSibling());
 
       newBaseLabel = null;
       newBaseElt = null;
