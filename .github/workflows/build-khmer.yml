@@ -27,7 +27,7 @@ jobs:
       - name: Install test dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y fontconfig
+          sudo apt-get install -y fontconfig fonts-dejavu-core
 
       - name: Run all tests
         run: |
@@ -109,7 +109,7 @@ jobs:
       - name: Install Linux packaging dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y fontconfig rpm fakeroot
+          sudo apt-get install -y fontconfig fonts-dejavu-core rpm fakeroot
 
       - name: Build Linux release files
         run: |
