@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Set up Temurin JDK 21
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
@@ -27,7 +27,7 @@ jobs:
       - name: Install test dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y fontconfig xxd
+          sudo apt-get install -y fontconfig
 
       - name: Run all tests
         run: |
@@ -40,10 +40,10 @@ jobs:
     needs: test
     steps:
       - name: Checkout source
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Set up Temurin JDK 21
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
@@ -87,7 +87,7 @@ jobs:
       - name: Upload all-in-one JAR
         uses: actions/upload-artifact@v4
         with:
-          name: release-windows-jar
+          name: release-jar
           path: build/libs/*-all.jar
           if-no-files-found: error
 
@@ -97,10 +97,10 @@ jobs:
     needs: test
     steps:
       - name: Checkout source
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
       - name: Set up Temurin JDK 21
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
@@ -109,7 +109,7 @@ jobs:
       - name: Install Linux packaging dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y fontconfig xxd rpm fakeroot
+          sudo apt-get install -y fontconfig rpm fakeroot
 
       - name: Build Linux release files
         run: |
@@ -131,7 +131,7 @@ jobs:
           if-no-files-found: error
 
   publish-release:
-    name: Attach packages to GitHub Release
+    name: Publish GitHub Release
     runs-on: ubuntu-latest
     needs:
       - windows
@@ -147,10 +147,44 @@ jobs:
           path: release-assets
           merge-multiple: true
 
+      - name: Generate SHA-256 checksums
+        run: |
+          cd release-assets
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
-          files: release-assets/*
+          files: |
+            release-assets/*
           fail_on_unmatched_files: true
-          generate_release_notes: true
+          generate_release_notes: false
+          body: |
+            ## Logisim-evolution ភាសាខ្មែរ v${{ github.ref_name }}
+
+            ### កំណែ Khmer edition
+            កម្មវិធីសម្រាប់រចនា និងសាកល្បងសៀគ្វីតក្កវិទ្យាឌីជីថល ដោយមានចំណុចប្រទាក់ និងមគ្គុទ្ទេសក៍ជាភាសាខ្មែរ។
+
+            ### ប្រព័ន្ធប្រតិបត្តិការដែលគាំទ្រ
+            - Windows (MSI installer, EXE launcher, portable ZIP)
+            - Linux Debian/Ubuntu (.deb)
+            - Linux Fedora/RHEL (.rpm)
+            - ប្រព័ន្ធណាមួយដែលមាន Java 21+ (JAR)
+
+            ### របៀបដំឡើង
+            - Windows: ប្រើឯកសារ `.msi` សម្រាប់ដំឡើង ឬ `.zip` portable។
+            - Debian/Ubuntu: `sudo dpkg -i logisim-evolution_*.deb`
+            - Fedora/RHEL: `sudo rpm -i logisim-evolution-*.rpm`
+            - JAR: `java -jar logisim-evolution-*-all.jar`
+
+            ### កញ្ចប់ដែលអាចទាញយក
+            សូមមើលឯកសារភ្ជាប់ខាងក្រោម។
+
+            ### SHA-256 checksums
+            មើលឯកសារ `SHA256SUMS.txt`។
+
+            ### បញ្ហាដែលស្គាល់ (Known issues)
+            - macOS មិនត្រូវបាន Build ក្នុងកំណែនេះទេ។
+            - តម្រូវឱ្យមាន Java 21 ឬថ្មីជាងនេះសម្រាប់ JAR។
