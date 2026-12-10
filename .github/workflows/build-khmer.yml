@@ -24,7 +24,7 @@ jobs:
           ./gradlew clean genFiles generateHelpSets test
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-results
           path: build/reports/tests/test/
@@ -46,7 +46,7 @@ jobs:
           chmod +x ./gradlew
           ./gradlew clean genFiles generateHelpSets createDeb createRpm -x test
       - name: Upload Linux installers
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: logisim-evolution-khmer-linux
           path: |
@@ -82,7 +82,7 @@ jobs:
           .\gradlew.bat clean genFiles generateHelpSets shadowJar createMsi createAppImage -x test
           Compress-Archive -Path "build\jpackage\logisim-evolution\*" -DestinationPath "build\distributions\logisim-evolution-khmer-windows-portable.zip" -Force
       - name: Upload Windows packages
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: logisim-evolution-khmer-windows
           path: |
